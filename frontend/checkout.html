@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pagar — PULSE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+        /* ============================
+           VARIABLES CSS GLOBALES
+           ============================ */
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #181825;
+            --bg-card-hover: #1e1e32;
+            --bg-glass: rgba(24, 24, 37, 0.7);
+            --text-primary: #f0f0f5;
+            --text-secondary: #8b8ba7;
+            --text-muted: #5c5c78;
+            --accent: #00d4ff;
+            --accent-hover: #33ddff;
+            --accent-glow: rgba(0, 212, 255, 0.15);
+            --accent-gradient: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            --success: #00e676;
+            --error: #ff1744;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 16px 64px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 30px rgba(0, 212, 255, 0.1);
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --nav-height: 72px;
+            --max-width: 1280px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ============================
+           RESET & GLOBAL
+           ============================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        a:hover { color: var(--accent-hover); }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+        /* ============================
+           UTILITY
+           ============================ */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        /* ============================
+           NAVBAR
+           ============================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px) saturate(1.5);
+            -webkit-backdrop-filter: blur(20px) saturate(1.5);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 15, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+        .nav-logo:hover { color: var(--text-primary); }
+        .nav-logo .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .nav-logo span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.87rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            position: relative;
+            padding: 4px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+            border-radius: 1px;
+        }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            position: relative;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+        .nav-btn:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+        .nav-btn .badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: var(--accent);
+            color: var(--bg-primary);
+            font-size: 0.6rem;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary-nav {
+            padding: 8px 20px;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-primary-nav:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* ============================
+           CHECKOUT PAGE LAYOUT
+           ============================ */
+        .checkout-page {
+            padding-top: calc(var(--nav-height) + 32px);
+            padding-bottom: 80px;
+            min-height: 100vh;
+        }
+
+        .checkout-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .checkout-header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .checkout-header-left .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+        }
+        .checkout-header-left .back-link:hover {
+            color: var(--accent);
+            border-color: var(--border-hover);
+            transform: translateX(-4px);
+        }
+
+        .checkout-title {
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .checkout-title .highlight {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .checkout-security-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            padding: 8px 16px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+        }
+        .checkout-security-badge .lock-icon {
+            font-size: 0.9rem;
+        }
+
+        /* ============================
+           CHECKOUT LAYOUT (sidebar + main)
+           ============================ */
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .checkout-main {
+            order: 1;
+        }
+
+        .checkout-sidebar {
+            order: 2;
+            position: sticky;
+            top: calc(var(--nav-height) + 32px);
+        }
+
+        /* ============================
+           PAYMENT TABS
+           ============================ */
+        .payment-tabs {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .payment-tab-header {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-secondary);
+        }
+
+        .payment-tab-btn {
+            flex: 1;
+            padding: 16px 24px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .payment-tab-btn:hover {
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .payment-tab-btn.active {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+        .payment-tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+        }
+        .payment-tab-btn .tab-icon {
+            font-size: 1.1rem;
+        }
+        .payment-tab-btn .tab-badge {
+            font-size: 0.6rem;
+            background: var(--accent);
+            color: var(--bg-primary);
+            padding: 2px 8px;
+            border-radius: 100px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .payment-tab-content {
+            padding: 32px;
+        }
+
+        .payment-tab-pane {
+            display: none;
+            animation: fadeInPane 0.4s ease;
+        }
+        .payment-tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeInPane {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================
+           STEPPER (C2P)
+           ============================ */
+        .stepper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 36px;
+            padding: 0 16px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            font-family: var(--font-mono);
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            color: var(--text-muted);
+            transition: var(--transition);
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+        .step-circle.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg-primary);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        .step-circle.completed {
+            background: var(--success);
+            border-color: var(--success);
+            color: var(--bg-primary);
+        }
+
+        .step-label {
+            margin-left: 10px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .step-label.active {
+            color: var(--text-primary);
+        }
+        .step-label.completed {
+            color: var(--success);
+        }
+
+        .step-connector {
+            width: 48px;
+            height: 2px;
+            background: var(--border);
+            margin: 0 8px;
+            transition: var(--transition);
+            position: relative;
+            flex-shrink: 0;
+        }
+        .step-connector.completed {
+            background: var(--success);
+        }
+        .step-connector.active {
+            background: var(--accent);
+        }
+
+        .step-content {
+            animation: fadeInPane 0.4s ease;
+        }
+
+        /* ============================
+           FORM ELEMENTS
+           ============================ */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .form-group label .required {
+            color: var(--error);
+            margin-left: 2px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+            font-family: var(--font-sans);
+            width: 100%;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+        .form-group input.error,
+        .form-group select.error {
+            border-color: var(--error);
+            box-shadow: 0 0 0 3px rgba(255, 23, 68, 0.15);
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235c5c78' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 40px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .form-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 24px 0;
+        }
+
+        .form-section-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        /* ============================
+           BUTTONS
+           ============================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: var(--font-sans);
+            text-decoration: none;
+            line-height: 1;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.25);
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(0, 212, 255, 0.35);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover:not(:disabled) {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--bg-primary);
+        }
+        .btn-success:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 230, 118, 0.3);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .btn-lg {
+            padding: 16px 32px;
+            font-size: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        /* ============================
+           C2P STEP CONTENT
+           ============================ */
+        .c2p-step-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .c2p-step-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        /* Step 2 - OTP instructions */
+        .otp-instructions {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .otp-instructions::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(0, 212, 255, 0.03) 0%, transparent 50%);
+            animation: floatBg 8s ease-in-out infinite;
+        }
+        .otp-instructions > * {
+            position: relative;
+        }
+
+        @keyframes floatBg {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20px, -20px); }
+        }
+
+        .otp-instructions .phone-animation {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            display: block;
+            animation: phonePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes phonePulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .otp-instructions h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+        .otp-instructions p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            max-width: 420px;
+            margin: 0 auto 4px;
+        }
+        .otp-instructions .otp-timer-note {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .otp-instructions .otp-timer-note .clock-icon {
+            font-size: 1rem;
+        }
+
+        /* OTP input */
+        .otp-input-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        .otp-input-group input {
+            width: 52px;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            outline: none;
+            transition: var(--transition);
+            caret-color: var(--accent);
+        }
+        .otp-input-group input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .otp-input-group input.filled {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+        }
+
+        /* Step 3 - Confirmation */
+        .c2p-confirmation {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .c2p-confirmation .conf-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 0.92rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .c2p-confirmation .conf-row:last-child {
+            border-bottom: none;
+        }
+        .c2p-confirmation .conf-row .conf-label {
+            color: var(--text-secondary);
+        }
+        .c2p-confirmation .conf-row .conf-value {
+            font-weight: 600;
+            text-align: right;
+        }
+        .c2p-confirmation .conf-row .conf-value.highlight {
+            color: var(--accent);
+        }
+
+        /* ============================
+           STRIPE FORM
+           ============================ */
+        .stripe-card-wrapper {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            transition: var(--transition);
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+        }
+        .stripe-card-wrapper:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .stripe-card-wrapper .StripeElement {
+            width: 100%;
+        }
+        .stripe-card-wrapper .StripeElement--focus {
+            outline: none;
+        }
+
+        .currency-selector {
+            display: flex;
+            gap: 8px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            padding: 4px;
+            border: 1px solid var(--border);
+            width: fit-content;
+            margin-bottom: 20px;
+        }
+        .currency-option {
+            padding: 8px 20px;
+            border: none;
+            background: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            font-family: var(--font-sans);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .currency-option.active {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+        .currency-option:hover:not(.active) {
+            color: var(--text-secondary);
+        }
+
+        /* Stripe badges */
+        .stripe-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            align-items: center;
+        }
+        .stripe-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            background: var(--bg-secondary);
+            padding: 6px 14px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            font-weight: 500;
+        }
+        .stripe-badge .badge-icon {
+            font-size: 0.9rem;
+        }
+        .stripe-badge.apple-pay {
+            background: #000;
+            color: #fff;
+            border-color: #333;
+        }
+        .stripe-badge.google-pay {
+            background: #fff;
+            color: #000;
+            border-color: #ddd;
+        }
+
+        /* ============================
+           SECURITY BADGES (C2P)
+           ============================ */
+        .c2p-security {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .c2p-security .security-icon {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .c2p-note {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* ============================
+           SIDEBAR - ORDER SUMMARY
+           ============================ */
+        .order-summary {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+        }
+
+        .order-summary h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .order-summary h3 .summary-icon {
+            font-size: 1.1rem;
+        }
+
+        .summary-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+            max-height: 240px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .summary-items::-webkit-scrollbar { width: 4px; }
+        .summary-items::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 2px; }
+
+        .summary-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 10px 12px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+        .summary-item .item-qty-badge {
+            background: var(--accent-glow);
+            color: var(--accent);
+            font-size: 0.7rem;
+            font-weight: 700;
+            min-width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            flex-shrink: 0;
+        }
+        .summary-item .item-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .summary-item .item-info .item-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .summary-item .item-info .item-price {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .summary-item .item-total {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .summary-totals {
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0;
+            font-size: 0.88rem;
+        }
+        .summary-row .row-label {
+            color: var(--text-secondary);
+        }
+        .summary-row .row-value {
+            font-weight: 600;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 10px 0;
+        }
+
+        .summary-row.total {
+            padding: 10px 0 4px;
+        }
+        .summary-row.total .row-label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .summary-row.total .row-value {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .summary-row.shipping.free .row-value {
+            color: var(--success);
+        }
+
+        .summary-invoice-info {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .summary-invoice-info .invoice-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .summary-invoice-info .invoice-number {
+            font-family: var(--font-mono);
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .summary-invoice-info .invoice-doc {
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+        }
+
+        .summary-actions {
+            margin-top: 20px;
+        }
+        .summary-actions .btn-back-cart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 12px;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-sans);
+        }
+        .summary-actions .btn-back-cart:hover {
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        /* ============================
+           LOADING SPINNER
+           ============================ */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+        .spinner-sm {
+            width: 16px;
+            height: 16px;
+            border-width: 2px;
+        }
+        .spinner-lg {
+            width: 32px;
+            height: 32px;
+            border-width: 3px;
+        }
+        .spinner.accent {
+            border-color: rgba(0, 212, 255, 0.2);
+            border-top-color: var(--accent);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-overlay {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 24px;
+            gap: 16px;
+            text-align: center;
+        }
+        .loading-overlay.visible {
+            display: flex;
+        }
+        .loading-overlay .loading-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        .loading-overlay .loading-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================
+           SUCCESS STATE
+           ============================ */
+        .success-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 40px 24px;
+            animation: fadeInPane 0.5s ease;
+        }
+        .success-screen.visible {
+            display: flex;
+        }
+
+        .success-screen .success-icon {
+            width: 72px;
+            height: 72px;
+            background: rgba(0, 230, 118, 0.12);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            animation: successPop 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 2px solid rgba(0, 230, 118, 0.2);
+        }
+
+        @keyframes successPop {
+            0% { transform: scale(0); }
+            60% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .success-screen h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--success);
+        }
+        .success-screen p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            max-width: 380px;
+            margin-bottom: 6px;
+        }
+        .success-screen .ref-number {
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-glow);
+            padding: 8px 24px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            margin: 16px 0 24px;
+        }
+        .success-screen .success-details {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        /* ============================
+           ERROR STATE
+           ============================ */
+        .error-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 32px 24px;
+            animation: fadeInPane 0.4s ease;
+        }
+        .error-screen.visible {
+            display: flex;
+        }
+
+        .error-screen .error-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 23, 68, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 16px;
+            border: 2px solid rgba(255, 23, 68, 0.2);
+        }
+        .error-screen h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--error);
+        }
+        .error-screen p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            max-width: 380px;
+            margin-bottom: 20px;
+        }
+
+        /* ============================
+           RESPONSIVE
+           ============================ */
+        @media (max-width: 1024px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+            .checkout-main {
+                order: 2;
+            }
+            .checkout-sidebar {
+                order: 1;
+                position: static;
+            }
+            .checkout-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: var(--bg-glass);
+                backdrop-filter: blur(20px);
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .payment-tab-content {
+                padding: 24px 20px;
+            }
+
+            .payment-tab-btn {
+                padding: 12px 16px;
+                font-size: 0.8rem;
+            }
+            .payment-tab-btn .tab-label-long {
+                display: none;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .form-row-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stepper {
+                gap: 0;
+                padding: 0;
+                overflow-x: auto;
+            }
+            .step-label {
+                display: none;
+            }
+            .step-connector {
+                width: 32px;
+            }
+
+            .otp-input-group input {
+                width: 42px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .checkout-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .currency-selector {
+                width: 100%;
+                justify-content: center;
+            }
+            .currency-option {
+                flex: 1;
+                text-align: center;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .checkout-page {
+                padding-top: calc(var(--nav-height) + 16px);
+                padding-bottom: 48px;
+            }
+            .payment-tab-content {
+                padding: 20px 16px;
+            }
+            .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+            .order-summary {
+                padding: 20px;
+            }
+            .checkout-security-badge {
+                font-size: 0.7rem;
+                padding: 6px 12px;
+            }
+            .otp-input-group {
+                gap: 8px;
+            }
+            .otp-input-group input {
+                width: 38px;
+                height: 44px;
+                font-size: 1rem;
+            }
+        }
+
+        /* ============================
+           ANIMATIONS
+           ============================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        .animate-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Utility to hide initially */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-accent { color: var(--accent); }
+        .text-success { color: var(--success); }
+        .text-error { color: var(--error); }
+        .text-muted { color: var(--text-muted); }
+        .text-center { text-align: center; }
+        .mt-12 { margin-top: 12px; }
+        .mt-16 { margin-top: 16px; }
+        .mt-24 { margin-top: 24px; }
+        .mb-16 { margin-bottom: 16px; }
+        .mb-24 { margin-bottom: 24px; }
+    </style>
+</head>
+<body>
+
+    <!-- ============================
+    NAVBAR
+    ============================ -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Navegación principal">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo" aria-label="PULSE inicio">
+                <div class="logo-icon">P</div>
+                <span>PULSE</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="catalog.html">Catálogo</a></li>
+                <li><a href="catalog.html?category=laptops">Laptops</a></li>
+                <li><a href="catalog.html?category=smartphones">Smartphones</a></li>
+                <li><a href="catalog.html?category=gaming">Gaming</a></li>
+                <li><a href="index.html#about">Nosotros</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="nav-btn" aria-label="Buscar" title="Buscar">&#x1F50D;</button>
+
+                <a href="login.html" class="nav-btn" aria-label="Mi cuenta" title="Mi cuenta">&#x1F464;</a>
+
+                <a href="cart.html" class="nav-btn" aria-label="Carrito" title="Carrito">
+                    &#x1F6D2;
+                    <span class="badge" id="cartCount">0</span>
+                </a>
+
+                <a href="login.html" class="btn-primary-nav">Ingresar</a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Menú" aria-expanded="false">&#x2630;</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================
+    CHECKOUT PAGE
+    ============================ -->
+    <main class="checkout-page">
+        <div class="container">
+
+            <!-- Header -->
+            <div class="checkout-header">
+                <div class="checkout-header-left">
+                    <a href="cart.html" class="back-link">&#x2190; Volver al carrito</a>
+                    <h1 class="checkout-title">
+                        Pagar <span class="highlight">PULSE</span>
+                    </h1>
+                </div>
+                <div class="checkout-security-badge">
+                    <span class="lock-icon">&#x1F512;</span>
+                    <span>Pago cifrado extremo a extremo</span>
+                </div>
+            </div>
+
+            <!-- Main Layout -->
+            <div class="checkout-layout">
+
+                <!-- ============================
+                SIDEBAR - ORDER SUMMARY
+                ============================ -->
+                <aside class="checkout-sidebar" aria-label="Resumen del pedido">
+                    <div class="order-summary" id="orderSummary">
+                        <h3>
+                            <span class="summary-icon">&#x1F4CB;</span>
+                            Resumen del pedido
+                        </h3>
+
+                        <!-- Items will be rendered by JS -->
+                        <div class="summary-items" id="summaryItems"></div>
+
+                        <!-- Totals -->
+                        <div class="summary-totals" id="summaryTotals">
+                            <div class="summary-row">
+                                <span class="row-label">Subtotal</span>
+                                <span class="row-value" id="summarySubtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row shipping" id="summaryShippingRow">
+                                <span class="row-label">Envío</span>
+                                <span class="row-value" id="summaryShipping">—</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="row-label">IVA (16%)</span>
+                                <span class="row-value" id="summaryTax">$0.00</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row total">
+                                <span class="row-label">Total</span>
+                                <span class="row-value" id="summaryTotal">$0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Invoice info (if exists) -->
+                        <div class="summary-invoice-info" id="invoiceInfo" style="display:none;">
+                            <div class="invoice-label">Factura</div>
+                            <div class="invoice-number" id="invoiceNumber">—</div>
+                            <div class="invoice-doc" id="invoiceDoc">—</div>
+                        </div>
+
+                        <!-- Back to cart -->
+                        <div class="summary-actions">
+                            <a href="cart.html" class="btn-back-cart">
+                                &#x2190; Volver al carrito
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- ============================
+                MAIN - PAYMENT TABS
+                ============================ -->
+                <div class="checkout-main">
+                    <div class="payment-tabs" id="paymentTabs">
+
+                        <!-- Tab Buttons -->
+                        <div class="payment-tab-header" role="tablist">
+                            <button class="payment-tab-btn active" role="tab" aria-selected="true" data-tab="c2p" id="tabC2P">
+                                <span class="tab-icon">&#x1F4B1;</span>
+                                <span class="tab-label-long">PagoMóvil</span> Venezuela
+                                <span class="tab-badge">C2P</span>
+                            </button>
+                            <button class="payment-tab-btn" role="tab" aria-selected="false" data-tab="stripe" id="tabStripe">
+                                <span class="tab-icon">&#x1F4B3;</span>
+                                <span class="tab-label-long">Tarjeta</span> Internacional
+                                <span class="tab-badge" style="background:var(--success);">Stripe</span>
+                            </button>
+                        </div>
+
+                        <!-- ============================
+                        TAB 1 - PAGOMOVIL C2P
+                        ============================ -->
+                        <div class="payment-tab-content">
+                            <div class="payment-tab-pane active" id="paneC2P" role="tabpanel">
+
+                                <!-- Stepper -->
+                                <div class="stepper" id="c2pStepper">
+                                    <div class="step-item">
+                                        <div class="step-circle active" id="stepCircle1">1</div>
+                                        <span class="step-label active" id="stepLabel1">Datos</span>
+                                    </div>
+                                    <div class="step-connector" id="stepConn1"></div>
+                                    <div class="step-item">
+                                        <div class="step-circle" id="stepCircle2">2</div>
+                                        <span class="step-label" id="stepLabel2">OTP</span>
+                                    </div>
+                                    <div class="step-connector" id="stepConn2"></div>
+                                    <div class="step-item">
+                                        <div class="step-circle" id="stepCircle3">3</div>
+                                        <span class="step-label" id="stepLabel3">Confirmar</span>
+                                    </div>
+                                </div>
+
+                                <!-- Step 1: Bank + Cedula + Phone + Amount -->
+                                <div class="step-content" id="c2pStep1">
+                                    <div class="c2p-step-title">&#x1F3E6; Datos de pago</div>
+                                    <div class="c2p-step-desc">Seleccioná tu banco e ingresá los datos de tu cuenta PagoMóvil.</div>
+
+                                    <form id="c2pFormStep1" novalidate>
+                                        <div class="form-group">
+                                            <label for="c2pBank">Banco de origen <span class="required">*</span></label>
+                                            <select id="c2pBank" required>
+                                                <option value="">Seleccioná tu banco...</option>
+                                                <option value="0171">Bancamiga</option>
+                                                <option value="0102">BDV (Banco de Venezuela)</option>
+                                                <option value="0105">Mercantil</option>
+                                                <option value="0108">Provincial (BBVA Provincial)</option>
+                                                <option value="0114">Bancaribe</option>
+                                                <option value="0128">Banco Exterior</option>
+                                                <option value="0134">Banesco</option>
+                                                <option value="0156">100% Banco</option>
+                                                <option value="0166">Banco Activo</option>
+                                                <option value="0168">Bancrecer</option>
+                                                <option value="0172">Banplus</option>
+                                                <option value="0175">Banco del Tesoro</option>
+                                                <option value="0137">Sofitasa</option>
+                                                <option value="0138">Banco Plaza</option>
+                                                <option value="0146">Banco de Venezuela</option>
+                                                <option value="0157">Del Sur Banco</option>
+                                                <option value="0169">Mi Banco</option>
+                                                <option value="0190">Citibank</option>
+                                                <option value="0151">BFC Banco Fondo Común</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="c2pCedula">Cédula de identidad <span class="required">*</span></label>
+                                                <input type="text" id="c2pCedula" placeholder="V12345678" required />
+                                                <span style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">Formato: V/E + número (ej: V12345678)</span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="c2pPhone">Teléfono PagoMóvil <span class="required">*</span></label>
+                                                <input type="tel" id="c2pPhone" placeholder="04121234567" required />
+                                                <span style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">Número afiliado a PagoMóvil</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="c2pAmount">Monto a pagar <span class="required">*</span></label>
+                                            <input type="text" id="c2pAmount" placeholder="0.00" readonly />
+                                            <span style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">El monto se carga automáticamente según tu pedido</span>
+                                        </div>
+
+                                        <button type="button" class="btn btn-primary btn-block btn-lg" id="c2pBtnStep1">
+                                            Continuar &#x2192;
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- Step 2: OTP -->
+                                <div class="step-content hidden" id="c2pStep2">
+                                    <div class="c2p-step-title">&#x1F510; Clave de seguridad</div>
+                                    <div class="c2p-step-desc">Ingresá la clave OTP que genera tu app bancaria.</div>
+
+                                    <div class="otp-instructions">
+                                        <span class="phone-animation">&#x1F4F1;</span>
+                                        <h3>Generá tu Clave C2P</h3>
+                                        <p>
+                                            Abrí tu app bancaria, solicitá una <strong>Clave C2P (Clave Comercio)</strong>
+                                            y regresá aquí para ingresarla.
+                                        </p>
+                                        <div class="otp-timer-note">
+                                            <span class="clock-icon">&#x23F3;</span>
+                                            Esta clave tiene vigencia de <strong>6 horas</strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-center mb-16" style="font-size:0.85rem;color:var(--text-secondary);">
+                                        Ingresá el código de 6 dígitos:
+                                    </div>
+
+                                    <div class="otp-input-group" id="otpInputGroup">
+                                        <input type="text" maxlength="1" class="otp-digit" data-index="0" inputmode="numeric" pattern="[0-9]" autocomplete="off" />
+                                        <input type="text" maxlength="1" class="otp-digit" data-index="1" inputmode="numeric" pattern="[0-9]" autocomplete="off" />
+                                        <input type="text" maxlength="1" class="otp-digit" data-index="2" inputmode="numeric" pattern="[0-9]" autocomplete="off" />
+                                        <input type="text" maxlength="1" class="otp-digit" data-index="3" inputmode="numeric" pattern="[0-9]" autocomplete="off" />
+                                        <input type="text" maxlength="1" class="otp-digit" data-index="4" inputmode="numeric" pattern="[0-9]" autocomplete="off" />
+                                        <input type="text" maxlength="1" class="otp-digit" data-index="5" inputmode="numeric" pattern="[0-9]" autocomplete="off" />
+                                    </div>
+
+                                    <div id="otpError" class="text-center text-error" style="font-size:0.85rem;display:none;margin-bottom:12px;">
+                                        &#x26A0; Ingresá los 6 dígitos de tu clave OTP
+                                    </div>
+
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-secondary" id="c2pBtnBack1">&#x2190; Atrás</button>
+                                        <button type="button" class="btn btn-primary btn-block" id="c2pBtnStep2">Validar OTP &#x2192;</button>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3: Confirmation -->
+                                <div class="step-content hidden" id="c2pStep3">
+                                    <div class="c2p-step-title">&#x2705; Confirmar pago</div>
+                                    <div class="c2p-step-desc">Revisá los detalles y confirmá tu pago PagoMóvil.</div>
+
+                                    <div class="c2p-confirmation" id="c2pConfirmationDetails">
+                                        <div class="conf-row">
+                                            <span class="conf-label">Banco</span>
+                                            <span class="conf-value" id="confBank">—</span>
+                                        </div>
+                                        <div class="conf-row">
+                                            <span class="conf-label">Cédula</span>
+                                            <span class="conf-value" id="confCedula">—</span>
+                                        </div>
+                                        <div class="conf-row">
+                                            <span class="conf-label">Teléfono</span>
+                                            <span class="conf-value" id="confPhone">—</span>
+                                        </div>
+                                        <div class="conf-row">
+                                            <span class="conf-label">Monto</span>
+                                            <span class="conf-value highlight" id="confAmount">—</span>
+                                        </div>
+                                        <div class="conf-row">
+                                            <span class="conf-label">Clave OTP</span>
+                                            <span class="conf-value" id="confOtp">••••••</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="c2p-security">
+                                        <span class="security-icon">&#x1F512;</span>
+                                        <span>Conexión segura interbancaria — Pago procesado por la red interbancaria venezolana</span>
+                                    </div>
+
+                                    <div class="c2p-note">
+                                        &#x26A0; El cargo se realizará de inmediato a tu cuenta al confirmar
+                                    </div>
+
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-secondary" id="c2pBtnBack2">&#x2190; Atrás</button>
+                                        <button type="button" class="btn btn-success btn-block btn-lg" id="c2pBtnConfirm">
+                                            &#x2714; Confirmar pago PagoMóvil
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Loading overlay for C2P -->
+                                <div class="loading-overlay" id="c2pLoading">
+                                    <div class="spinner spinner-lg accent"></div>
+                                    <div class="loading-text" id="c2pLoadingText">Procesando pago...</div>
+                                    <div class="loading-sub">No cierres esta ventana</div>
+                                </div>
+
+                                <!-- Success screen for C2P -->
+                                <div class="success-screen" id="c2pSuccess">
+                                    <div class="success-icon">&#x2705;</div>
+                                    <h2>&#x1F389; ¡Pago exitoso!</h2>
+                                    <p>Tu pago PagoMóvil fue procesado correctamente.</p>
+                                    <div class="ref-number" id="c2pRefNumber">REF-000000</div>
+                                    <div class="success-details" id="c2pSuccessDetails">
+                                        Recibirás un comprobante por correo electrónico.
+                                    </div>
+                                    <a href="catalog.html" class="btn btn-primary">Seguir comprando &#x2192;</a>
+                                </div>
+
+                                <!-- Error screen for C2P -->
+                                <div class="error-screen" id="c2pError">
+                                    <div class="error-icon">&#x274C;</div>
+                                    <h3>Error al procesar el pago</h3>
+                                    <p id="c2pErrorMessage">Ocurrió un error inesperado. Intentá de nuevo.</p>
+                                    <button type="button" class="btn btn-secondary" id="c2pBtnRetry">Reintentar</button>
+                                </div>
+                            </div>
+
+                            <!-- ============================
+                            TAB 2 - STRIPE INTERNATIONAL
+                            ============================ -->
+                            <div class="payment-tab-pane" id="paneStripe" role="tabpanel">
+
+                                <div class="c2p-step-title">&#x1F4B3; Pago con tarjeta internacional</div>
+                                <div class="c2p-step-desc">Pagá con tu tarjeta de crédito o débito vía Stripe.</div>
+
+                                <!-- Currency selector -->
+                                <div class="currency-selector" id="currencySelector">
+                                    <button class="currency-option active" data-currency="USD">&#x1F1FA;&#x1F1F8; USD</button>
+                                    <button class="currency-option" data-currency="EUR">&#x1F1EA;&#x1F1FA; EUR</button>
+                                </div>
+
+                                <form id="stripeForm" novalidate>
+                                    <div class="form-section-title">&#x1F464; Datos del titular</div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="stripeName">Nombre del titular <span class="required">*</span></label>
+                                            <input type="text" id="stripeName" placeholder="Ej: María Pérez" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="stripeEmail">Correo electrónico <span class="required">*</span></label>
+                                            <input type="email" id="stripeEmail" placeholder="maria@correo.com" required />
+                                        </div>
+                                    </div>
+
+                                    <div class="form-section-title mt-16">&#x1F3E0; Dirección de facturación</div>
+                                    <div class="form-group">
+                                        <label for="stripeAddress">Calle y número <span class="required">*</span></label>
+                                        <input type="text" id="stripeAddress" placeholder="Av. Principal, Edif. 123" required />
+                                    </div>
+                                    <div class="form-row-3">
+                                        <div class="form-group">
+                                            <label for="stripeCity">Ciudad <span class="required">*</span></label>
+                                            <input type="text" id="stripeCity" placeholder="Caracas" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="stripeState">Estado / Región</label>
+                                            <input type="text" id="stripeState" placeholder="Distrito Capital" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="stripeZip">Código postal</label>
+                                            <input type="text" id="stripeZip" placeholder="1010" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="stripeCountry">País <span class="required">*</span></label>
+                                        <select id="stripeCountry" required>
+                                            <option value="">Seleccioná tu país...</option>
+                                            <option value="VE">Venezuela</option>
+                                            <option value="US">Estados Unidos</option>
+                                            <option value="ES">España</option>
+                                            <option value="MX">México</option>
+                                            <option value="CO">Colombia</option>
+                                            <option value="AR">Argentina</option>
+                                            <option value="CL">Chile</option>
+                                            <option value="PE">Perú</option>
+                                            <option value="EC">Ecuador</option>
+                                            <option value="PA">Panamá</option>
+                                            <option value="DO">República Dominicana</option>
+                                            <option value="CR">Costa Rica</option>
+                                            <option value="GT">Guatemala</option>
+                                            <option value="UY">Uruguay</option>
+                                            <option value="BR">Brasil</option>
+                                            <option value="DE">Alemania</option>
+                                            <option value="FR">Francia</option>
+                                            <option value="IT">Italia</option>
+                                            <option value="GB">Reino Unido</option>
+                                            <option value="CA">Canadá</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-section-title mt-16">&#x1F4B3; Datos de la tarjeta</div>
+                                    <div class="form-group">
+                                        <label>Número de tarjeta</label>
+                                        <div class="stripe-card-wrapper" id="cardElementWrapper">
+                                            <div id="card-element" style="width:100%;">
+                                                <div style="display:flex;gap:12px;align-items:center;color:var(--text-muted);font-size:0.88rem;width:100%;">
+                                                    <span style="flex:1;">4242 4242 4242 4242</span>
+                                                    <span style="display:flex;gap:6px;">
+                                                        <span style="padding:2px 8px;background:var(--bg-card);border-radius:4px;font-size:0.7rem;font-weight:600;">MM/AA</span>
+                                                        <span style="padding:2px 8px;background:var(--bg-card);border-radius:4px;font-size:0.7rem;font-weight:600;">CVC</span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">
+                                            Stripe Elements se cargará aquí. En modo simulación se muestra un placeholder.
+                                        </span>
+                                    </div>
+
+                                    <button type="button" class="btn btn-primary btn-block btn-lg mt-16" id="stripeBtnPay">
+                                        &#x1F4B3; Pagar con Tarjeta
+                                    </button>
+                                </form>
+
+                                <!-- Stripe badges -->
+                                <div class="stripe-badges">
+                                    <span class="stripe-badge">
+                                        <span class="badge-icon">&#x1F512;</span>
+                                        SSL Secure
+                                    </span>
+                                    <span class="stripe-badge" style="background:#635bff;color:#fff;border-color:#635bff;">
+                                        <span class="badge-icon">&#x26A1;</span>
+                                        Powered by Stripe
+                                    </span>
+                                    <span class="stripe-badge">
+                                        <span class="badge-icon">&#x1F510;</span>
+                                        Cifrado 256-bit
+                                    </span>
+                                    <span class="stripe-badge apple-pay">
+                                        <span style="font-weight:700;font-size:0.8rem;">&#x1F34E; Apple Pay</span>
+                                    </span>
+                                    <span class="stripe-badge google-pay">
+                                        <span style="font-weight:600;font-size:0.8rem;">&#x1F310; Google Pay</span>
+                                    </span>
+                                </div>
+
+                                <!-- Loading overlay for Stripe -->
+                                <div class="loading-overlay" id="stripeLoading">
+                                    <div class="spinner spinner-lg accent"></div>
+                                    <div class="loading-text">Procesando pago con tarjeta...</div>
+                                    <div class="loading-sub">No cierres esta ventana</div>
+                                </div>
+
+                                <!-- Success screen for Stripe -->
+                                <div class="success-screen" id="stripeSuccess">
+                                    <div class="success-icon">&#x2705;</div>
+                                    <h2>&#x1F389; ¡Pago exitoso!</h2>
+                                    <p>Tu pago con tarjeta fue procesado correctamente.</p>
+                                    <div class="ref-number" id="stripeRefNumber">pi_0000000000</div>
+                                    <div class="success-details" id="stripeSuccessDetails">
+                                        Recibirás un comprobante por correo electrónico.
+                                    </div>
+                                    <a href="catalog.html" class="btn btn-primary mt-16">Seguir comprando &#x2192;</a>
+                                </div>
+
+                                <!-- Error screen for Stripe -->
+                                <div class="error-screen" id="stripeError">
+                                    <div class="error-icon">&#x274C;</div>
+                                    <h3>Error al procesar el pago</h3>
+                                    <p id="stripeErrorMessage">Ocurrió un error inesperado. Verificá los datos e intentá de nuevo.</p>
+                                    <button type="button" class="btn btn-secondary" id="stripeBtnRetry">Reintentar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================
+    SCRIPTS
+    ============================ -->
+    <script>
+        // ============================================================
+        //  STATE
+        // ============================================================
+        let cart = [];
+        let invoiceData = null;
+        let currentC2PStep = 1;
+        let selectedCurrency = 'USD';
+        let otpCode = '';
+        let c2pBankName = '';
+        let c2pBankCode = '';
+
+        // Exchange rate (simulated)
+        const USD_TO_VES = 60;
+        const EUR_TO_USD = 1.08;
+
+        // DOM Refs
+        const $ = (sel) => document.querySelector(sel);
+        const $$ = (sel) => document.querySelectorAll(sel);
+
+        // ============================================================
+        //  CART & INVOICE LOADING
+        // ============================================================
+        function loadCartAndInvoice() {
+            // Load cart
+            try {
+                cart = JSON.parse(localStorage.getItem('pulse_cart') || '[]');
+            } catch (e) { cart = []; }
+            cart = cart.filter(item => item && item.id);
+            cart.forEach(item => { if (!item.qty || item.qty < 1) item.qty = 1; });
+
+            // Load invoice
+            try {
+                const stored = localStorage.getItem('pulse_invoice');
+                if (stored) {
+                    invoiceData = JSON.parse(stored);
+                } else {
+                    invoiceData = null;
+                }
+            } catch (e) { invoiceData = null; }
+
+            renderOrderSummary();
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = $('#cartCount');
+            if (badge) badge.textContent = count;
+        }
+
+        function formatPrice(amount, currency) {
+            const curr = currency || 'USD';
+            if (curr === 'EUR') {
+                return '\u20AC' + amount.toFixed(2);
+            }
+            return '$' + amount.toFixed(2);
+        }
+
+        function formatPriceVES(amountUSD) {
+            const ves = amountUSD * USD_TO_VES;
+            return 'Bs ' + ves.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ============================================================
+        //  ORDER SUMMARY RENDER
+        // ============================================================
+        function renderOrderSummary() {
+            const container = $('#summaryItems');
+            if (!cart.length) {
+                container.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:0.9rem;">Tu carrito está vacío</div>';
+                $('#summaryTotals').style.display = 'none';
+                return;
+            }
+
+            $('#summaryTotals').style.display = 'block';
+
+            let itemsHTML = '';
+            cart.forEach((item, idx) => {
+                const subtotal = item.price * item.qty;
+                itemsHTML += `
+                    <div class="summary-item" style="animation: fadeInUp 0.3s ease ${idx * 0.05}s both;">
+                        <span class="item-qty-badge">${item.qty}</span>
+                        <div class="item-info">
+                            <div class="item-name">${escapeHtml(item.name)}</div>
+                            <div class="item-price">${formatPrice(item.price)} c/u</div>
+                        </div>
+                        <span class="item-total">${formatPrice(subtotal)}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = itemsHTML;
+
+            // Calculate totals
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const shipping = subtotal >= 100 ? 0 : 12;
+            const iva = subtotal * 0.16;
+            const total = subtotal + shipping + iva;
+
+            $('#summarySubtotal').textContent = formatPrice(subtotal);
+            const shippingRow = $('#summaryShippingRow');
+            const shippingVal = $('#summaryShipping');
+            if (shipping === 0) {
+                shippingRow.className = 'summary-row shipping free';
+                shippingVal.textContent = 'Gratis';
+            } else {
+                shippingRow.className = 'summary-row shipping paid';
+                shippingVal.textContent = formatPrice(shipping);
+            }
+            $('#summaryTax').textContent = formatPrice(iva);
+            let totalDisplay = formatPrice(total);
+            if (selectedCurrency === 'EUR') {
+                totalDisplay = formatPrice(total * EUR_TO_USD, 'EUR');
+            }
+            $('#summaryTotal').textContent = totalDisplay;
+
+            // Set the C2P amount field
+            const amountField = $('#c2pAmount');
+            if (amountField) {
+                const vesTotal = total * USD_TO_VES;
+                amountField.value = '$' + total.toFixed(2) + ' / Bs ' + vesTotal.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+            }
+
+            // Invoice info
+            const invoiceInfo = $('#invoiceInfo');
+            if (invoiceData && invoiceData.invoiceNumber) {
+                invoiceInfo.style.display = 'block';
+                $('#invoiceNumber').textContent = invoiceData.invoiceNumber;
+                $('#invoiceDoc').textContent = invoiceData.document + ' — ' + invoiceData.name;
+            } else {
+                invoiceInfo.style.display = 'none';
+            }
+        }
+
+        // ============================================================
+        //  TAB SWITCHING
+        // ============================================================
+        function switchTab(tabId) {
+            // Update buttons
+            $$('.payment-tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabId);
+                btn.setAttribute('aria-selected', btn.dataset.tab === tabId);
+            });
+
+            // Update panes
+            $$('.payment-tab-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+            const targetPane = $('#pane' + tabId.charAt(0).toUpperCase() + tabId.slice(1));
+            if (targetPane) targetPane.classList.add('active');
+
+            // Reset C2P stepper when switching tabs
+            if (tabId === 'c2p') {
+                resetC2PStepper();
+            }
+        }
+
+        // Tab click handlers
+        $('#tabC2P').addEventListener('click', () => switchTab('c2p'));
+        $('#tabStripe').addEventListener('click', () => switchTab('stripe'));
+
+        // ============================================================
+        //  C2P STEPPER
+        // ============================================================
+        function goToStep(step) {
+            currentC2PStep = step;
+
+            // Update circles
+            for (let i = 1; i <= 3; i++) {
+                const circle = $('#stepCircle' + i);
+                const label = $('#stepLabel' + i);
+                circle.classList.remove('active', 'completed');
+                label.classList.remove('active', 'completed');
+
+                if (i < step) {
+                    circle.classList.add('completed');
+                    circle.textContent = '\u2713';
+                    label.classList.add('completed');
+                } else if (i === step) {
+                    circle.classList.add('active');
+                    circle.textContent = i;
+                    label.classList.add('active');
+                } else {
+                    circle.textContent = i;
+                }
+            }
+
+            // Update connectors
+            for (let i = 1; i <= 2; i++) {
+                const conn = $('#stepConn' + i);
+                conn.classList.remove('completed', 'active');
+                if (i < step) {
+                    conn.classList.add('completed');
+                } else if (i === step - 1) {
+                    conn.classList.add('active');
+                }
+            }
+
+            // Show/hide steps
+            for (let i = 1; i <= 3; i++) {
+                const stepEl = $('#c2pStep' + i);
+                stepEl.classList.toggle('hidden', i !== step);
+            }
+
+            // Hide success/error/loading
+            $('#c2pSuccess').classList.remove('visible');
+            $('#c2pError').classList.remove('visible');
+            $('#c2pLoading').classList.remove('visible');
+            $('#c2pSuccess').style.display = 'none';
+            $('#c2pError').style.display = 'none';
+            $('#c2pLoading').style.display = 'none';
+
+            // If going to step 3, populate confirmation
+            if (step === 3) {
+                populateConfirmation();
+            }
+
+            // Focus first OTP input on step 2
+            if (step === 2) {
+                setTimeout(() => {
+                    const firstOtp = document.querySelector('.otp-digit');
+                    if (firstOtp) firstOtp.focus();
+                }, 300);
+            }
+        }
+
+        function resetC2PStepper() {
+            goToStep(1);
+            // Clear OTP inputs
+            document.querySelectorAll('.otp-digit').forEach(input => {
+                input.value = '';
+                input.classList.remove('filled');
+            });
+            otpCode = '';
+            $('#otpError').style.display = 'none';
+        }
+
+        // Step 1 -> Step 2
+        $('#c2pBtnStep1').addEventListener('click', function() {
+            const bank = $('#c2pBank').value;
+            const cedula = $('#c2pCedula').value.trim();
+            const phone = $('#c2pPhone').value.trim();
+
+            let valid = true;
+
+            // Validate bank
+            if (!bank) {
+                $('#c2pBank').classList.add('error');
+                valid = false;
+            } else {
+                $('#c2pBank').classList.remove('error');
+            }
+
+            // Validate cedula (V/E format)
+            const cedulaRegex = /^[VEJ]\d{6,9}$/i;
+            if (!cedula || !cedulaRegex.test(cedula)) {
+                $('#c2pCedula').classList.add('error');
+                valid = false;
+            } else {
+                $('#c2pCedula').classList.remove('error');
+            }
+
+            // Validate phone (0412, 0424, 0414, 0426, 0416 format)
+            const phoneRegex = /^0(412|424|414|426|416)\d{7}$/;
+            if (!phone || !phoneRegex.test(phone)) {
+                $('#c2pPhone').classList.add('error');
+                valid = false;
+            } else {
+                $('#c2pPhone').classList.remove('error');
+            }
+
+            if (!valid) {
+                // Show brief toast-style feedback
+                const btn = $('#c2pBtnStep1');
+                const orig = btn.textContent;
+                btn.textContent = '\u26A0 Verificá los campos';
+                btn.style.background = 'var(--error)';
+                setTimeout(() => {
+                    btn.textContent = orig;
+                    btn.style.background = '';
+                }, 1500);
+                return;
+            }
+
+            // Store bank info
+            const bankSelect = $('#c2pBank');
+            c2pBankCode = bank;
+            c2pBankName = bankSelect.options[bankSelect.selectedIndex].text;
+
+            // Simulate API call to initiate C2P
+            simulateC2PInitiate().then(() => {
+                goToStep(2);
+            }).catch(() => {
+                // If simulate fails (unlikely), show error
+                $('#c2pErrorMessage').textContent = 'Error al iniciar la transacción. Intentá de nuevo.';
+                showC2PError();
+            });
+        });
+
+        async function simulateC2PInitiate() {
+            return new Promise((resolve) => {
+                // Show loading briefly
+                const loading = $('#c2pLoading');
+                loading.style.display = 'flex';
+                loading.classList.add('visible');
+                $('#c2pLoadingText').textContent = 'Iniciando transacción C2P...';
+
+                setTimeout(() => {
+                    loading.classList.remove('visible');
+                    loading.style.display = 'none';
+                    resolve();
+                }, 800);
+            });
+        }
+
+        // Back buttons
+        $('#c2pBtnBack1').addEventListener('click', () => goToStep(1));
+        $('#c2pBtnBack2').addEventListener('click', () => goToStep(2));
+
+        // ============================================================
+        //  OTP INPUT HANDLING
+        // ============================================================
+        const otpInputs = document.querySelectorAll('.otp-digit');
+
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', function(e) {
+                const val = this.value;
+                // Only allow digits
+                if (val && !/^\d$/.test(val)) {
+                    this.value = '';
+                    return;
+                }
+
+                if (val) {
+                    this.classList.add('filled');
+                    // Auto-focus next
+                    if (index < 5) {
+                        otpInputs[index + 1].focus();
+                    }
+                } else {
+                    this.classList.remove('filled');
+                }
+
+                updateOTPCode();
+                $('#otpError').style.display = 'none';
+            });
+
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && !this.value && index > 0) {
+                    otpInputs[index - 1].focus();
+                    otpInputs[index - 1].value = '';
+                    otpInputs[index - 1].classList.remove('filled');
+                    updateOTPCode();
+                }
+                if (e.key === 'ArrowLeft' && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+                if (e.key === 'ArrowRight' && index < 5) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+
+            // Paste support
+            input.addEventListener('paste', function(e) {
+                e.preventDefault();
+                const pasted = (e.clipboardData || window.clipboardData).getData('text');
+                const digits = pasted.replace(/\D/g, '').slice(0, 6);
+                if (!digits) return;
+
+                for (let i = 0; i < digits.length; i++) {
+                    if (i < 6) {
+                        otpInputs[i].value = digits[i];
+                        otpInputs[i].classList.add('filled');
+                    }
+                }
+                const nextIdx = Math.min(digits.length, 5);
+                otpInputs[nextIdx].focus();
+                updateOTPCode();
+            });
+        });
+
+        function updateOTPCode() {
+            otpCode = '';
+            otpInputs.forEach(input => {
+                otpCode += input.value || '';
+            });
+        }
+
+        // Step 2 -> Step 3 (validate OTP)
+        $('#c2pBtnStep2').addEventListener('click', function() {
+            updateOTPCode();
+
+            if (otpCode.length !== 6) {
+                $('#otpError').style.display = 'block';
+                // Focus first empty
+                for (let i = 0; i < 6; i++) {
+                    if (!otpInputs[i].value) {
+                        otpInputs[i].focus();
+                        break;
+                    }
+                }
+                return;
+            }
+
+            $('#otpError').style.display = 'none';
+            goToStep(3);
+        });
+
+        // ============================================================
+        //  CONFIRMATION POPULATE
+        // ============================================================
+        function populateConfirmation() {
+            const bankSelect = $('#c2pBank');
+            const bankText = bankSelect.options[bankSelect.selectedIndex].text;
+            $('#confBank').textContent = bankText;
+            $('#confCedula').textContent = $('#c2pCedula').value.trim();
+            $('#confPhone').textContent = $('#c2pPhone').value.trim();
+            $('#confAmount').textContent = $('#c2pAmount').value || '$0.00';
+            $('#confOtp').textContent = '\u2022\u2022\u2022\u2022\u2022\u2022';
+        }
+
+        // ============================================================
+        //  C2P CONFIRM PAYMENT
+        // ============================================================
+        $('#c2pBtnConfirm').addEventListener('click', function() {
+            // Show loading
+            const loading = $('#c2pLoading');
+            loading.style.display = 'flex';
+            loading.classList.add('visible');
+            $('#c2pLoadingText').textContent = 'Procesando pago PagoMóvil...';
+
+            // Hide steps
+            $('#c2pStep3').classList.add('hidden');
+
+            // Simulate API call
+            simulateC2PConfirm().then((ref) => {
+                loading.classList.remove('visible');
+                loading.style.display = 'none';
+
+                // Show success
+                const success = $('#c2pSuccess');
+                success.style.display = 'flex';
+                success.classList.add('visible');
+                $('#c2pRefNumber').textContent = ref;
+                $('#c2pSuccessDetails').textContent =
+                    'Recibirás un comprobante por correo. Referencia: ' + ref;
+
+                // Save transaction to localStorage
+                saveTransaction('c2p', ref);
+
+            }).catch((err) => {
+                loading.classList.remove('visible');
+                loading.style.display = 'none';
+                $('#c2pStep3').classList.remove('hidden');
+
+                $('#c2pErrorMessage').textContent = err || 'Error al procesar el pago. Intentalo de nuevo.';
+                showC2PError();
+            });
+        });
+
+        async function simulateC2PConfirm() {
+            return new Promise((resolve, reject) => {
+                const delay = 1500 + Math.random() * 1000;
+                setTimeout(() => {
+                    // 90% success rate
+                    if (Math.random() < 0.9) {
+                        const ref = 'PM-' + Date.now().toString(36).toUpperCase() + '-' +
+                            String(Math.floor(Math.random() * 9000) + 1000);
+                        resolve(ref);
+                    } else {
+                        reject('El banco rechazó la transacción. Verificá tu saldo e intentá de nuevo.');
+                    }
+                }, delay);
+            });
+        }
+
+        function showC2PError() {
+            const error = $('#c2pError');
+            error.style.display = 'flex';
+            error.classList.add('visible');
+        }
+
+        $('#c2pBtnRetry').addEventListener('click', function() {
+            $('#c2pError').style.display = 'none';
+            $('#c2pError').classList.remove('visible');
+            $('#c2pStep3').classList.remove('hidden');
+            // Reset to step 3
+            goToStep(3);
+        });
+
+        // ============================================================
+        //  STRIPE PAYMENT
+        // ============================================================
+        $('#stripeBtnPay').addEventListener('click', function() {
+            // Validate fields
+            const name = $('#stripeName').value.trim();
+            const email = $('#stripeEmail').value.trim();
+            const address = $('#stripeAddress').value.trim();
+            const city = $('#stripeCity').value.trim();
+            const country = $('#stripeCountry').value;
+
+            let valid = true;
+
+            if (!name) { $('#stripeName').classList.add('error'); valid = false; } else { $('#stripeName').classList.remove('error'); }
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('#stripeEmail').classList.add('error'); valid = false; } else { $('#stripeEmail').classList.remove('error'); }
+            if (!address) { $('#stripeAddress').classList.add('error'); valid = false; } else { $('#stripeAddress').classList.remove('error'); }
+            if (!city) { $('#stripeCity').classList.add('error'); valid = false; } else { $('#stripeCity').classList.remove('error'); }
+            if (!country) { $('#stripeCountry').classList.add('error'); valid = false; } else { $('#stripeCountry').classList.remove('error'); }
+
+            if (!valid) {
+                const btn = $('#stripeBtnPay');
+                const orig = btn.textContent;
+                btn.textContent = '\u26A0 Completá todos los campos';
+                btn.style.background = 'var(--error)';
+                setTimeout(() => {
+                    btn.textContent = orig;
+                    btn.style.background = '';
+                }, 1500);
+                return;
+            }
+
+            // Show loading
+            const loading = $('#stripeLoading');
+            loading.style.display = 'flex';
+            loading.classList.add('visible');
+
+            // Hide form area
+            const stripeForm = $('#stripeForm');
+            stripeForm.style.display = 'none';
+            const badges = document.querySelector('.stripe-badges');
+            if (badges) badges.style.display = 'none';
+
+            // Simulate Stripe payment intent creation
+            simulateStripePayment().then((pi) => {
+                loading.classList.remove('visible');
+                loading.style.display = 'none';
+
+                const success = $('#stripeSuccess');
+                success.style.display = 'flex';
+                success.classList.add('visible');
+                $('#stripeRefNumber').textContent = pi;
+                $('#stripeSuccessDetails').textContent =
+                    'PaymentIntent ' + pi + ' — Recibirás un comprobante por correo electrónico.';
+
+                // Save transaction
+                saveTransaction('stripe', pi);
+
+            }).catch((err) => {
+                loading.classList.remove('visible');
+                loading.style.display = 'none';
+                stripeForm.style.display = 'block';
+                if (badges) badges.style.display = 'flex';
+
+                $('#stripeErrorMessage').textContent = err || 'Error al procesar el pago. Verificá los datos e intentá de nuevo.';
+                const errorScreen = $('#stripeError');
+                errorScreen.style.display = 'flex';
+                errorScreen.classList.add('visible');
+            });
+        });
+
+        async function simulateStripePayment() {
+            return new Promise((resolve, reject) => {
+                const delay = 1800 + Math.random() * 1500;
+                setTimeout(() => {
+                    if (Math.random() < 0.9) {
+                        const pi = 'pi_' + Date.now().toString(36) + '_' +
+                            String(Math.floor(Math.random() * 100000)).padStart(5, '0');
+                        resolve(pi);
+                    } else {
+                        reject('La tarjeta fue rechazada. Verificá los datos o usá otra tarjeta.');
+                    }
+                }, delay);
+            });
+        }
+
+        $('#stripeBtnRetry').addEventListener('click', function() {
+            $('#stripeError').style.display = 'none';
+            $('#stripeError').classList.remove('visible');
+            $('#stripeForm').style.display = 'block';
+            const badges = document.querySelector('.stripe-badges');
+            if (badges) badges.style.display = 'flex';
+        });
+
+        // ============================================================
+        //  CURRENCY SELECTOR
+        // ============================================================
+        document.querySelectorAll('.currency-option').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.currency-option').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedCurrency = this.dataset.currency;
+                renderOrderSummary();
+
+                // Update button text
+                const payBtn = $('#stripeBtnPay');
+                if (selectedCurrency === 'EUR') {
+                    payBtn.innerHTML = '\uD83D\uDCB3 Pagar con Tarjeta (\u20AC)';
+                } else {
+                    payBtn.innerHTML = '\uD83D\uDCB3 Pagar con Tarjeta ($)';
+                }
+            });
+        });
+
+        // ============================================================
+        //  SAVE TRANSACTION
+        // ============================================================
+        function saveTransaction(method, reference) {
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const shipping = subtotal >= 100 ? 0 : 12;
+            const iva = subtotal * 0.16;
+            const total = subtotal + shipping + iva;
+
+            const transaction = {
+                id: 'TXN-' + Date.now().toString(36).toUpperCase(),
+                method: method,
+                reference: reference,
+                amount: total,
+                currency: method === 'c2p' ? 'VES' : selectedCurrency,
+                status: 'completed',
+                createdAt: new Date().toISOString(),
+                cart: JSON.parse(JSON.stringify(cart)),
+                invoice: invoiceData ? JSON.parse(JSON.stringify(invoiceData)) : null
+            };
+
+            // Save to transactions history
+            let history = [];
+            try {
+                history = JSON.parse(localStorage.getItem('pulse_transactions') || '[]');
+            } catch (e) { history = []; }
+            history.push(transaction);
+            localStorage.setItem('pulse_transactions', JSON.stringify(history));
+
+            // Clear cart
+            localStorage.removeItem('pulse_cart');
+            localStorage.removeItem('pulse_invoice');
+
+            // Update badge
+            updateCartCount();
+
+            console.log('%cPULSE Payment ' + '\u2714', 'color: #00d4ff; font-size: 16px; font-weight: bold;');
+            console.log('Transaction:', transaction);
+        }
+
+        // ============================================================
+        //  NAVBAR SCROLL + MOBILE MENU
+        // ============================================================
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        if (window.scrollY > 20) {
+            document.getElementById('navbar').classList.add('scrolled');
+        }
+
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const links = document.getElementById('navLinks');
+            links.classList.toggle('open');
+            this.setAttribute('aria-expanded', links.classList.contains('open'));
+        });
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+        loadCartAndInvoice();
+
+        // Listen for storage changes from other tabs
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'pulse_cart' || e.key === 'pulse_invoice') {
+                loadCartAndInvoice();
+            }
+        });
+
+        // Poll for cross-tab updates
+        setInterval(function() {
+            const storedCart = localStorage.getItem('pulse_cart');
+            const storedInvoice = localStorage.getItem('pulse_invoice');
+            if (storedCart) {
+                try {
+                    const parsed = JSON.parse(storedCart);
+                    if (JSON.stringify(parsed) !== JSON.stringify(cart)) {
+                        loadCartAndInvoice();
+                    }
+                } catch (e) {}
+            }
+        }, 2000);
+
+        console.log('%cPULSE Checkout ' + '\u2714', 'color: #00d4ff; font-size: 16px; font-weight: bold;');
+        console.log('%c' + cart.length + ' producto(s) — Métodos: C2P + Stripe', 'color: #8b8ba7; font-size: 12px;');
+    </script>
+
+</body>
+</html>

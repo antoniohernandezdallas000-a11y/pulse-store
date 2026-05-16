@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://pulse.store/</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pulse.store/"/>
+    <image:image>
+      <image:loc>https://pulse.store/img/og-pulse-home.jpg</image:loc>
+      <image:title>PULSE Tienda Tech Venezuela</image:title>
+      <image:caption>Banner principal de PULSE tecnología que late contigo</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulse.store/catalog/</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/catalog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/catalog/"/>
+  </url>
+  <url>
+    <loc>https://pulse.store/en/</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/"/>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pulse.store/"/>
+  </url>
+  <url>
+    <loc>https://pulse.store/en/catalog/</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/catalog/"/>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/catalog/"/>
+  </url>
+  <!-- Páginas de producto (ejemplos representativos) -->
+  <url>
+    <loc>https://pulse.store/product/macbook-pro-14-m3-pro/</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/product/macbook-pro-14-m3-pro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/product/macbook-pro-14-m3-pro/"/>
+    <image:image>
+      <image:loc>https://pulse.store/img/products/macbook-pro-14-m3.jpg</image:loc>
+      <image:title>MacBook Pro 14" M3 Pro</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulse.store/product/iphone-15-pro-max-256gb/</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/product/iphone-15-pro-max-256gb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/product/iphone-15-pro-max-256gb/"/>
+    <image:image>
+      <image:loc>https://pulse.store/img/products/iphone-15-pro-max.jpg</image:loc>
+      <image:title>iPhone 15 Pro Max 256GB</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pulse.store/product/airpods-pro-2-usb-c/</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/product/airpods-pro-2-usb-c/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/product/airpods-pro-2-usb-c/"/>
+  </url>
+  <url>
+    <loc>https://pulse.store/product/macbook-air-m3-15/</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/product/macbook-air-m3-15/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/product/macbook-air-m3-15/"/>
+  </url>
+  <url>
+    <loc>https://pulse.store/product/ipad-air-m2-11/</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/product/ipad-air-m2-11/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/product/ipad-air-m2-11/"/>
+  </url>
+  <url>
+    <loc>https://pulse.store/product/ps5-slim-digital/</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/product/ps5-slim-digital/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/product/ps5-slim-digital/"/>
+  </url>
+  <url>
+    <loc>https://pulse.store/product/apple-watch-ultra-2/</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/product/apple-watch-ultra-2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/product/apple-watch-ultra-2/"/>
+  </url>
+  <url>
+    <loc>https://pulse.store/product/samsung-galaxy-s24-ultra/</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/product/samsung-galaxy-s24-ultra/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/product/samsung-galaxy-s24-ultra/"/>
+  </url>
+  <url>
+    <loc>https://pulse.store/product/hyperx-cloud-alpha/</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/product/hyperx-cloud-alpha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/product/hyperx-cloud-alpha/"/>
+  </url>
+  <!-- Páginas funcionales (sin index, pero en sitemap por referencia) -->
+  <url>
+    <loc>https://pulse.store/cart/</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://pulse.store/checkout/</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://pulse.store/login/</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://pulse.store/register/</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://pulse.store/dashboard/</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://pulse.store/en/cart/</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/cart/"/>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/cart/"/>
+  </url>
+  <url>
+    <loc>https://pulse.store/en/checkout/</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pulse.store/en/checkout/"/>
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://pulse.store/checkout/"/>
+  </url>
+</urlset>

@@ -1,0 +1,1314 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Producto — PULSE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #181825;
+            --bg-card-hover: #1e1e32;
+            --bg-glass: rgba(24, 24, 37, 0.7);
+            --text-primary: #f0f0f5;
+            --text-secondary: #8b8ba7;
+            --text-muted: #5c5c78;
+            --accent: #00d4ff;
+            --accent-hover: #33ddff;
+            --accent-glow: rgba(0,212,255,0.15);
+            --accent-gradient: linear-gradient(135deg,#00d4ff,#7b2ff7);
+            --success: #00e676;
+            --error: #ff1744;
+            --warning: #ffc107;
+            --border: rgba(255,255,255,0.06);
+            --border-hover: rgba(255,255,255,0.12);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md: 0 8px 32px rgba(0,0,0,0.4);
+            --shadow-lg: 0 16px 64px rgba(0,0,0,0.5);
+            --shadow-glow: 0 0 30px rgba(0,212,255,0.1);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --nav-height: 72px;
+            --max-width: 1280px;
+            --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height:1.6;
+            min-height:100vh;
+            overflow-x:hidden;
+        }
+        a { color:var(--accent); text-decoration:none; transition:var(--transition); }
+        a:hover { color:var(--accent-hover); }
+        img { max-width:100%; height:auto; display:block; }
+        ::-webkit-scrollbar { width:6px; }
+        ::-webkit-scrollbar-track { background:var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background:var(--text-muted); border-radius:3px; }
+        ::-webkit-scrollbar-thumb:hover { background:var(--text-secondary); }
+
+        .container { max-width:var(--max-width); margin:0 auto; padding:0 24px; }
+
+        .section-label {
+            display:inline-flex; align-items:center; gap:8px;
+            font-size:0.75rem; font-weight:600; letter-spacing:0.15em;
+            text-transform:uppercase; color:var(--accent); margin-bottom:12px;
+        }
+        .section-label::before {
+            content:''; width:24px; height:1.5px; background:var(--accent);
+        }
+        .section-title {
+            font-size:clamp(1.6rem,3.5vw,2.4rem);
+            font-weight:700; letter-spacing:-0.02em; line-height:1.15; margin-bottom:16px;
+        }
+        .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+
+        /* NAVBAR */
+        .navbar {
+            position:fixed; top:0; left:0; right:0; height:var(--nav-height);
+            z-index:1000;
+            background:rgba(10,10,15,0.85);
+            backdrop-filter:blur(20px) saturate(1.5);
+            -webkit-backdrop-filter:blur(20px) saturate(1.5);
+            border-bottom:1px solid var(--border);
+            transition:var(--transition);
+        }
+        .navbar.scrolled {
+            background:rgba(10,10,15,0.95);
+            box-shadow:0 4px 30px rgba(0,0,0,0.3);
+        }
+        .nav-inner {
+            display:flex; align-items:center; justify-content:space-between;
+            height:100%; max-width:var(--max-width); margin:0 auto; padding:0 24px;
+        }
+        .nav-logo {
+            display:flex; align-items:center; gap:10px;
+            font-size:1.5rem; font-weight:800; letter-spacing:-0.03em;
+            color:var(--text-primary); text-decoration:none;
+        }
+        .nav-logo:hover { color:var(--text-primary); }
+        .nav-logo .logo-icon {
+            width:36px; height:36px;
+            background:var(--accent-gradient);
+            border-radius:var(--radius-sm);
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.1rem; font-weight:800; color:#fff;
+        }
+        .nav-logo span {
+            background:var(--accent-gradient);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .nav-links { display:flex; align-items:center; gap:32px; list-style:none; }
+        .nav-links a {
+            font-size:0.87rem; font-weight:500; color:var(--text-secondary);
+            position:relative; padding:4px 0;
+        }
+        .nav-links a::after {
+            content:''; position:absolute; bottom:-2px; left:0;
+            width:0; height:2px; background:var(--accent);
+            transition:var(--transition); border-radius:1px;
+        }
+        .nav-links a:hover { color:var(--text-primary); }
+        .nav-links a:hover::after { width:100%; }
+        .nav-actions { display:flex; align-items:center; gap:16px; }
+        .nav-btn {
+            background:none; border:none; color:var(--text-secondary);
+            cursor:pointer; padding:8px; border-radius:var(--radius-sm);
+            transition:var(--transition); position:relative;
+            font-size:1.2rem; display:flex; align-items:center;
+        }
+        .nav-btn:hover { color:var(--text-primary); background:var(--bg-card); }
+        .nav-btn .badge {
+            position:absolute; top:2px; right:2px;
+            background:var(--accent); color:var(--bg-primary);
+            font-size:0.6rem; font-weight:700;
+            width:18px; height:18px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+        }
+        .btn-primary-nav {
+            padding:8px 20px; background:var(--accent-gradient);
+            border:none; border-radius:var(--radius-sm);
+            color:#fff; font-weight:600; font-size:0.85rem;
+            cursor:pointer; transition:var(--transition);
+        }
+        .btn-primary-nav:hover { transform:translateY(-1px); box-shadow:var(--shadow-glow); }
+        .lang-switch { display:flex; gap:2px; background:var(--bg-card); border-radius:var(--radius-sm); padding:2px; }
+        .lang-btn {
+            background:none; border:none; color:var(--text-muted);
+            padding:4px 10px; font-size:0.75rem; font-weight:600;
+            border-radius:6px; cursor:pointer; transition:var(--transition);
+        }
+        .lang-btn.active { background:var(--accent); color:var(--bg-primary); }
+        .lang-btn:hover:not(.active) { color:var(--text-secondary); }
+        .menu-toggle { display:none; background:none; border:none; color:var(--text-primary); font-size:1.5rem; cursor:pointer; padding:8px; }
+
+        /* PRODUCT PAGE */
+        .product-page { padding-top:calc(var(--nav-height) + 32px); padding-bottom:80px; min-height:100vh; }
+        .breadcrumb {
+            display:flex; align-items:center; gap:8px; font-size:0.85rem;
+            color:var(--text-muted); margin-bottom:32px; flex-wrap:wrap;
+        }
+        .breadcrumb a { color:var(--text-secondary); transition:var(--transition); }
+        .breadcrumb a:hover { color:var(--accent); }
+        .breadcrumb .separator { color:var(--text-muted); font-size:0.75rem; }
+        .breadcrumb .current { color:var(--accent); font-weight:500; }
+
+        .product-layout {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:56px;
+            align-items:start;
+            margin-bottom:64px;
+            animation:fadeInUp 0.6s ease forwards;
+        }
+
+        /* Gallery */
+        .product-gallery { position:sticky; top:calc(var(--nav-height) + 32px); }
+        .gallery-main {
+            position:relative;
+            background:var(--bg-card);
+            border:1px solid var(--border);
+            border-radius:var(--radius-lg);
+            overflow:hidden;
+            aspect-ratio:1/1;
+            max-height:520px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin-bottom:16px;
+            transition:var(--transition);
+        }
+        .gallery-main:hover { border-color:var(--border-hover); }
+        .gallery-main .main-image-content {
+            font-size:6rem;
+            transition:transform 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease;
+            user-select:none;
+        }
+        .gallery-main .main-image-content.switching { opacity:0; transform:scale(0.85); }
+        .gallery-main .gallery-badge {
+            position:absolute; top:16px; left:16px; z-index:2;
+            padding:6px 14px; border-radius:100px;
+            font-size:0.7rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;
+            background:var(--accent); color:var(--bg-primary);
+        }
+        .gallery-main .gallery-badge.sale { background:var(--error); color:#fff; }
+        .gallery-main .gallery-zoom-hint {
+            position:absolute; bottom:16px; right:16px;
+            background:var(--bg-glass); backdrop-filter:blur(8px);
+            padding:6px 12px; border-radius:100px; font-size:0.7rem;
+            color:var(--text-secondary); border:1px solid var(--border);
+            pointer-events:none; opacity:0; transition:var(--transition);
+        }
+        .gallery-main:hover .gallery-zoom-hint { opacity:1; }
+        .gallery-thumbs { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+        .gallery-thumb {
+            aspect-ratio:1/1; background:var(--bg-card);
+            border:2px solid var(--border); border-radius:var(--radius-md);
+            cursor:pointer; display:flex; align-items:center; justify-content:center;
+            font-size:2rem; transition:var(--transition);
+            overflow:hidden; position:relative;
+        }
+        .gallery-thumb:hover { border-color:var(--border-hover); background:var(--bg-card-hover); }
+        .gallery-thumb.active { border-color:var(--accent); box-shadow:0 0 20px var(--accent-glow); }
+
+        /* Product Info */
+        .product-info { display:flex; flex-direction:column; gap:20px; }
+        .product-info .product-category {
+            font-size:0.75rem; font-weight:600; text-transform:uppercase;
+            letter-spacing:0.12em; color:var(--accent);
+        }
+        .product-info h1 { font-size:clamp(1.6rem,3vw,2.4rem); font-weight:800; letter-spacing:-0.02em; line-height:1.1; }
+        .product-rating { display:flex; align-items:center; gap:10px; }
+        .product-rating .stars { display:flex; gap:2px; font-size:1.1rem; color:var(--warning); }
+        .product-rating .stars .star-empty { color:var(--text-muted); opacity:0.3; }
+        .product-rating .rating-value { font-weight:600; font-size:0.95rem; }
+        .product-rating .rating-count { color:var(--text-muted); font-size:0.85rem; }
+        .product-rating .rating-divider { width:4px; height:4px; background:var(--text-muted); border-radius:50%; opacity:0.4; }
+
+        .product-pricing {
+            display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+            padding:16px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+        }
+        .product-pricing .price-usd { font-size:2rem; font-weight:800; color:var(--accent); letter-spacing:-0.02em; }
+        .product-pricing .price-old { font-size:1.1rem; color:var(--text-muted); text-decoration:line-through; font-weight:500; }
+        .product-pricing .price-ves { font-size:1rem; color:var(--text-secondary); font-weight:500; }
+        .product-pricing .price-ves span { color:var(--text-muted); font-weight:400; }
+        .product-pricing .discount-badge {
+            padding:4px 12px; background:rgba(255,23,68,0.15);
+            border:1px solid rgba(255,23,68,0.25); border-radius:100px;
+            font-size:0.75rem; font-weight:700; color:var(--error);
+        }
+
+        .product-description { color:var(--text-secondary); font-size:0.95rem; line-height:1.75; }
+        .product-description .short-desc { font-size:1.05rem; font-weight:500; color:var(--text-primary); margin-bottom:8px; }
+
+        .product-badges { display:flex; gap:12px; flex-wrap:wrap; }
+        .product-badge {
+            display:inline-flex; align-items:center; gap:6px;
+            padding:8px 14px; background:var(--bg-card);
+            border:1px solid var(--border); border-radius:var(--radius-sm);
+            font-size:0.82rem; font-weight:500; color:var(--text-secondary);
+            transition:var(--transition);
+        }
+        .product-badge:hover { border-color:var(--border-hover); }
+        .product-badge .badge-icon { font-size:1rem; }
+        .product-badge.shipping-free { border-color:rgba(0,230,118,0.2); background:rgba(0,230,118,0.05); color:var(--success); }
+        .product-badge.warranty { border-color:rgba(0,212,255,0.2); background:rgba(0,212,255,0.05); color:var(--accent); }
+
+        .product-actions { display:flex; flex-direction:column; gap:16px; padding-top:8px; }
+        .qty-row { display:flex; align-items:center; gap:16px; }
+        .qty-row .qty-label { font-size:0.85rem; font-weight:500; color:var(--text-secondary); }
+        .qty-selector {
+            display:flex; align-items:center; gap:4px;
+            background:var(--bg-card); border:1px solid var(--border);
+            border-radius:var(--radius-sm); padding:4px;
+        }
+        .qty-selector button {
+            width:36px; height:36px; border:none; background:transparent;
+            color:var(--text-primary); font-size:1.2rem; font-weight:600;
+            cursor:pointer; border-radius:6px; transition:var(--transition);
+            display:flex; align-items:center; justify-content:center;
+            font-family:var(--font-sans);
+        }
+        .qty-selector button:hover { background:var(--accent-glow); color:var(--accent); }
+        .qty-selector button:disabled { opacity:0.3; cursor:not-allowed; }
+        .qty-selector button:disabled:hover { background:transparent; color:var(--text-primary); }
+        .qty-selector .qty-display {
+            min-width:36px; text-align:center; font-weight:700;
+            font-size:1rem; font-family:var(--font-mono); color:var(--text-primary);
+        }
+        .stock-info { font-size:0.85rem; color:var(--text-secondary); }
+        .stock-info .stock-count { color:var(--success); font-weight:600; }
+        .stock-info .stock-count.low { color:var(--warning); }
+        .stock-info .stock-count.out { color:var(--error); }
+
+        .action-buttons { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+        .btn-add-cart {
+            padding:16px 24px; background:var(--accent-gradient);
+            border:none; border-radius:var(--radius-sm); color:#fff;
+            font-weight:700; font-size:0.95rem; cursor:pointer;
+            transition:var(--transition); display:flex; align-items:center;
+            justify-content:center; gap:8px; font-family:var(--font-sans);
+            position:relative; overflow:hidden;
+        }
+        .btn-add-cart::before {
+            content:''; position:absolute; inset:0;
+            background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.1) 100%);
+            pointer-events:none;
+        }
+        .btn-add-cart:hover { transform:translateY(-2px); box-shadow:0 8px 40px rgba(0,212,255,0.3); }
+        .btn-add-cart:active { transform:translateY(0); }
+        .btn-add-cart.added { background:var(--success); box-shadow:0 8px 40px rgba(0,230,118,0.3); }
+        .btn-add-cart.added::before { display:none; }
+
+        .btn-buy-now {
+            padding:16px 24px; background:transparent;
+            border:1px solid var(--border); border-radius:var(--radius-sm);
+            color:var(--text-primary); font-weight:700; font-size:0.95rem;
+            cursor:pointer; transition:var(--transition); display:flex;
+            align-items:center; justify-content:center; gap:8px;
+            font-family:var(--font-sans);
+        }
+        .btn-buy-now:hover { border-color:var(--accent); background:var(--accent-glow); color:var(--accent); transform:translateY(-2px); }
+
+        .payment-info {
+            display:flex; align-items:center; gap:12px;
+            padding:12px 16px; background:var(--bg-card);
+            border:1px solid var(--border); border-radius:var(--radius-sm);
+            font-size:0.8rem; color:var(--text-muted);
+        }
+        .payment-info .payment-icons { display:flex; gap:8px; font-size:1.2rem; opacity:0.6; }
+
+        /* Specs */
+        .specs-section { margin-bottom:64px; }
+        .specs-table { width:100%; border-collapse:collapse; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; }
+        .specs-table tr { border-bottom:1px solid var(--border); }
+        .specs-table tr:last-child { border-bottom:none; }
+        .specs-table td { padding:16px 24px; font-size:0.9rem; }
+        .specs-table td:first-child { color:var(--text-muted); font-weight:500; width:35%; background:rgba(255,255,255,0.015); }
+        .specs-table td:last-child { color:var(--text-primary); font-weight:400; }
+
+        /* Related */
+        .related-section { margin-bottom:64px; }
+        .related-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:32px; gap:24px; }
+        .related-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+        .related-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; transition:var(--transition); cursor:pointer; position:relative; }
+        .related-card:hover { border-color:var(--border-hover); transform:translateY(-6px); box-shadow:var(--shadow-md); }
+        .related-card .rc-image { height:160px; background:var(--bg-secondary); display:flex; align-items:center; justify-content:center; font-size:3rem; position:relative; }
+        .related-card .rc-image .rc-badge { position:absolute; top:10px; left:10px; padding:3px 10px; border-radius:100px; font-size:0.6rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; background:var(--accent); color:var(--bg-primary); }
+        .related-card .rc-image .rc-badge.sale { background:var(--error); color:#fff; }
+        .related-card .rc-body { padding:16px 20px 20px; }
+        .related-card .rc-body .rc-category { font-size:0.65rem; font-weight:500; color:var(--accent); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:4px; }
+        .related-card .rc-body h4 { font-size:0.9rem; font-weight:600; margin-bottom:4px; line-height:1.3; }
+        .related-card .rc-body .rc-desc { font-size:0.78rem; color:var(--text-secondary); margin-bottom:12px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+        .related-card .rc-body .rc-footer { display:flex; align-items:center; justify-content:space-between; }
+        .related-card .rc-body .rc-price { font-size:1.15rem; font-weight:700; color:var(--accent); }
+        .related-card .rc-body .rc-price-old { font-size:0.75rem; color:var(--text-muted); text-decoration:line-through; margin-left:6px; }
+        .related-card .rc-body .rc-btn { background:none; border:1px solid var(--border); color:var(--text-primary); padding:6px 12px; border-radius:var(--radius-sm); cursor:pointer; transition:var(--transition); font-weight:500; font-size:0.78rem; font-family:var(--font-sans); }
+        .related-card .rc-body .rc-btn:hover { background:var(--accent); border-color:var(--accent); color:var(--bg-primary); }
+
+        /* Reviews */
+        .reviews-section { margin-bottom:64px; }
+        .reviews-summary { display:flex; align-items:center; gap:32px; padding:32px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); margin-bottom:32px; flex-wrap:wrap; }
+        .reviews-summary .rs-score { text-align:center; min-width:100px; }
+        .reviews-summary .rs-score .score-number { font-size:2.5rem; font-weight:800; color:var(--text-primary); line-height:1; }
+        .reviews-summary .rs-score .score-stars { font-size:1rem; color:var(--warning); margin:4px 0; }
+        .reviews-summary .rs-score .score-total { font-size:0.78rem; color:var(--text-muted); }
+        .reviews-summary .rs-bars { flex:1; display:flex; flex-direction:column; gap:6px; min-width:200px; }
+        .reviews-summary .rs-bar-row { display:flex; align-items:center; gap:10px; font-size:0.78rem; }
+        .reviews-summary .rs-bar-row .bar-label { color:var(--text-muted); min-width:30px; text-align:right; }
+        .reviews-summary .rs-bar-row .bar-track { flex:1; height:6px; background:var(--bg-primary); border-radius:3px; overflow:hidden; }
+        .reviews-summary .rs-bar-row .bar-fill { height:100%; background:var(--warning); border-radius:3px; }
+        .reviews-summary .rs-bar-row .bar-count { color:var(--text-muted); min-width:24px; }
+
+        .reviews-list { display:flex; flex-direction:column; gap:16px; }
+        .review-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:24px; transition:var(--transition); }
+        .review-card:hover { border-color:var(--border-hover); }
+        .review-card .review-header { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+        .review-card .review-header .review-avatar { width:40px; height:40px; border-radius:50%; background:var(--accent-glow); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; color:var(--accent); border:1px solid rgba(0,212,255,0.2); }
+        .review-card .review-header .review-meta h4 { font-size:0.9rem; font-weight:600; }
+        .review-card .review-header .review-meta .review-date { font-size:0.75rem; color:var(--text-muted); }
+        .review-card .review-header .review-stars { margin-left:auto; font-size:0.9rem; color:var(--warning); }
+        .review-card .review-body { font-size:0.88rem; color:var(--text-secondary); line-height:1.7; }
+        .review-card .review-body .review-verified { display:inline-flex; align-items:center; gap:4px; margin-top:8px; font-size:0.75rem; color:var(--success); font-weight:500; }
+        .reviews-more { text-align:center; margin-top:24px; }
+        .reviews-more button { padding:12px 28px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-secondary); font-weight:600; font-size:0.85rem; cursor:pointer; transition:var(--transition); font-family:var(--font-sans); }
+        .reviews-more button:hover { border-color:var(--accent); color:var(--accent); }
+
+        /* FOOTER */
+        .footer { background:var(--bg-secondary); border-top:1px solid var(--border); padding:60px 0 32px; }
+        .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+        .footer-brand p { color:var(--text-secondary); font-size:0.9rem; max-width:320px; margin-top:16px; line-height:1.7; }
+        .footer-brand .social-links { display:flex; gap:12px; margin-top:24px; }
+        .footer-brand .social-links a { width:40px; height:40px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; color:var(--text-secondary); font-size:1.1rem; transition:var(--transition); }
+        .footer-brand .social-links a:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+        .footer-col h4 { font-size:0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:20px; }
+        .footer-col ul { list-style:none; }
+        .footer-col ul li { margin-bottom:12px; }
+        .footer-col ul li a { color:var(--text-secondary); font-size:0.9rem; }
+        .footer-col ul li a:hover { color:var(--accent); }
+        .footer-bottom { padding-top:24px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+        .footer-bottom p { font-size:0.85rem; color:var(--text-muted); }
+        .footer-bottom .payment-icons { display:flex; gap:12px; font-size:1.5rem; opacity:0.6; }
+
+        /* Toast */
+        .toast-container { position:fixed; bottom:32px; right:32px; z-index:3000; display:flex; flex-direction:column; gap:12px; pointer-events:none; }
+        .toast { background:var(--bg-glass); backdrop-filter:blur(16px) saturate(1.5); -webkit-backdrop-filter:blur(16px) saturate(1.5); border:1px solid var(--border); border-radius:var(--radius-md); padding:14px 20px; color:var(--text-primary); font-size:0.88rem; font-weight:500; display:flex; align-items:center; gap:12px; box-shadow:0 8px 40px rgba(0,0,0,0.4); transform:translateY(120px); opacity:0; transition:all 0.4s cubic-bezier(0.16,1,0.3,1); pointer-events:auto; max-width:380px; font-family:var(--font-sans); }
+        .toast.visible { transform:translateY(0); opacity:1; }
+        .toast.success { border-color:rgba(0,230,118,0.3); }
+        .toast.success .toast-icon { color:var(--success); }
+        .toast .toast-icon { font-size:1.2rem; flex-shrink:0; }
+        .toast .toast-close { margin-left:auto; background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:1.1rem; padding:2px 4px; transition:var(--transition); }
+        .toast .toast-close:hover { color:var(--text-primary); }
+
+        /* Not found */
+        .product-not-found { display:none; text-align:center; padding:80px 20px; }
+        .product-not-found .nf-icon { font-size:4rem; margin-bottom:20px; opacity:0.4; }
+        .product-not-found h2 { font-size:1.5rem; font-weight:600; margin-bottom:12px; }
+        .product-not-found p { color:var(--text-secondary); margin-bottom:28px; font-size:1rem; }
+        .product-not-found .btn-back { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; background:var(--accent-gradient); border:none; border-radius:var(--radius-sm); color:#fff; font-weight:600; font-size:0.95rem; text-decoration:none; }
+
+        /* Responsive */
+        @media (max-width:1024px) {
+            .product-layout { grid-template-columns:1fr; gap:40px; }
+            .product-gallery { position:static; }
+            .gallery-main { max-height:420px; }
+            .related-grid { grid-template-columns:repeat(2,1fr); }
+        }
+        @media (max-width:768px) {
+            .nav-links { display:none; }
+            .menu-toggle { display:block; }
+            .nav-links.open { display:flex; flex-direction:column; position:absolute; top:var(--nav-height); left:0; right:0; background:var(--bg-glass); backdrop-filter:blur(20px); padding:24px; gap:16px; border-bottom:1px solid var(--border); }
+            .gallery-main { max-height:340px; }
+            .gallery-main .main-image-content { font-size:4.5rem; }
+            .action-buttons { grid-template-columns:1fr; }
+            .related-grid { grid-template-columns:1fr; }
+            .related-header { flex-direction:column; align-items:flex-start; }
+            .reviews-summary { flex-direction:column; align-items:flex-start; gap:20px; }
+            .specs-table td { padding:12px 16px; font-size:0.82rem; }
+            .specs-table td:first-child { width:40%; }
+            .footer-grid { grid-template-columns:1fr 1fr; gap:32px; }
+            .product-pricing .price-usd { font-size:1.6rem; }
+        }
+        @media (max-width:480px) {
+            .product-page { padding-top:calc(var(--nav-height) + 16px); padding-bottom:48px; }
+            .gallery-main { max-height:280px; }
+            .gallery-main .main-image-content { font-size:3.5rem; }
+            .gallery-thumb { font-size:1.4rem; }
+            .footer-grid { grid-template-columns:1fr; }
+            .breadcrumb { font-size:0.78rem; margin-bottom:20px; }
+            .product-info h1 { font-size:1.4rem; }
+            .payment-info { flex-wrap:wrap; }
+            .toast-container { left:16px; right:16px; bottom:16px; }
+            .toast { max-width:100%; }
+        }
+
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+        .fade-in-section { opacity:0; transform:translateY(20px); transition:opacity 0.6s ease,transform 0.6s ease; }
+        .fade-in-section.visible { opacity:1; transform:translateY(0); }
+    </style>
+</head>
+<body>
+<nav class="navbar" id="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="PULSE inicio">
+            <div class="logo-icon">P</div>
+            <span>PULSE</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="catalog.html">Catálogo</a></li>
+            <li><a href="catalog.html?category=laptops">Laptops</a></li>
+            <li><a href="catalog.html?category=smartphones">Smartphones</a></li>
+            <li><a href="catalog.html?category=gaming">Gaming</a></li>
+            <li><a href="index.html#about">Nosotros</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="lang-switch" aria-label="Selector de idioma">
+                <button class="lang-btn active" data-lang="es" aria-label="Español">ES</button>
+                <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+            </div>
+            <button class="nav-btn" aria-label="Buscar" title="Buscar">&#x1F50D;</button>
+            <a href="login.html" class="nav-btn" aria-label="Mi cuenta" title="Mi cuenta">&#x1F464;</a>
+            <a href="cart.html" class="nav-btn" aria-label="Carrito" title="Carrito">
+                &#x1F6D2;
+                <span class="badge" id="cartCount">0</span>
+            </a>
+            <a href="login.html" class="btn-primary-nav">Ingresar</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menú" aria-expanded="false">&#x2630;</button>
+        </div>
+    </div>
+</nav>
+
+<main class="product-page" id="productPage">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb" id="breadcrumb">
+            <a href="index.html">Inicio</a>
+            <span class="separator">/</span>
+            <a href="catalog.html" id="breadcrumbCategory">Catálogo</a>
+            <span class="separator">/</span>
+            <span class="current" id="breadcrumbProduct">Producto</span>
+        </nav>
+
+        <div class="product-not-found" id="productNotFound">
+            <div class="nf-icon">&#x1F50D;</div>
+            <h2>Producto no encontrado</h2>
+            <p>El producto que buscás no existe o ha sido eliminado.</p>
+            <a href="catalog.html" class="btn-back">Volver al catálogo &#x2192;</a>
+        </div>
+
+        <div class="product-layout" id="productLayout" style="display:none;">
+            <!-- LEFT: Gallery -->
+            <div class="product-gallery" id="productGallery">
+                <div class="gallery-main" id="galleryMain">
+                    <span class="gallery-badge" id="galleryBadge"></span>
+                    <div class="main-image-content" id="mainImage">&#x1F4BB;</div>
+                    <span class="gallery-zoom-hint">&#x1F50D; Click para ampliar</span>
+                </div>
+                <div class="gallery-thumbs" id="galleryThumbs"></div>
+            </div>
+
+            <!-- RIGHT: Info -->
+            <div class="product-info" id="productInfo">
+                <div class="product-category" id="productCategory">Categoría</div>
+                <h1 id="productName">Nombre del Producto</h1>
+
+                <div class="product-rating">
+                    <div class="stars" id="ratingStars"></div>
+                    <span class="rating-value" id="ratingValue">4.8</span>
+                    <span class="rating-divider"></span>
+                    <span class="rating-count" id="ratingCount">127 reseñas</span>
+                </div>
+
+                <div class="product-pricing">
+                    <span class="price-usd" id="priceUSD">$1,299</span>
+                    <span class="price-old" id="priceOld"></span>
+                    <span class="discount-badge" id="discountBadge" style="display:none;"></span>
+                    <span class="price-ves" id="priceVES">Bs 77,940 <span>~</span></span>
+                </div>
+
+                <div class="product-description">
+                    <div class="short-desc" id="shortDesc">Descripción corta del producto.</div>
+                    <p id="longDesc">Descripción larga con más detalles sobre las características y beneficios del producto.</p>
+                </div>
+
+                <div class="product-badges" id="productBadges">
+                    <span class="product-badge shipping-free"><span class="badge-icon">&#x1F69A;</span>Envío gratis</span>
+                    <span class="product-badge warranty"><span class="badge-icon">&#x1F512;</span>Garantía 12 meses</span>
+                </div>
+
+                <div class="product-actions">
+                    <div class="qty-row">
+                        <span class="qty-label">Cantidad</span>
+                        <div class="qty-selector">
+                            <button id="qtyMinus" aria-label="Reducir cantidad">−</button>
+                            <span class="qty-display" id="qtyDisplay">1</span>
+                            <button id="qtyPlus" aria-label="Aumentar cantidad">+</button>
+                        </div>
+                        <span class="stock-info" id="stockInfo"><span class="stock-count" id="stockCount">15</span> en stock</span>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-add-cart" id="btnAddCart">&#x1F6D2; Agregar al carrito</button>
+                        <button class="btn-buy-now" id="btnBuyNow">Comprar ahora &#x2192;</button>
+                    </div>
+
+                    <div class="payment-info">
+                        <span class="payment-icons">
+                            <span>&#x1F1FB;&#x1F1EA;</span>
+                            <span>&#x24;&#x1F4B3;</span>
+                            <span>&#x1F4B0;</span>
+                        </span>
+                        <span>Pago seguro vía PagoMóvil, Zelle y Stripe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPECS -->
+        <section class="specs-section fade-in-section" id="specsSection">
+            <div class="section-label">Especificaciones</div>
+            <h2 class="section-title">Ficha técnica</h2>
+            <table class="specs-table"><tbody id="specsBody"></tbody></table>
+        </section>
+
+        <!-- RELATED -->
+        <section class="related-section fade-in-section" id="relatedSection">
+            <div class="related-header">
+                <div>
+                    <div class="section-label">Relacionados</div>
+                    <h2 class="section-title">Productos que te pueden <span style="background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">interesar</span></h2>
+                </div>
+                <a href="catalog.html" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-weight:600;font-size:0.85rem;white-space:nowrap;">Ver todo &#x2192;</a>
+            </div>
+            <div class="related-grid" id="relatedGrid"></div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="reviews-section fade-in-section" id="reviewsSection">
+            <div class="section-label">Reseñas</div>
+            <h2 class="section-title">Lo que dicen <span style="background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">nuestros clientes</span></h2>
+            <div class="reviews-summary">
+                <div class="rs-score">
+                    <div class="score-number" id="rsScoreNumber">4.8</div>
+                    <div class="score-stars" id="rsScoreStars">★★★★★</div>
+                    <div class="score-total" id="rsScoreTotal">127 reseñas</div>
+                </div>
+                <div class="rs-bars" id="rsBars"></div>
+            </div>
+            <div class="reviews-list" id="reviewsList"></div>
+            <div class="reviews-more"><button id="btnMoreReviews">Cargar más reseñas</button></div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo" style="margin-bottom:16px;">
+                    <div class="logo-icon">P</div>
+                    <span>PULSE</span>
+                </a>
+                <p>Tu tienda de tecnología con los mejores precios, garantía real y envíos a toda Venezuela y el mundo. PULSE late con vos.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram">&#x1F4F8;</a>
+                    <a href="#" aria-label="WhatsApp">&#x1F4AC;</a>
+                    <a href="#" aria-label="Twitter/X">&#x1D54F;</a>
+                    <a href="#" aria-label="TikTok">&#x266B;</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Productos</h4>
+                <ul>
+                    <li><a href="catalog.html?category=laptops">Laptops</a></li>
+                    <li><a href="catalog.html?category=smartphones">Smartphones</a></li>
+                    <li><a href="catalog.html?category=audio">Audio</a></li>
+                    <li><a href="catalog.html?category=gaming">Gaming</a></li>
+                    <li><a href="catalog.html">Ver catálogo completo</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Ayuda</h4>
+                <ul>
+                    <li><a href="#">Cómo comprar</a></li>
+                    <li><a href="#">Métodos de pago</a></li>
+                    <li><a href="#">Envíos y entregas</a></li>
+                    <li><a href="#">Garantía y devoluciones</a></li>
+                    <li><a href="#">Preguntas frecuentes</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="#">Sobre PULSE</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                    <li><a href="#">Privacidad</a></li>
+                    <li><a href="#">Trabajá con nosotros</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PULSE. Todos los derechos reservados.</p>
+            <div class="payment-icons" title="Métodos de pago">
+                <span>&#x1F1FB;&#x1F1EA;</span>
+                <span>&#x24;&#x1F4B3;</span>
+                <span>&#x1F4B0;</span>
+                <span>&#x1F1E6;&#x1F1F4;</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="toast-container" id="toastContainer"></div>
+<script>
+    const USD_TO_VES = 60;
+    const PRODUCTS = {
+        "ultrabook-pro-15": {
+            id:"ultrabook-pro-15", name:"UltraBook Pro 15\" M4", category:"Laptops",
+            price:1299, oldPrice:1499, emoji:"\u{1F4BB}",
+            badge:"Nuevo", badgeType:"new", rating:4.8, reviewCount:128, stock:15,
+            shortDesc:"Chip M4, 16GB RAM, 512GB SSD, Retina Display, 18h batería.",
+            longDesc:"La laptop más potente de su clase. El chip M4 de Apple con CPU de 10 núcleos y GPU de 16 núcleos ofrece un rendimiento sin precedentes. Su pantalla Retina Display de 15.3 pulgadas con True Tone y ProMotion se adapta a cualquier condición de luz. La batería de 18 horas te acompaña todo el día.",
+            images:["\u{1F4BB}","\u{1F5A5}","\u2328","\u{1F4F1}"],
+            specs:[
+                {label:"Procesador", value:"Apple M4 (10 núcleos CPU, 16 GPU)"},
+                {label:"RAM", value:"16GB LPDDR5x unificada"},
+                {label:"Almacenamiento", value:"512GB SSD NVMe"},
+                {label:"Pantalla", value:'15.3" Retina Display, 3024x1964, ProMotion'},
+                {label:"Batería", value:"Hasta 18 horas"},
+                {label:"Puertos", value:"3x Thunderbolt 4, HDMI, MagSafe, jack 3.5mm"},
+                {label:"Conectividad", value:"WiFi 6E, Bluetooth 5.3"},
+                {label:"Peso", value:"1.36 kg"},
+                {label:"Sistema operativo", value:"macOS Sequoia"},
+                {label:"Color", value:"Gris espacial / Plata"}
+            ],
+            related:["smartphone-x","headphones-pro","monitor-4k","mechanical-keyboard"]
+        },
+        "smartphone-x": {
+            id:"smartphone-x", name:"PixelPhone X Ultra 5G", category:"Smartphones",
+            price:899, oldPrice:1099, emoji:"\u{1F4F1}",
+            badge:"Oferta", badgeType:"sale", rating:4.7, reviewCount:243, stock:28,
+            shortDesc:"Pantalla AMOLED 6.8\", 256GB, cámara 200MP, carga ultrarrápida.",
+            longDesc:"El smartphone que redefine la fotografía móvil. Su cámara principal de 200MP con sensor de 1/1.22\" captura cada detalle. La pantalla AMOLED LTPO de 6.8 pulgadas con tasa de refresco de 120Hz ofrece colores vibrantes. Batería de 5500mAh con carga rápida de 120W.",
+            images:["\u{1F4F1}","\u{1F4F7}","\u{1F4F8}","\u23F1"],
+            specs:[
+                {label:"Procesador", value:"Snapdragon 8 Gen 4"},
+                {label:"RAM", value:"16GB LPDDR5X"},
+                {label:"Almacenamiento", value:"256GB UFS 4.0"},
+                {label:"Pantalla", value:'6.8" AMOLED LTPO, 3200x1440, 120Hz'},
+                {label:"Cámara principal", value:"200MP f/1.8 + 50MP ultra wide + 12MP telefoto"},
+                {label:"Cámara frontal", value:"32MP f/2.0"},
+                {label:"Batería", value:"5500mAh, carga 120W"},
+                {label:"Conectividad", value:"5G, WiFi 7, Bluetooth 5.3"},
+                {label:"Peso", value:"198g"},
+                {label:"Protección", value:"IP68, Gorilla Glass Victus 3"}
+            ],
+            related:["ultrabook-pro-15","headphones-pro","smartwatch","wireless-mouse"]
+        },
+        "headphones-pro": {
+            id:"headphones-pro", name:"SoundWave Pro ANC", category:"Audio",
+            price:249, oldPrice:null, emoji:"\u{1F50A}",
+            badge:"Top ventas", badgeType:"best", rating:4.9, reviewCount:389, stock:42,
+            shortDesc:"Audífonos inalámbricos con cancelación activa de ruido, 40h de batería.",
+            longDesc:"Sumergite en tu música con la cancelación de ruido activa adaptativa de nivel profesional. Los drivers de 40mm con imanes de neodimio ofrecen un sonido con graves profundos y agudos cristalinos. 40 horas de reproducción con ANC activado y carga rápida USB-C.",
+            images:["\u{1F50A}","\u{1F3A7}","\u{1F4FB}","\u{1F50B}"],
+            specs:[
+                {label:"Tipo", value:"Over-ear, inalámbricos"},
+                {label:"Drivers", value:"40mm con neodimio"},
+                {label:"Cancelación de ruido", value:"ANC adaptativa híbrida"},
+                {label:"Respuesta frecuencia", value:"20Hz - 40kHz"},
+                {label:"Códecs", value:"LDAC, AAC, SBC, aptX HD"},
+                {label:"Batería", value:"40h (ANC on) / 60h (ANC off)"},
+                {label:"Carga", value:"USB-C, 10min = 5h de uso"},
+                {label:"Conectividad", value:"Bluetooth 5.3, multipunto"},
+                {label:"Peso", value:"254g"},
+                {label:"Extras", value:"App EQ, detección de uso, plegables"}
+            ],
+            related:["smartwatch","wireless-mouse","webcam-4k","smartphone-x"]
+        },
+        "monitor-4k": {
+            id:"monitor-4k", name:'ViewEdge 27" 4K OLED', category:"Monitores",
+            price:699, oldPrice:null, emoji:"\u{1F5A5}",
+            badge:null, badgeType:null, rating:4.6, reviewCount:84, stock:9,
+            shortDesc:'Monitor 4K OLED 27", 144Hz, HDR1000, 1ms, FreeSync Premium.',
+            longDesc:"Experimentá colores infinitos con el panel OLED de 27 pulgadas. La resolución 4K UHD (3840x2160) combinada con HDR1000 ofrece un contraste perfecto. 144Hz de tasa de refresco y 1ms de respuesta lo hacen ideal tanto para diseño como para gaming.",
+            images:["\u{1F5A5}","\u{1F4F2}","\u{1F3AE}","\u{1F3A8}"],
+            specs:[
+                {label:"Tipo panel", value:'OLED 27"'},
+                {label:"Resolución", value:"4K UHD (3840x2160)"},
+                {label:"Tasa de refresco", value:"144Hz"},
+                {label:"Tiempo respuesta", value:"1ms (GtG)"},
+                {label:"HDR", value:"HDR1000, DCI-P3 99%"},
+                {label:"Brillo", value:"1000 cd/m² pico"},
+                {label:"Conectividad", value:"2x HDMI 2.1, 1x DP 1.4, USB-C 96W, 2x USB-A"},
+                {label:"Adaptive Sync", value:"FreeSync Premium, G-Sync compatible"},
+                {label:"Peso", value:"5.8 kg (con base)"},
+                {label:"VESA", value:"100x100mm"}
+            ],
+            related:["ultrabook-pro-15","mechanical-keyboard","gaming-chair","wireless-mouse"]
+        },
+        "mechanical-keyboard": {
+            id:"mechanical-keyboard", name:"TypeMaster Pro RGB", category:"Gaming",
+            price:159, oldPrice:199, emoji:"\u2328\uFE0F",
+            badge:null, badgeType:null, rating:4.7, reviewCount:156, stock:33,
+            shortDesc:"Teclado mecánico hot-swap, switches Cherry MX, RGB por tecla, aluminio.",
+            longDesc:"Construcción en aluminio anodizado de calidad aeronáutica con switches Cherry MX intercambiables en caliente. Cada tecla tiene iluminación RGB direccionable con efectos personalizables. Teclas PBT doubleshot de perfil OEM. Cable USB-C desmontable trenzado.",
+            images:["\u2328\uFE0F","\u{1F50C}","\u{1F3AE}","\u2728"],
+            specs:[
+                {label:"Formato", value:"Full size (104 teclas)"},
+                {label:"Switches", value:"Cherry MX Red (hot-swap)"},
+                {label:"Teclas", value:"PBT doubleshot, perfil OEM"},
+                {label:"Iluminación", value:"RGB por tecla, 16.8M colores"},
+                {label:"Construcción", value:"Chasis de aluminio anodizado"},
+                {label:"Conectividad", value:"USB-C desmontable"},
+                {label:"Anti-ghosting", value:"NKRO total"},
+                {label:"Software", value:"TypeMaster Config (Windows/macOS)"},
+                {label:"Peso", value:"1.2 kg"},
+                {label:"Extras", value:"Reposamuñecas magnético, keycap puller"}
+            ],
+            related:["gaming-chair","monitor-4k","wireless-mouse","headphones-pro"]
+        },
+        "ssd-1tb": {
+            id:"ssd-1tb", name:"TurboDrive NVMe 1TB", category:"Almacenamiento",
+            price:129, oldPrice:null, emoji:"\u{1F5C4}",
+            badge:"Nuevo", badgeType:"new", rating:4.8, reviewCount:62, stock:50,
+            shortDesc:"SSD NVMe M.2 Gen4, 7000MB/s lectura, 5500MB/s escritura, disipador.",
+            longDesc:"Velocidad extrema para tus aplicaciones y juegos. El controlador Phison E26 combinado con memoria 3D NAND TLC ofrece velocidades de lectura secuencial de hasta 7000MB/s. Incluye disipador térmico de aluminio con aletas para mantener temperaturas óptimas.",
+            images:["\u{1F5C4}","\u26A1","\u{1F5A5}","\u{1F4BE}"],
+            specs:[
+                {label:"Capacidad", value:"1TB"},
+                {label:"Factor de forma", value:"M.2 2280"},
+                {label:"Interfaz", value:"PCIe Gen4 x4 NVMe 2.0"},
+                {label:"Lectura secuencial", value:"7,000 MB/s"},
+                {label:"Escritura secuencial", value:"5,500 MB/s"},
+                {label:"Lectura aleatoria", value:"1,000K IOPS"},
+                {label:"Escritura aleatoria", value:"850K IOPS"},
+                {label:"Memoria", value:"3D NAND TLC"},
+                {label:"Controlador", value:"Phison E26"},
+                {label:"Garantía", value:"5 años"}
+            ],
+            related:["ultrabook-pro-15","monitor-4k","mechanical-keyboard","gaming-chair"]
+        },
+        "gaming-chair": {
+            id:"gaming-chair", name:"ErgoChair Pro X", category:"Gaming",
+            price:449, oldPrice:null, emoji:"\u{1F6B9}",
+            badge:null, badgeType:null, rating:4.5, reviewCount:98, stock:7,
+            shortDesc:"Silla gaming ergonómica, soporte lumbar, reposabrazos 4D, piel premium.",
+            longDesc:"Diseñada para sesiones largas de gaming o trabajo. El respaldo reclinable hasta 180° con soporte lumbar ajustable se adapta a tu postura. Reposabrazos 4D con ajuste de altura, ángulo, profundidad y giro. Base de aluminio con ruedas silenciosas de 60mm.",
+            images:["\u{1F6B9}","\u{1F4BA}","\u2699\uFE0F","\u2B50"],
+            specs:[
+                {label:"Material", value:"Piel sintética premium + malla transpirable"},
+                {label:"Relleno", value:"Espuma de alta densidad 60kg/m³"},
+                {label:"Reclinación", value:"90° - 180° con bloqueo"},
+                {label:"Soporte lumbar", value:"Ajustable en altura y profundidad"},
+                {label:"Reposabrazos", value:"4D (altura, ángulo, profundidad, giro)"},
+                {label:"Capacidad", value:"Hasta 150 kg"},
+                {label:"Base", value:"Aluminio pulido, ruedas 60mm"},
+                {label:"Altura asiento", value:"45 - 54 cm (gas clase 4)"},
+                {label:"Peso", value:"24.5 kg"},
+                {label:"Garantía", value:"3 años"}
+            ],
+            related:["mechanical-keyboard","monitor-4k","headphones-pro","wireless-mouse"]
+        },
+        "ipad-air": {
+            id:"ipad-air", name:'TabAir 11" M3', category:"Tablets",
+            price:649, oldPrice:799, emoji:"\u{1F4F1}",
+            badge:"Oferta", badgeType:"sale", rating:4.6, reviewCount:71, stock:12,
+            shortDesc:'Tablet 11", chip M3, 8GB RAM, 256GB, Liquid Retina, lápiz compatible.',
+            longDesc:"La tablet perfecta para creativos y profesionales en movimiento. El chip M3 ofrece rendimiento de laptop en un factor de forma ultradelgado. Pantalla Liquid Retina de 11 pulgadas con True Tone y P3 wide color. Compatible con Apple Pencil Pro y Magic Keyboard.",
+            images:["\u{1F4F1}","\u270F\uFE0F","\u{1F4D6}","\u{1F3A8}"],
+            specs:[
+                {label:"Procesador", value:"Apple M3"},
+                {label:"RAM", value:"8GB unificada"},
+                {label:"Almacenamiento", value:"256GB"},
+                {label:"Pantalla", value:'11" Liquid Retina, 2360x1640, P3'},
+                {label:"Cámara trasera", value:"12MP f/1.8"},
+                {label:"Cámara frontal", value:"12MP Ultra Wide"},
+                {label:"Batería", value:"Hasta 10 horas"},
+                {label:"Conectividad", value:"WiFi 6E, Bluetooth 5.3, USB-C"},
+                {label:"Peso", value:"462g"},
+                {label:"Compatibilidad", value:"Apple Pencil Pro, Magic Keyboard"}
+            ],
+            related:["ultrabook-pro-15","smartphone-x","headphones-pro","wireless-mouse"]
+        },
+        "router-wifi6": {
+            id:"router-wifi6", name:"MeshPro WiFi 6", category:"Redes",
+            price:189, oldPrice:null, emoji:"\u{1F4E1}",
+            badge:null, badgeType:null, rating:4.4, reviewCount:53, stock:21,
+            shortDesc:"Router mesh WiFi 6, triple banda, cobertura 300m², control parental.",
+            longDesc:"Cobertura total para tu hogar con tecnología mesh WiFi 6. El sistema triple banda ofrece hasta 5.4 Gbps de velocidad combinada. Cobertura de hasta 300 metros cuadrados con el pack de 2 unidades. Control parental avanzado y gestión desde app.",
+            images:["\u{1F4E1}","\u{1F4F6}","\u{1F3E0}","\u{1F511}"],
+            specs:[
+                {label:"Tecnología", value:"WiFi 6 (802.11ax)"},
+                {label:"Bandas", value:"Triple banda: 2.4GHz + 5GHz + 5GHz"},
+                {label:"Velocidad", value:"Hasta 5.4 Gbps"},
+                {label:"Cobertura", value:"Hasta 300 m² (pack 2 unidades)"},
+                {label:"Puertos", value:"3x Gigabit LAN + 1x WAN"},
+                {label:"Seguridad", value:"WPA3, firewall SPI"},
+                {label:"Control parental", value:"Sí, desde app"},
+                {label:"APP", value:"MeshPro Manager"},
+                {label:"Peso", value:"380g por unidad"},
+                {label:"Extras", value:"Soporta hasta 60 dispositivos"}
+            ],
+            related:["ssd-1tb","ultrabook-pro-15","monitor-4k","gaming-chair"]
+        },
+        "wireless-mouse": {
+            id:"wireless-mouse", name:"AirMouse Pro", category:"Accesorios",
+            price:79, oldPrice:null, emoji:"\u{1F5B1}",
+            badge:null, badgeType:null, rating:4.7, reviewCount:204, stock:65,
+            shortDesc:"Mouse inalámbrico ultraligero 52g, sensor 26K DPI, 80h batería, USB-C.",
+            longDesc:"Diseñado para máxima velocidad y precisión. El sensor óptico PixArt PAW3395 ofrece 26,000 DPI con seguimiento de 650 IPS. Carcasa honeycomb ultraligera de solo 52 gramos. Batería de 300mAh con 80 horas de uso continuo. Cable USB-C desmontable para carga.",
+            images:["\u{1F5B1}","\u{1F50B}","\u26A1","\u{1F3AE}"],
+            specs:[
+                {label:"Sensor", value:"PixArt PAW3395, 26,000 DPI"},
+                {label:"Peso", value:"52g"},
+                {label:"Conectividad", value:"2.4GHz + Bluetooth 5.2"},
+                {label:"Batería", value:"300mAh, 80h uso"},
+                {label:"Carga", value:"USB-C"},
+                {label:"Botones", value:"6 programables"},
+                {label:"Tasa de sondeo", value:"1000Hz (1ms)"},
+                {label:"Aceleración", value:"50G"},
+                {label:"Velocidad máxima", value:"650 IPS"},
+                {label:"Extras", value:"Skates PTFE, grip tape incluido"}
+            ],
+            related:["mechanical-keyboard","headphones-pro","monitor-4k","smartwatch"]
+        },
+        "smartwatch": {
+            id:"smartwatch", name:"PulseWatch Ultra", category:"Accesorios",
+            price:349, oldPrice:null, emoji:"\u231A",
+            badge:"Top ventas", badgeType:"best", rating:4.8, reviewCount:318, stock:24,
+            shortDesc:"Smartwatch deportivo, GPS, monitor cardíaco, SpO2, 14 días batería.",
+            longDesc:"Tu compañero de fitness y salud. Monitor cardíaco con ECG, oxímetro SpO2, sensor de temperatura y análisis de sueño. GPS incorporado con modos deportivos para más de 100 actividades. Resistencia al agua 5ATM. Batería de 14 días en uso normal.",
+            images:["\u231A","\u{1F3C3}","\u{1F493}","\u{1F31E}"],
+            specs:[
+                {label:"Pantalla", value:'1.5" AMOLED, 454x454, always-on'},
+                {label:"Sensores", value:"HR, SpO2, ECG, temperatura, giroscopio, brújula"},
+                {label:"GPS", value:"Integrado (GNSS dual banda)"},
+                {label:"Batería", value:"14 días (típico), 7 días (always-on)"},
+                {label:"Resistencia", value:"5ATM, MIL-STD-810H"},
+                {label:"Conectividad", value:"Bluetooth 5.3, WiFi, NFC"},
+                {label:"Sistema", value:"PulseOS 3.0"},
+                {label:"Compatibilidad", value:"iOS 16+ / Android 12+"},
+                {label:"Peso", value:"62g (con correa)"},
+                {label:"Extras", value:"Correa intercambiable, altavoz, micrófono"}
+            ],
+            related:["headphones-pro","smartphone-x","wireless-mouse","webcam-4k"]
+        },
+        "webcam-4k": {
+            id:"webcam-4k", name:"ClearCam 4K Pro", category:"Accesorios",
+            price:129, oldPrice:null, emoji:"\u{1F4F7}",
+            badge:null, badgeType:null, rating:4.5, reviewCount:47, stock:18,
+            shortDesc:"Cámara web 4K, auto-focus, micrófono estéreo, privacidad física.",
+            longDesc:"Calidad de imagen profesional para tus videollamadas y streams. Sensor Sony IMX415 con resolución 4K a 30fps. Auto-focus rápido y preciso con seguimiento facial. Micrófonos estéreo con cancelación de ruido AI. Obturador de privacidad físico integrado.",
+            images:["\u{1F4F7}","\u{1F399}","\u{1F4E1}","\u{1F512}"],
+            specs:[
+                {label:"Sensor", value:"Sony IMX415 8MP"},
+                {label:"Resolución", value:"4K @ 30fps, 1080p @ 60fps"},
+                {label:"Campo visual", value:"90°"},
+                {label:"Auto-focus", value:"Sí, con seguimiento facial"},
+                {label:"Micrófono", value:"Doble estéreo, cancelación de ruido AI"},
+                {label:"Conectividad", value:"USB-C (Plug & Play)"},
+                {label:"Privacidad", value:"Obturador físico integrado"},
+                {label:"Soporte", value:"Giratorio 360°, clip para monitor/tripié"},
+                {label:"Peso", value:"142g"},
+                {label:"Compatibilidad", value:"Windows, macOS, Linux, Chrome OS"}
+            ],
+            related:["headphones-pro","monitor-4k","wireless-mouse","mechanical-keyboard"]
+        }
+    };
+    function getRelatedProducts(id) {
+        var p = PRODUCTS[id];
+        if (!p || !p.related) return [];
+        var ids = p.related.filter(function(i) { return i !== id && PRODUCTS[i]; });
+        return ids.map(function(i) { return PRODUCTS[i]; }).slice(0, 4);
+    }
+
+    var REVIEW_BASE = [
+        {name:"María G.",avatar:"MG",date:"15 may 2026",rating:5,text:"Excelente producto, llegó antes de lo esperado. La calidad supera mis expectativas.",verified:true},
+        {name:"Carlos R.",avatar:"CR",date:"12 may 2026",rating:4,text:"Muy buen producto, la relación calidad-precio es inmejorable. El empaque llegó ligeramente golpeado pero el producto funciona perfecto.",verified:true},
+        {name:"Ana L.",avatar:"AL",date:"8 may 2026",rating:5,text:"Compré este producto para mi setup de trabajo y ha sido una maravilla. El envío fue rápido y seguro.",verified:true},
+        {name:"José M.",avatar:"JM",date:"2 may 2026",rating:5,text:"Llevo un mes usándolo y no tengo ninguna queja. Funciona exactamente como describen.",verified:false}
+    ];
+    var REVIEW_NAMES = [
+        {name:"Sofía P.",avatar:"SP"},{name:"Diego F.",avatar:"DF"},{name:"Valentina R.",avatar:"VR"},
+        {name:"Andrés M.",avatar:"AM"},{name:"Camila T.",avatar:"CT"},{name:"Luis H.",avatar:"LH"},
+        {name:"Isabella C.",avatar:"IC"},{name:"Mateo S.",avatar:"MS"}
+    ];
+    var REVIEW_TEXTS = [
+        "Lo compré para regalar y la persona quedó fascinada. Producto de primera calidad.",
+        "La entrega fue súper rápida, en menos de 24h lo tenía en casa. Muy recomendados.",
+        "Buen producto, cumple con lo prometido. En general muy satisfecho.",
+        "Excelente atención al cliente, resolvieron todas mis dudas antes de comprar.",
+        "Ya es la tercera vez que compro en PULSE y siempre todo perfecto.",
+        "El producto es justo lo que necesitaba para mi home office. Muy funcional.",
+        "La verdad es que pensé que tardaría más en llegar pero fue muy rápido.",
+        "Lo compré por recomendación de un amigo y no me arrepiento. Gran calidad."
+    ];
+    var $ = function(s) { return document.querySelector(s); };
+    var $$ = function(s) { return document.querySelectorAll(s); };
+    var currentProduct = null;
+    var currentQty = 1;
+    var currentImageIndex = 0;
+    var displayedReviews = 4;
+    var maxReviews = 12;
+
+    function escapeHtml(t) {
+        if (!t) return "";
+        var d = document.createElement("div");
+        d.textContent = t;
+        return d.innerHTML;
+    }
+
+    function updateCartCount() {
+        var cart = [];
+        try { cart = JSON.parse(localStorage.getItem("pulse_cart") || "[]"); } catch(e) {}
+        var count = cart.reduce(function(s,i) { return s + (i.qty||1); }, 0);
+        var badge = $("#cartCount");
+        if (badge) badge.textContent = count;
+    }
+
+    function addToCart(id, name, price, qty) {
+        var cart = [];
+        try { cart = JSON.parse(localStorage.getItem("pulse_cart") || "[]"); } catch(e) {}
+        qty = qty || 1;
+        var existing = null;
+        for (var i = 0; i < cart.length; i++) {
+            if (cart[i].id === id) { existing = cart[i]; break; }
+        }
+        if (existing) {
+            existing.qty += qty;
+        } else {
+            cart.push({id:id, name:name, price:price, qty:qty});
+        }
+        localStorage.setItem("pulse_cart", JSON.stringify(cart));
+        updateCartCount();
+    }
+
+    function showToast(message, type) {
+        var container = $("#toastContainer");
+        var toast = document.createElement("div");
+        toast.className = "toast" + (type === "success" ? " success" : "");
+        toast.innerHTML = "<span class=\"toast-icon\">" + (type === "success" ? "\u2714" : "\u2139") + "</span><span>" + message + '</span><button class="toast-close" onclick="this.parentElement.remove()">&times;</button>';
+        container.appendChild(toast);
+        void toast.offsetWidth;
+        toast.classList.add("visible");
+        setTimeout(function() {
+            toast.classList.remove("visible");
+            setTimeout(function() { if (toast.parentElement) toast.remove(); }, 400);
+        }, 3500);
+    }
+
+    function quickAddCart(id, name, price) {
+        addToCart(id, name, price, 1);
+        showToast("\u2714 " + name + " agregado al carrito", "success");
+    }
+    function loadProduct(id) {
+        var p = PRODUCTS[id];
+        var nf = $("#productNotFound");
+        var layout = $("#productLayout");
+        if (!p) {
+            nf.style.display = "block";
+            layout.style.display = "none";
+            $("#specsSection").style.display = "none";
+            $("#relatedSection").style.display = "none";
+            $("#reviewsSection").style.display = "none";
+            return;
+        }
+        currentProduct = p;
+        currentQty = 1;
+        currentImageIndex = 0;
+        nf.style.display = "none";
+        layout.style.display = "grid";
+        $("#specsSection").style.display = "block";
+        $("#relatedSection").style.display = "block";
+        $("#reviewsSection").style.display = "block";
+
+        $("#breadcrumbCategory").textContent = p.category;
+        $("#breadcrumbCategory").href = "catalog.html?category=" + encodeURIComponent(p.category.toLowerCase());
+        $("#breadcrumbProduct").textContent = p.name;
+        document.title = p.name + " \u2014 PULSE";
+
+        renderGallery(p);
+        renderBadge(p);
+        $("#productCategory").textContent = p.category;
+        $("#productName").textContent = p.name;
+        renderRating(p.rating, p.reviewCount);
+        renderPricing(p);
+        $("#shortDesc").textContent = p.shortDesc;
+        $("#longDesc").textContent = p.longDesc;
+        renderProductBadges(p);
+        updateQtyUI();
+        renderSpecs(p);
+        renderRelated(p.id);
+        renderReviews(p);
+        window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function renderGallery(p) {
+        var tc = $("#galleryThumbs");
+        var mi = $("#mainImage");
+        mi.textContent = p.images[0];
+        var h = "";
+        for (var i = 0; i < p.images.length; i++) {
+            h += "<div class=\"gallery-thumb" + (i===0?" active":"") + "\" data-index=\"" + i + "\">" + p.images[i] + "</div>";
+        }
+        tc.innerHTML = h;
+        tc.querySelectorAll(".gallery-thumb").forEach(function(t) {
+            t.addEventListener("click", function() {
+                var idx = parseInt(this.dataset.index);
+                if (idx === currentImageIndex) return;
+                currentImageIndex = idx;
+                var el = $("#mainImage");
+                el.classList.add("switching");
+                setTimeout(function() { el.textContent = p.images[idx]; el.classList.remove("switching"); }, 200);
+                tc.querySelectorAll(".gallery-thumb").forEach(function(x) { x.classList.remove("active"); });
+                this.classList.add("active");
+            });
+        });
+    }
+
+    function renderBadge(p) {
+        var b = $("#galleryBadge");
+        if (p.badge) {
+            b.textContent = p.badge;
+            b.style.display = "block";
+            b.className = "gallery-badge" + (p.badgeType==="sale"?" sale":"");
+        } else { b.style.display = "none"; }
+    }
+
+    function renderRating(r, c) {
+        var sc = $("#ratingStars");
+        var h = "";
+        var full = Math.floor(r);
+        for (var i = 0; i < 5; i++) {
+            h += i < full ? "\u2605" : "<span class=\"star-empty\">\u2605</span>";
+        }
+        sc.innerHTML = h;
+        $("#ratingValue").textContent = r.toFixed(1);
+        $("#ratingCount").textContent = c + " rese\u00F1a" + (c!==1?"s":"");
+    }
+
+    function renderPricing(p) {
+        var usd = "$" + p.price.toLocaleString("en-US");
+        $("#priceUSD").textContent = usd;
+        var old = $("#priceOld");
+        var disc = $("#discountBadge");
+        if (p.oldPrice) {
+            old.textContent = "$" + p.oldPrice.toLocaleString("en-US");
+            old.style.display = "inline";
+            var d = Math.round((1 - p.price/p.oldPrice)*100);
+            disc.textContent = "-" + d + "%";
+            disc.style.display = "inline-block";
+        } else {
+            old.style.display = "none";
+            disc.style.display = "none";
+        }
+        var ves = p.price * USD_TO_VES;
+        var vesStr = "Bs " + ves.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        $("#priceVES").innerHTML = vesStr + " <span>~</span>";
+    }
+
+    function renderProductBadges(p) {
+        var c = $("#productBadges");
+        var h = "";
+        if (p.oldPrice) {
+            h += "<span class=\"product-badge\" style=\"border-color:rgba(255,23,68,0.2);background:rgba(255,23,68,0.05);color:var(--error);\"><span class=\"badge-icon\">\u2B50</span>Precio rebajado</span>";
+        }
+        h += "<span class=\"product-badge shipping-free\"><span class=\"badge-icon\">\u{1F69A}</span>Env\u00EDo gratis</span>";
+        h += "<span class=\"product-badge warranty\"><span class=\"badge-icon\">\u{1F512}</span>Garant\u00EDa 12 meses</span>";
+        if (p.stock <= 10 && p.stock > 0) {
+            h += "<span class=\"product-badge\" style=\"border-color:rgba(255,193,7,0.2);background:rgba(255,193,7,0.05);color:var(--warning);\"><span class=\"badge-icon\">\u26A0</span>\u00DAltimas unidades</span>";
+        }
+        c.innerHTML = h;
+    }
+
+    function updateQtyUI() {
+        if (!currentProduct) return;
+        $("#qtyDisplay").textContent = currentQty;
+        $("#qtyMinus").disabled = currentQty <= 1;
+        $("#qtyPlus").disabled = currentQty >= currentProduct.stock;
+        var sc = $("#stockCount");
+        sc.textContent = currentProduct.stock;
+        sc.className = "stock-count";
+        if (currentProduct.stock <= 5) sc.classList.add("low");
+        if (currentProduct.stock === 0) sc.classList.add("out");
+        var si = $("#stockInfo");
+        si.innerHTML = "<span class=\"stock-count" + (currentProduct.stock<=5?" low":"") + "\">" + currentProduct.stock + "</span> en stock";
+    }
+
+    function renderSpecs(p) {
+        var tb = $("#specsBody");
+        var h = "";
+        for (var i = 0; i < p.specs.length; i++) {
+            h += "<tr><td>" + escapeHtml(p.specs[i].label) + "</td><td>" + escapeHtml(p.specs[i].value) + "</td></tr>";
+        }
+        tb.innerHTML = h;
+    }
+
+    function renderRelated(id) {
+        var list = getRelatedProducts(id);
+        var grid = $("#relatedGrid");
+        if (!list.length) {
+            grid.innerHTML = "<p style=\"color:var(--text-muted);grid-column:1/-1;text-align:center;padding:40px 0;\">No hay productos relacionados disponibles.</p>";
+            return;
+        }
+        var h = "";
+        for (var i = 0; i < list.length; i++) {
+            var p = list[i];
+            var priceHtml = "$" + p.price.toLocaleString("en-US");
+            if (p.oldPrice) {
+                priceHtml = "$" + p.price.toLocaleString("en-US") + " <span class=\"rc-price-old\">$" + p.oldPrice.toLocaleString("en-US") + "</span>";
+            }
+            var badgeHtml = "";
+            if (p.badge) {
+                badgeHtml = "<span class=\"rc-badge" + (p.badgeType==="sale"?" sale":"") + "\">" + p.badge + "</span>";
+            }
+            h += "<div class=\"related-card\" onclick=\"location.href='product.html?id=" + p.id + "'\">";
+            h += "<div class=\"rc-image\">" + p.emoji + badgeHtml + "</div>";
+            h += "<div class=\"rc-body\"><div class=\"rc-category\">" + p.category + "</div>";
+            h += "<h4>" + escapeHtml(p.name) + "</h4>";
+            h += "<p class=\"rc-desc\">" + escapeHtml(p.shortDesc) + "</p>";
+            h += "<div class=\"rc-footer\"><span class=\"rc-price\">" + priceHtml + "</span>";
+            h += "<button class=\"rc-btn\" onclick=\"event.stopPropagation();quickAddCart('" + p.id + "','" + escapeHtml(p.name).replace(/'/g,"\\'") + "'," + p.price + ")\">Agregar</button>";
+            h += "</div></div></div>";
+        }
+        grid.innerHTML = h;
+    }
+
+    function renderReviews(p) {
+        var r = p.rating;
+        var c = p.reviewCount;
+        $("#rsScoreNumber").textContent = r.toFixed(1);
+        $("#rsScoreTotal").textContent = c + " rese\u00F1a" + (c!==1?"s":"");
+        var sh = "";
+        for (var i = 0; i < 5; i++) { sh += i < Math.round(r) ? "\u2605" : "\u2606"; }
+        $("#rsScoreStars").textContent = sh;
+        var barData = [{s:5,pct:72},{s:4,pct:18},{s:3,pct:7},{s:2,pct:2},{s:1,pct:1}];
+        var bh = "";
+        for (var j = 0; j < barData.length; j++) {
+            bh += "<div class=\"rs-bar-row\"><span class=\"bar-label\">" + barData[j].s + "</span><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:" + barData[j].pct + "%;\"></div></div><span class=\"bar-count\">" + Math.round(c * barData[j].pct / 100) + "</span></div>";
+        }
+        $("#rsBars").innerHTML = bh;
+        displayedReviews = 4;
+        renderReviewsList();
+    }
+
+    function renderReviewsList() {
+        var container = $("#reviewsList");
+        var reviews = [];
+        for (var i = 0; i < maxReviews; i++) {
+            if (i < REVIEW_BASE.length) {
+                reviews.push(REVIEW_BASE[i]);
+            } else {
+                var person = REVIEW_NAMES[i % REVIEW_NAMES.length];
+                var text = REVIEW_TEXTS[i % REVIEW_TEXTS.length];
+                var d = new Date();
+                d.setDate(d.getDate() - (30 - i*2));
+                var months = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+                var dateStr = d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
+                reviews.push({
+                    name: person.name,
+                    avatar: person.avatar,
+                    date: dateStr,
+                    rating: Math.floor(Math.random()*2)+4,
+                    text: text,
+                    verified: i < 10
+                });
+            }
+        }
+        var visible = reviews.slice(0, displayedReviews);
+        var h = "";
+        for (var j = 0; j < visible.length; j++) {
+            var rv = visible[j];
+            var stars = "";
+            for (var s = 0; s < 5; s++) {
+                stars += s < rv.rating ? "\u2605" : "<span style=\"opacity:0.2;\">\u2605</span>";
+            }
+            h += "<div class=\"review-card\"><div class=\"review-header\">";
+            h += "<div class=\"review-avatar\">" + rv.avatar + "</div>";
+            h += "<div class=\"review-meta\"><h4>" + escapeHtml(rv.name) + "</h4><div class=\"review-date\">" + rv.date + "</div></div>";
+            h += "<div class=\"review-stars\">" + stars + "</div></div>";
+            h += "<div class=\"review-body\"><p>" + escapeHtml(rv.text) + "</p>";
+            if (rv.verified) { h += "<div class=\"review-verified\">\u2714 Compra verificada</div>"; }
+            h += "</div></div>";
+        }
+        container.innerHTML = h;
+        var btn = $("#btnMoreReviews");
+        if (displayedReviews >= reviews.length) {
+            btn.textContent = "Mostrar menos";
+            btn.onclick = function() { displayedReviews = 4; renderReviewsList(); };
+        } else {
+            btn.textContent = "Cargar m\u00E1s rese\u00F1as (" + (reviews.length - displayedReviews) + " restantes)";
+            btn.onclick = function() { displayedReviews = Math.min(displayedReviews+4, reviews.length); renderReviewsList(); };
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        var params = new URLSearchParams(window.location.search);
+        var prodId = params.get("id");
+        if (prodId && PRODUCTS[prodId]) { loadProduct(prodId); }
+        else { loadProduct("ultrabook-pro-15"); }
+
+        $("#qtyMinus").addEventListener("click", function() {
+            if (currentQty > 1) { currentQty--; updateQtyUI(); }
+        });
+        $("#qtyPlus").addEventListener("click", function() {
+            if (currentProduct && currentQty < currentProduct.stock) { currentQty++; updateQtyUI(); }
+        });
+        $("#btnAddCart").addEventListener("click", function() {
+            if (!currentProduct) return;
+            addToCart(currentProduct.id, currentProduct.name, currentProduct.price, currentQty);
+            var btn = this;
+            btn.classList.add("added");
+            var orig = btn.innerHTML;
+            btn.innerHTML = "\u2714 Agregado";
+            showToast("\u2714 " + currentProduct.name + " x" + currentQty + " agregado al carrito", "success");
+            setTimeout(function() { btn.classList.remove("added"); btn.innerHTML = orig; }, 2000);
+        });
+        $("#btnBuyNow").addEventListener("click", function() {
+            if (!currentProduct) return;
+            addToCart(currentProduct.id, currentProduct.name, currentProduct.price, currentQty);
+            window.location.href = "cart.html";
+        });
+        document.getElementById("menuToggle").addEventListener("click", function() {
+            var links = document.getElementById("navLinks");
+            links.classList.toggle("open");
+            this.setAttribute("aria-expanded", links.classList.contains("open"));
+        });
+        window.addEventListener("scroll", function() {
+            var nb = document.getElementById("navbar");
+            if (window.scrollY > 50) { nb.classList.add("scrolled"); }
+            else { nb.classList.remove("scrolled"); }
+        });
+        if (window.scrollY > 50) { document.getElementById("navbar").classList.add("scrolled"); }
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) { entry.target.classList.add("visible"); }
+            });
+        }, { rootMargin: "0px 0px -80px 0px" });
+        document.querySelectorAll(".fade-in-section").forEach(function(el) { observer.observe(el); });
+        updateCartCount();
+        document.querySelectorAll(".lang-btn").forEach(function(btn) {
+            btn.addEventListener("click", function() {
+                document.querySelectorAll(".lang-btn").forEach(function(b) { b.classList.remove("active"); });
+                this.classList.add("active");
+            });
+        });
+    });
+</script>
+</body>
+</html>

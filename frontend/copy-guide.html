@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copy Guide · PULSE</title>
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --surface: #151518;
+      --border: #26262b;
+      --text: #e8e8ed;
+      --text-muted: #90909a;
+      --accent: #7c5cfc;
+      --accent-glow: #7c5cfc55;
+      --green: #34d399;
+      --red: #f87171;
+      --yellow: #fbbf24;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      padding: 0;
+    }
+    /* header */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 2rem 1.5rem;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header .sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.3rem;
+    }
+    .header .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      margin-top: 0.6rem;
+      letter-spacing: 0.02em;
+    }
+    /* toc */
+    .toc {
+      max-width: 1120px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .toc a {
+      color: var(--accent);
+      font-size: 0.8rem;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      transition: 0.15s;
+    }
+    .toc a:hover { border-color: var(--accent); background: #1a1a24; }
+    /* main */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 2rem 4rem; }
+    /* page section */
+    .page-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 2.5rem 0;
+      overflow: hidden;
+    }
+    .page-section .ps-head {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .page-section .ps-head h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .page-section .ps-head .page-tag {
+      font-size: 0.7rem;
+      background: #1f1f28;
+      color: var(--text-muted);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+    .page-section .ps-body { padding: 1.5rem; }
+    /* tables */
+    .copy-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .copy-table thead th {
+      text-align: left;
+      padding: 0.6rem 0.8rem;
+      background: #1c1c24;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+    }
+    .copy-table tbody td {
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .copy-table tbody tr:last-child td { border-bottom: none; }
+    .copy-table .key {
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      width: 28%;
+    }
+    .copy-table .val { color: var(--text); }
+    .copy-table .val .rec {
+      display: inline-block;
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+      letter-spacing: 0.02em;
+    }
+    .copy-table .val .tag {
+      display: inline-block;
+      background: #1f1f28;
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-right: 0.3rem;
+    }
+    /* microcopy block */
+    .micro-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.75rem;
+    }
+    .micro-item {
+      background: #121216;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+    }
+    .micro-item .m-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.25rem;
+    }
+    .micro-item .m-value {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    /* notes */
+    .note {
+      background: #121216;
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem 1rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+    .note strong { color: var(--text); }
+    /* badge colors */
+    .badge-new { color: var(--green); }
+    .badge-offer { color: var(--yellow); }
+    .badge-top { color: var(--accent); }
+    /* responsive */
+    @media (max-width: 640px) {
+      .container { padding: 0 1rem 3rem; }
+      .page-section .ps-body { padding: 1rem; }
+      .copy-table .key { width: 38%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>PULSE · Copy Guide</h1>
+  <p class="sub">Documentación completa de textos para el equipo de frontend</p>
+  <span class="badge">v1.0 · VERBIX</span>
+</div>
+
+<nav class="toc">
+  <a href="#home">Inicio</a>
+  <a href="#catalog">Catálogo</a>
+  <a href="#product">Producto</a>
+  <a href="#cart">Carrito</a>
+  <a href="#checkout">Checkout</a>
+  <a href="#login">Login</a>
+  <a href="#register">Registro</a>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#micro">Microcopy general</a>
+</nav>
+
+<div class="container">
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 1. INICIO                                   -->
+  <!-- ════════════════════════════════════════════ -->
+  <div class="page-section" id="home">
+    <div class="ps-head">
+      <h2>🏠 Página de inicio</h2>
+      <span class="page-tag">index.html</span>
+    </div>
+    <div class="ps-body">
+
+      <h3 style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.8rem;font-weight:500;">HEADLINES HERO</h3>
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th><th>Notas</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="key">Headline · Opción 1</td>
+            <td class="val">"Tecnología que late con vos" <span class="rec">RECOMENDADA</span></td>
+            <td style="color:var(--text-muted);font-size:0.8rem;">Refuerza el nombre de marca + cercanía. Funciona en hero y como tagline transversal.</td>
+          </tr>
+          <tr>
+            <td class="key">Headline · Opción 2</td>
+            <td class="val">"El futuro no espera. Nosotros tampoco."</td>
+            <td style="color:var(--text-muted);font-size:0.8rem;">Tono más agresivo, ideal para campaña temporal o rebajas.</td>
+          </tr>
+          <tr>
+            <td class="key">Headline · Opción 3</td>
+            <td class="val">"Conectate con lo que viene"</td>
+            <td style="color:var(--text-muted);font-size:0.8rem;">Más aspiracional, funciona si el hero muestra productos next-gen.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="copy-table" style="margin-top:1.2rem;">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th><th>Notas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Subheadline hero</td><td class="val">"Los dispositivos que estabas esperando, con garantía real y envíos a toda Venezuela."</td><td style="color:var(--text-muted);font-size:0.8rem;">Debajo del headline. Una línea, directo al beneficio clave.</td></tr>
+          <tr><td class="key">CTA primario</td><td class="val">"Explorar catálogo"</td><td style="color:var(--text-muted);font-size:0.8rem;">Lleva a catalog.html</td></tr>
+          <tr><td class="key">CTA secundario</td><td class="val">"Lo más nuevo"</td><td style="color:var(--text-muted);font-size:0.8rem;">Lleva a catálogo filtrado por novedades</td></tr>
+        </tbody>
+      </table>
+
+      <table class="copy-table" style="margin-top:1.2rem;">
+        <thead>
+          <tr><th>Sección</th><th>Texto</th><th>Notas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Showcase productos</td><td class="val">"Los más vendidos de la semana"</td><td style="color:var(--text-muted);font-size:0.8rem;">Encabezado del carrusel de best-sellers</td></tr>
+          <tr><td class="key">Título categorías</td><td class="val">"Navegá por especialidad"</td><td style="color:var(--text-muted);font-size:0.8rem;">Grilla de categorías</td></tr>
+          <tr><td class="key">Título destacados</td><td class="val">"Productos que marcan tendencia"</td><td style="color:var(--text-muted);font-size:0.8rem;">Fila de productos destacados</td></tr>
+          <tr><td class="key">CTA ver todo</td><td class="val">"Ver todo →"</td><td style="color:var(--text-muted);font-size:0.8rem;">Al final de cada fila de productos</td></tr>
+          <tr><td class="key">Título Why PULSE</td><td class="val">"Una experiencia diferente"</td><td style="color:var(--text-muted);font-size:0.8rem;">Encabezado de la sección de beneficios</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:0.9rem;color:var(--text-muted);margin:1.5rem 0 0.8rem;font-weight:500;">CARDS DE BENEFICIOS (6)</h3>
+      <table class="copy-table">
+        <thead>
+          <tr><th>#</th><th>Título</th><th>Cuerpo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">1</td><td>"Pagos seguros"</td><td style="color:var(--text-muted);font-size:0.82rem;">Transferencia, PagoMóvil o tarjeta. Tus datos viajan cifrados.</td></tr>
+          <tr><td class="key">2</td><td>"Envío garantizado"</td><td style="color:var(--text-muted);font-size:0.82rem;">Llegamos a todo el país. Si no recibís, te devolvemos el dinero.</td></tr>
+          <tr><td class="key">3</td><td>"Factura legal"</td><td style="color:var(--text-muted);font-size:0.82rem;">Consumidor final o fiscal. Descargala cuando quieras.</td></tr>
+          <tr><td class="key">4</td><td>"Garantía extendida"</td><td style="color:var(--text-muted);font-size:0.82rem;">Cubrimos tu equipo más allá de lo que exige la ley.</td></tr>
+          <tr><td class="key">5</td><td>"Soporte directo"</td><td style="color:var(--text-muted);font-size:0.82rem;">Hablas con una persona real por WhatsApp o chat.</td></tr>
+          <tr><td class="key">6</td><td>"Devolución fácil"</td><td style="color:var(--text-muted);font-size:0.82rem;">No te gustó? Lo coordinamos sin vueltas.</td></tr>
+        </tbody>
+      </table>
+
+      <table class="copy-table" style="margin-top:1.2rem;">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Newsletter headline</td><td class="val">"Enterate primero"</td></tr>
+          <tr><td class="key">Newsletter soporte</td><td class="val">"Nuevos productos, ofertas exclusivas y lanzamientos directo a tu correo."</td></tr>
+          <tr><td class="key">Placeholder input</td><td class="val">"tu@correo.com"</td></tr>
+          <tr><td class="key">Botón newsletter</td><td class="val">"Suscribirme"</td></tr>
+          <tr><td class="key">Footer tagline</td><td class="val">"Tu tienda de tecnología con los mejores precios, garantía real y envíos a toda Venezuela y el mundo. PULSE late con vos."</td></tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 2. CATÁLOGO                                 -->
+  <!-- ════════════════════════════════════════════ -->
+  <div class="page-section" id="catalog">
+    <div class="ps-head">
+      <h2>📦 Catálogo</h2>
+      <span class="page-tag">catalog.html</span>
+    </div>
+    <div class="ps-body">
+
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Título página</td><td class="val">"Catálogo completo"</td></tr>
+          <tr><td class="key">Subtítulo</td><td class="val">"Explorá todos nuestros productos tech. Filtrados, ordenados, encontralos."</td></tr>
+          <tr><td class="key">Placeholder búsqueda</td><td class="val">"¿Qué buscás?"</td></tr>
+          <tr><td class="key">CTA aplicar filtros</td><td class="val">"Aplicar filtros"</td></tr>
+          <tr><td class="key">CTA limpiar</td><td class="val">"Limpiar todo"</td></tr>
+          <tr><td class="key">Ordenar · opción 1</td><td class="val">"Más relevantes"</td></tr>
+          <tr><td class="key">Ordenar · opción 2</td><td class="val">"Precio: menor a mayor"</td></tr>
+          <tr><td class="key">Ordenar · opción 3</td><td class="val">"Precio: mayor a menor"</td></tr>
+          <tr><td class="key">Ordenar · opción 4</td><td class="val">"Más nuevos"</td></tr>
+          <tr><td class="key">Ordenar · opción 5</td><td class="val">"Más vendidos"</td></tr>
+          <tr><td class="key">Estado vacío (sin resultados)</td><td class="val">"No encontramos productos con esos filtros. Probá con otros términos."</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>UX note:</strong> El estado vacío debe mostrar una ilustración sutil + el botón <strong>"Limpiar todo"</strong> como CTA principal de recuperación.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 3. PRODUCTO                                 -->
+  <!-- ════════════════════════════════════════════ -->
+  <div class="page-section" id="product">
+    <div class="ps-head">
+      <h2>🔌 Página de producto</h2>
+      <span class="page-tag">product.html</span>
+    </div>
+    <div class="ps-body">
+
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Badge · Nuevo</td><td class="val"><span class="badge-new">"Nuevo"</span></td></tr>
+          <tr><td class="key">Badge · Oferta</td><td class="val"><span class="badge-offer">"Oferta"</span></td></tr>
+          <tr><td class="key">Badge · Top ventas</td><td class="val"><span class="badge-top">"Top ventas"</span></td></tr>
+          <tr><td class="key">CTA primario</td><td class="val">"Agregar al carrito"</td></tr>
+          <tr><td class="key">CTA secundario</td><td class="val">"Comprar ahora"</td></tr>
+          <tr><td class="key">Especificaciones título</td><td class="val">"Especificaciones técnicas"</td></tr>
+          <tr><td class="key">Reseñas título</td><td class="val">"Opiniones de clientes"</td></tr>
+          <tr><td class="key">Relacionados título</td><td class="val">"También te puede interesar"</td></tr>
+          <tr><td class="key">Toast agregado al carrito</td><td class="val">"✓ Agregado"</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>UX note:</strong> "Comprar ahora" lleva directo al checkout con ese ítem (skip del carrito). El toast "✓ Agregado" desaparece a los 2 segundos.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 4. CARRITO                                  -->
+  <!-- ════════════════════════════════════════════ -->
+  <div class="page-section" id="cart">
+    <div class="ps-head">
+      <h2>🛒 Carrito de compras</h2>
+      <span class="page-tag">cart.html</span>
+    </div>
+    <div class="ps-body">
+
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Título</td><td class="val">"Carrito de compras"</td></tr>
+          <tr><td class="key">Estado vacío · línea 1</td><td class="val">"Tu carrito está vacío"</td></tr>
+          <tr><td class="key">Estado vacío · línea 2</td><td class="val">"Explorá nuestro catálogo"</td></tr>
+          <tr><td class="key">Selector tipo factura · op 1</td><td class="val">"Factura simple (consumidor final)"</td></tr>
+          <tr><td class="key">Selector tipo factura · op 2</td><td class="val">"Factura fiscal (empresa)"</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:0.9rem;color:var(--text-muted);margin:1.5rem 0 0.8rem;font-weight:500;">MODAL FACTURA</h3>
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Título modal</td><td class="val">"Datos para la factura"</td></tr>
+          <tr><td class="key">Label · razón social</td><td class="val">"Razón social / Nombre"</td></tr>
+          <tr><td class="key">Label · RIF</td><td class="val">"RIF / Cédula"</td></tr>
+          <tr><td class="key">Label · dirección</td><td class="val">"Dirección fiscal"</td></tr>
+          <tr><td class="key">Label · teléfono</td><td class="val">"Teléfono"</td></tr>
+          <tr><td class="key">Label · correo</td><td class="val">"Correo"</td></tr>
+          <tr><td class="key">CTA generar factura</td><td class="val">"Generar factura"</td></tr>
+        </tbody>
+      </table>
+
+      <table class="copy-table" style="margin-top:1.2rem;">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">CTA ir a pagar</td><td class="val">"Proceder al pago →"</td></tr>
+          <tr><td class="key">CTA volver</td><td class="val">"Volver al catálogo"</td></tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 5. CHECKOUT                                 -->
+  <!-- ════════════════════════════════════════════ -->
+  <div class="page-section" id="checkout">
+    <div class="ps-head">
+      <h2>💳 Checkout</h2>
+      <span class="page-tag">checkout.html</span>
+    </div>
+    <div class="ps-body">
+
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Tabs</td><td class="val">"PagoMóvil Venezuela" / "Tarjeta Internacional"</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:0.9rem;color:var(--text-muted);margin:1.5rem 0 0.8rem;font-weight:500;">PAGOMÓVIL (C2P) — 3 pasos</h3>
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Paso 1 · título</td><td class="val">"Datos del pago"</td></tr>
+          <tr><td class="key">Paso 2 · título</td><td class="val">"Verificá tu identidad"</td></tr>
+          <tr><td class="key">Paso 2 · instructivo</td><td class="val">"Abrí tu app bancaria, buscá la opción 'PagoMóvil' y generá la clave OTP de 6 dígitos. La clave expira en 5 minutos."</td></tr>
+          <tr><td class="key">Paso 3 · título</td><td class="val">"Confirmá el pago"</td></tr>
+          <tr><td class="key">Paso 3 · CTA</td><td class="val">"Confirmar pago PagoMóvil"</td></tr>
+          <tr><td class="key">Éxito · título</td><td class="val">"¡Pago recibido!"</td></tr>
+          <tr><td class="key">Éxito · ref</td><td class="val">"Tu número de referencia es: [REF]"</td></tr>
+          <tr><td class="key">Error</td><td class="val">"No se pudo procesar el pago. Verificá la clave OTP e intentá de nuevo."</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:0.9rem;color:var(--text-muted);margin:1.5rem 0 0.8rem;font-weight:500;">STRIPE (Tarjeta)</h3>
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Título sección</td><td class="val">"Datos de facturación"</td></tr>
+          <tr><td class="key">Título tarjeta</td><td class="val">"Información de la tarjeta"</td></tr>
+          <tr><td class="key">Badge seguridad</td><td class="val">"Pago 100% seguro. Tus datos viajan cifrados."</td></tr>
+          <tr><td class="key">CTA pagar</td><td class="val">"Pagar con tarjeta"</td></tr>
+          <tr><td class="key">Éxito</td><td class="val">"¡Pago exitoso! Recibirás un comprobante por correo."</td></tr>
+        </tbody>
+      </table>
+
+      <table class="copy-table" style="margin-top:1.2rem;">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Badge seguridad interbancaria C2P</td><td class="val">"Conexión segura interbancaria"</td></tr>
+          <tr><td class="key">Nota C2P</td><td class="val">"El cargo se realizará de inmediato a tu cuenta"</td></tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 6. LOGIN                                    -->
+  <!-- ════════════════════════════════════════════ -->
+  <div class="page-section" id="login">
+    <div class="ps-head">
+      <h2>🔐 Inicio de sesión</h2>
+      <span class="page-tag">login.html</span>
+    </div>
+    <div class="ps-body">
+
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Título</td><td class="val">"Iniciar sesión"</td></tr>
+          <tr><td class="key">Label · correo</td><td class="val">"Correo electrónico"</td></tr>
+          <tr><td class="key">Label · contraseña</td><td class="val">"Contraseña"</td></tr>
+          <tr><td class="key">Checkbox recordarme</td><td class="val">"Recordarme"</td></tr>
+          <tr><td class="key">Link olvidé</td><td class="val">"Olvidé mi contraseña"</td></tr>
+          <tr><td class="key">CTA ingresar</td><td class="val">"Ingresar a PULSE"</td></tr>
+          <tr><td class="key">Link registro</td><td class="val">"¿No tenés cuenta? Creala aquí →"</td></tr>
+          <tr><td class="key">Mensaje error</td><td class="val">"Correo o contraseña incorrectos"</td></tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 7. REGISTRO                                 -->
+  <!-- ════════════════════════════════════════════ -->
+  <div class="page-section" id="register">
+    <div class="ps-head">
+      <h2>📝 Crear cuenta</h2>
+      <span class="page-tag">register.html</span>
+    </div>
+    <div class="ps-body">
+
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Título</td><td class="val">"Crear cuenta"</td></tr>
+          <tr><td class="key">Label · nombre</td><td class="val">"Nombre completo"</td></tr>
+          <tr><td class="key">Label · correo</td><td class="val">"Correo electrónico"</td></tr>
+          <tr><td class="key">Label · teléfono</td><td class="val">"Teléfono"</td></tr>
+          <tr><td class="key">Label · cédula</td><td class="val">"Cédula (V/E)"</td></tr>
+          <tr><td class="key">Label · contraseña</td><td class="val">"Contraseña"</td></tr>
+          <tr><td class="key">Label · confirmar</td><td class="val">"Confirmar contraseña"</td></tr>
+          <tr><td class="key">Checkbox términos</td><td class="val">"Acepto los términos y condiciones"</td></tr>
+          <tr><td class="key">CTA crear</td><td class="val">"Crear cuenta en PULSE"</td></tr>
+          <tr><td class="key">Link login</td><td class="val">"¿Ya tenés cuenta? Iniciá sesión →"</td></tr>
+          <tr><td class="key">Mensaje éxito</td><td class="val">"Cuenta creada con éxito. Redirigiendo..."</td></tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 8. DASHBOARD                                -->
+  <!-- ════════════════════════════════════════════ -->
+  <div class="page-section" id="dashboard">
+    <div class="ps-head">
+      <h2>📊 Dashboard / Perfil</h2>
+      <span class="page-tag">dashboard.html</span>
+    </div>
+    <div class="ps-body">
+
+      <h3 style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.8rem;font-weight:500;">NAVEGACIÓN</h3>
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Nav · 1</td><td class="val">"Resumen"</td></tr>
+          <tr><td class="key">Nav · 2</td><td class="val">"Mis pedidos"</td></tr>
+          <tr><td class="key">Nav · 3</td><td class="val">"Mis facturas"</td></tr>
+          <tr><td class="key">Nav · 4</td><td class="val">"Direcciones"</td></tr>
+          <tr><td class="key">Nav · 5</td><td class="val">"Datos personales"</td></tr>
+          <tr><td class="key">Nav · 6</td><td class="val">"Cerrar sesión"</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:0.9rem;color:var(--text-muted);margin:1.5rem 0 0.8rem;font-weight:500;">RESUMEN · STATS</h3>
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Stat · total órdenes</td><td class="val">"Total órdenes"</td></tr>
+          <tr><td class="key">Stat · completadas</td><td class="val">"Completadas"</td></tr>
+          <tr><td class="key">Stat · pendientes</td><td class="val">"Pendientes"</td></tr>
+          <tr><td class="key">Stat · en facturación</td><td class="val">"En facturación"</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:0.9rem;color:var(--text-muted);margin:1.5rem 0 0.8rem;font-weight:500;">TABLA DE PEDIDOS</h3>
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Columna · 1</td><td class="val">"N° Orden"</td></tr>
+          <tr><td class="key">Columna · 2</td><td class="val">"Fecha"</td></tr>
+          <tr><td class="key">Columna · 3</td><td class="val">"Items"</td></tr>
+          <tr><td class="key">Columna · 4</td><td class="val">"Total"</td></tr>
+          <tr><td class="key">Columna · 5</td><td class="val">"Estado"</td></tr>
+          <tr><td class="key">Columna · 6</td><td class="val">"Pago"</td></tr>
+          <tr><td class="key">Columna · 7</td><td class="val">"Acción"</td></tr>
+          <tr><td class="key">Columna · 8</td><td class="val">"PDF"</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:0.9rem;color:var(--text-muted);margin:1.5rem 0 0.8rem;font-weight:500;">ESTADOS DE PEDIDO / PAGO</h3>
+      <table class="copy-table">
+        <thead>
+          <tr><th>Estado</th><th>Texto</th><th>Color sugerido</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Estado · 1</td><td class="val">"Pendiente"</td><td style="color:var(--yellow);">#fbbf24</td></tr>
+          <tr><td class="key">Estado · 2</td><td class="val">"Confirmado"</td><td style="color:var(--accent);">#7c5cfc</td></tr>
+          <tr><td class="key">Estado · 3</td><td class="val">"Enviado"</td><td style="color:var(--accent);">#7c5cfc</td></tr>
+          <tr><td class="key">Estado · 4</td><td class="val">"Entregado"</td><td style="color:var(--green);">#34d399</td></tr>
+          <tr><td class="key">Estado · 5</td><td class="val">"Cancelado"</td><td style="color:var(--red);">#f87171</td></tr>
+          <tr><td class="key">Pago · 1</td><td class="val">"Pagado"</td><td style="color:var(--green);">#34d399</td></tr>
+          <tr><td class="key">Pago · 2</td><td class="val">"Sin pagar"</td><td style="color:var(--red);">#f87171</td></tr>
+        </tbody>
+      </table>
+
+      <table class="copy-table" style="margin-top:1.2rem;">
+        <thead>
+          <tr><th>Elemento</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Vacío · facturas</td><td class="val">"No tenés facturas emitidas aún"</td></tr>
+          <tr><td class="key">Vacío · direcciones</td><td class="val">"No tenés direcciones guardadas"</td></tr>
+          <tr><td class="key">CTA solicitar factura</td><td class="val">"Solicitar factura"</td></tr>
+          <tr><td class="key">CTA guardar cambios</td><td class="val">"Guardar cambios"</td></tr>
+          <tr><td class="key">CTA actualizar contraseña</td><td class="val">"Actualizar contraseña"</td></tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 9. MICROCOPY GENERAL                        -->
+  <!-- ════════════════════════════════════════════ -->
+  <div class="page-section" id="micro">
+    <div class="ps-head">
+      <h2>⚙️ Microcopy general (aplica en todas las páginas)</h2>
+      <span class="page-tag">global</span>
+    </div>
+    <div class="ps-body">
+
+      <table class="copy-table">
+        <thead>
+          <tr><th>Contexto</th><th>Texto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">Badge carrito (contador)</td><td class="val">Número dinámico del total de items en el carrito. Ej: <span class="tag">3</span></td></tr>
+          <tr><td class="key">Placeholder navbar</td><td class="val">"Buscar..."</td></tr>
+          <tr><td class="key">Loader / spinner</td><td class="val">"Procesando..."</td></tr>
+          <tr><td class="key">Toast éxito</td><td class="val">"Operación exitosa"</td></tr>
+          <tr><td class="key">Toast error</td><td class="val">"Algo salió mal. Intentá de nuevo."</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:0.9rem;color:var(--text-muted);margin:1.5rem 0 0.8rem;font-weight:500;">FOOTER LINKS (10)</h3>
+      <table class="copy-table">
+        <thead>
+          <tr><th>#</th><th>Texto</th><th>Destino sugerido</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="key">1</td><td class="val">"Cómo comprar"</td><td style="color:var(--text-muted);font-size:0.82rem;">/como-comprar</td></tr>
+          <tr><td class="key">2</td><td class="val">"Métodos de pago"</td><td style="color:var(--text-muted);font-size:0.82rem;">/metodos-pago</td></tr>
+          <tr><td class="key">3</td><td class="val">"Envíos y entregas"</td><td style="color:var(--text-muted);font-size:0.82rem;">/envios</td></tr>
+          <tr><td class="key">4</td><td class="val">"Garantía y devoluciones"</td><td style="color:var(--text-muted);font-size:0.82rem;">/garantia</td></tr>
+          <tr><td class="key">5</td><td class="val">"Preguntas frecuentes"</td><td style="color:var(--text-muted);font-size:0.82rem;">/faq</td></tr>
+          <tr><td class="key">6</td><td class="val">"Sobre PULSE"</td><td style="color:var(--text-muted);font-size:0.82rem;">/about</td></tr>
+          <tr><td class="key">7</td><td class="val">"Términos y condiciones"</td><td style="color:var(--text-muted);font-size:0.82rem;">/terminos</td></tr>
+          <tr><td class="key">8</td><td class="val">"Privacidad"</td><td style="color:var(--text-muted);font-size:0.82rem;">/privacidad</td></tr>
+          <tr><td class="key">9</td><td class="val">"Trabajá con nosotros"</td><td style="color:var(--text-muted);font-size:0.82rem;">/trabaja</td></tr>
+          <tr><td class="key">10</td><td class="val">"Contacto"</td><td style="color:var(--text-muted);font-size:0.82rem;">/contacto</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>Tono general:</strong> <em>Fresco, directo, tech. Sin clichés.</em><br>
+        ✅ Permitido: "vos", "encontralos", "enterate" (voseo argentino/uruguayo informal).<br>
+        ❌ Prohibido: "bienvenido", "somos apasionados", "soluciones integrales", "a medida", "equipo de expertos", "no dudes en contactarnos".<br><br>
+        Los CTA siempre describen <strong>qué pasa al hacer clic</strong>, no son órdenes genéricas.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- EXTRA: VARIANTES & A/B testing              -->
+  <!-- ════════════════════════════════════════════ -->
+  <div class="page-section" id="ab-testing">
+    <div class="ps-head">
+      <h2>🧪 Variantes para A/B Testing</h2>
+      <span class="page-tag">optimización</span>
+    </div>
+    <div class="ps-body">
+
+      <table class="copy-table">
+        <thead>
+          <tr><th>Elemento</th><th>Variante A (actual)</th><th>Variante B (test)</th><th>Métrica a observar</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="key">CTA Hero</td>
+            <td class="val">"Explorar catálogo"</td>
+            <td class="val">"Ver productos"</td>
+            <td style="color:var(--text-muted);font-size:0.82rem;">CTR del botón</td>
+          </tr>
+          <tr>
+            <td class="key">CTA carrito → checkout</td>
+            <td class="val">"Proceder al pago →"</td>
+            <td class="val">"Ir a pagar →"</td>
+            <td style="color:var(--text-muted);font-size:0.82rem;">% conversión a checkout</td>
+          </tr>
+          <tr>
+            <td class="key">Headline hero</td>
+            <td class="val">"Tecnología que late con vos"</td>
+            <td class="val">"El futuro no espera. Nosotros tampoco."</td>
+            <td style="color:var(--text-muted);font-size:0.82rem;">Tasa de rebote / scroll depth</td>
+          </tr>
+          <tr>
+            <td class="key">CTA agregar producto</td>
+            <td class="val">"Agregar al carrito"</td>
+            <td class="val">"Lo quiero"</td>
+            <td style="color:var(--text-muted);font-size:0.82rem;">Tasa de add-to-cart</td>
+          </tr>
+          <tr>
+            <td class="key">Placeholder newsletter</td>
+            <td class="val">"tu@correo.com"</td>
+            <td class="val">"Tu mejor correo"</td>
+            <td style="color:var(--text-muted);font-size:0.82rem;">Tasa de completado</td>
+          </tr>
+          <tr>
+            <td class="key">Botón Stripe</td>
+            <td class="val">"Pagar con tarjeta"</td>
+            <td class="val">"Pagar ahora"</td>
+            <td style="color:var(--text-muted);font-size:0.82rem;">% finalización Stripe</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>Recomendación:</strong> Correr cada test durante mínimo 2 semanas o hasta alcanzar 500 visitas por variante. Medir con significancia estadística &gt;95%.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- ADAPTACIÓN REDES                           -->
+  <!-- ════════════════════════════════════════════ -->
+  <div class="page-section" id="social">
+    <div class="ps-head">
+      <h2>📱 Adaptación para redes sociales</h2>
+      <span class="page-tag">marketing</span>
+    </div>
+    <div class="ps-body">
+
+      <table class="copy-table">
+        <thead>
+          <tr><th>Plataforma</th><th>Formato</th><th>Texto sugerido</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="key">Instagram · Post</td>
+            <td style="color:var(--text-muted);font-size:0.82rem;">Feed / Carrusel</td>
+            <td class="val">"El último grito en tecnología llegó a PULSE. 📱⚡ Deslizá y encontrá tu próximo dispositivo con garantía real y envíos a todo el país. 🚀"</td>
+          </tr>
+          <tr>
+            <td class="key">Instagram · Story</td>
+            <td style="color:var(--text-muted);font-size:0.82rem;">Sticker link</td>
+            <td class="val">"Tecnología que late con vos 🔥 | Compra acá"</td>
+          </tr>
+          <tr>
+            <td class="key">WhatsApp · Broadcast</td>
+            <td style="color:var(--text-muted);font-size:0.82rem;">Marketing</td>
+            <td class="val">"¡Nuevos productos en PULSE! 🎧 Visitá nuestro catálogo y asegurá tu equipo con envío a toda Venezuela. 👉 [link]"</td>
+          </tr>
+          <tr>
+            <td class="key">Twitter / X</td>
+            <td style="color:var(--text-muted);font-size:0.82rem;">Post</td>
+            <td class="val">"No es solo tecnología. Es PULSE. Productos originales, garantía real y envíos a toda Venezuela. Descubrí más → [link]"</td>
+          </tr>
+          <tr>
+            <td class="key">TikTok · caption</td>
+            <td style="color:var(--text-muted);font-size:0.82rem;">Video corto</td>
+            <td class="val">"Cuando abrís la caja de tu nuevo celu y late igual que vos 🤯📦 #PULSE #Tech #Venezuela"</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- FOOTER DE LA GUÍA                          -->
+  <!-- ════════════════════════════════════════════ -->
+  <div style="margin-top:3rem;padding:1.5rem 0;border-top:1px solid var(--border);text-align:center;color:var(--text-muted);font-size:0.8rem;">
+    <p>Copy Guide PULSE · Generado por VERBIX · Mayo 2026</p>
+    <p style="margin-top:0.3rem;">Todas las variantes y tonos documentados. Para cambios, actualizá este archivo y notificá al equipo.</p>
+  </div>
+
+</div>
+
+</body>
+</html>

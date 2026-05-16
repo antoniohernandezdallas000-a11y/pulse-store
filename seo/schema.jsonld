@@ -1,0 +1,465 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Store",
+      "@id": "https://pulse.store/#store",
+      "name": "PULSE",
+      "alternateName": "PULSE Tech Store",
+      "url": "https://pulse.store/",
+      "logo": "https://pulse.store/img/pulse-logo.png",
+      "image": "https://pulse.store/img/og-pulse-home.jpg",
+      "description": "Tienda de tecnología en Venezuela. Laptops, smartphones, gaming, accesorios y más. Envíos a todo el país e internacional.",
+      "slogan": "Tecnología que late contigo",
+      "sameAs": [
+        "https://www.instagram.com/pulse.store.ve",
+        "https://wa.me/584241234567",
+        "https://t.me/pulsestoreve"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Principal de Las Mercedes, Local 5",
+        "addressLocality": "Caracas",
+        "addressRegion": "Distrito Capital",
+        "postalCode": "1060",
+        "addressCountry": "VE"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+58-424-123-4567",
+          "contactType": "customer service",
+          "availableLanguage": ["Spanish", "English"]
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+58-414-765-4321",
+          "contactType": "sales",
+          "availableLanguage": ["Spanish", "English"]
+        }
+      ],
+      "priceRange": "$$",
+      "paymentAccepted": [
+        "PagoMóvil C2P",
+        "Stripe",
+        "Transferencia bancaria",
+        "Zelle"
+      ],
+      "currenciesAccepted": ["USD", "VES"],
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Venezuela"
+        },
+        {
+          "@type": "Country",
+          "name": "International"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "14:00"
+        }
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Equipo PULSE"
+      },
+      "foundingDate": "2024"
+    },
+
+    {
+      "@type": "Organization",
+      "@id": "https://pulse.store/#organization",
+      "name": "PULSE C.A.",
+      "url": "https://pulse.store/",
+      "logo": "https://pulse.store/img/pulse-logo.png",
+      "description": "Empresa venezolana dedicada a la venta de tecnología e importación de equipos electrónicos.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Principal de Las Mercedes, Local 5",
+        "addressLocality": "Caracas",
+        "addressRegion": "Distrito Capital",
+        "postalCode": "1060",
+        "addressCountry": "VE"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+58-424-123-4567",
+        "contactType": "customer service"
+      },
+      "sameAs": [
+        "https://www.instagram.com/pulse.store.ve",
+        "https://wa.me/584241234567"
+      ]
+    },
+
+    {
+      "@type": "WebSite",
+      "@id": "https://pulse.store/#website",
+      "name": "PULSE",
+      "url": "https://pulse.store/",
+      "description": "Tienda de tecnología en Venezuela — Laptops, smartphones, gaming.",
+      "inLanguage": "es-VE",
+      "publisher": {
+        "@id": "https://pulse.store/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://pulse.store/catalog/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+
+    {
+      "@type": "Product",
+      "@id": "https://pulse.store/product/macbook-pro-14-m3-pro/#product",
+      "name": "MacBook Pro 14\" M3 Pro",
+      "description": "MacBook Pro de 14 pulgadas con chip Apple M3 Pro de 12 núcleos, 18 GB RAM unificada y SSD de 512 GB. Perfecto para profesionales del desarrollo, diseño y edición.",
+      "sku": "MBP14-M3P-512",
+      "mpn": "MRX33L/A",
+      "brand": {
+        "@type": "Brand",
+        "name": "Apple"
+      },
+      "category": "Laptops",
+      "image": "https://pulse.store/img/products/macbook-pro-14-m3.jpg",
+      "color": "Space Black",
+      "material": "Aluminio reciclado",
+      "manufacturer": {
+        "@type": "Organization",
+        "name": "Apple Inc."
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://pulse.store/product/macbook-pro-14-m3-pro/",
+        "priceCurrency": "USD",
+        "price": "1899.00",
+        "priceValidUntil": "2026-12-31",
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "PULSE C.A."
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingDestination": [
+            {
+              "@type": "DefinedRegion",
+              "addressCountry": "VE"
+            },
+            {
+              "@type": "DefinedRegion",
+              "name": "International"
+            }
+          ],
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 3,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 3,
+              "maxValue": 10,
+              "unitCode": "DAY"
+            }
+          },
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0",
+            "currency": "USD"
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "VE",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 15,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "32",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Carlos M."
+          },
+          "datePublished": "2026-03-15",
+          "reviewBody": "Excelente laptop, llegó en 5 días a Valencia. La recomiendo totalmente.",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          }
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "María G."
+          },
+          "datePublished": "2026-04-02",
+          "reviewBody": "Potencia increíble para desarrollo. La batería dura todo el día.",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          }
+        }
+      ]
+    },
+
+    {
+      "@type": "WebPage",
+      "@id": "https://pulse.store/#webpage-home",
+      "url": "https://pulse.store/",
+      "name": "PULSE — Tecnología que late contigo | Tienda Tech Venezuela",
+      "description": "Descubrí la mejor tecnología en PULSE. Laptops, smartphones, gaming y más. Envíos a todo Venezuela.",
+      "inLanguage": "es-VE",
+      "isPartOf": {
+        "@id": "https://pulse.store/#website"
+      },
+      "about": {
+        "@id": "https://pulse.store/#store"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pulse.store/img/og-pulse-home.jpg"
+      },
+      "breadcrumb": {
+        "@id": "https://pulse.store/#breadcrumb-home"
+      },
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": "https://pulse.store/"
+      }
+    },
+
+    {
+      "@type": "WebPage",
+      "@id": "https://pulse.store/catalog/#webpage-catalog",
+      "url": "https://pulse.store/catalog/",
+      "name": "Catálogo de Tecnología — PULSE",
+      "description": "Explorá +950 productos tech: laptops, smartphones, gaming, accesorios y más.",
+      "inLanguage": "es-VE",
+      "isPartOf": {
+        "@id": "https://pulse.store/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://pulse.store/#breadcrumb-catalog"
+      }
+    },
+
+    {
+      "@type": "WebPage",
+      "@id": "https://pulse.store/product/macbook-pro-14-m3-pro/#webpage-product",
+      "url": "https://pulse.store/product/macbook-pro-14-m3-pro/",
+      "name": "MacBook Pro 14\" M3 Pro — PULSE",
+      "description": "Comprá MacBook Pro 14\" M3 Pro al mejor precio. Garantía real.",
+      "inLanguage": "es-VE",
+      "isPartOf": {
+        "@id": "https://pulse.store/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pulse.store/img/products/macbook-pro-14-m3.jpg"
+      },
+      "breadcrumb": {
+        "@id": "https://pulse.store/#breadcrumb-product"
+      }
+    },
+
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pulse.store/#breadcrumb-home",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://pulse.store/"
+        }
+      ]
+    },
+
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pulse.store/#breadcrumb-catalog",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://pulse.store/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Catálogo",
+          "item": "https://pulse.store/catalog/"
+        }
+      ]
+    },
+
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pulse.store/#breadcrumb-product",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://pulse.store/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Catálogo",
+          "item": "https://pulse.store/catalog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MacBook Pro 14\" M3 Pro",
+          "item": "https://pulse.store/product/macbook-pro-14-m3-pro/"
+        }
+      ]
+    },
+
+    {
+      "@type": "WebPage",
+      "@id": "https://pulse.store/cart/#webpage-cart",
+      "url": "https://pulse.store/cart/",
+      "name": "Carrito de Compras — PULSE",
+      "description": "Revisá tu carrito de compras en PULSE.",
+      "inLanguage": "es-VE",
+      "isPartOf": {
+        "@id": "https://pulse.store/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://pulse.store/#breadcrumb-cart"
+      }
+    },
+
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pulse.store/#breadcrumb-cart",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://pulse.store/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Carrito",
+          "item": "https://pulse.store/cart/"
+        }
+      ]
+    },
+
+    {
+      "@type": "WebPage",
+      "@id": "https://pulse.store/checkout/#webpage-checkout",
+      "url": "https://pulse.store/checkout/",
+      "name": "Pagar — PULSE",
+      "description": "Completá tu compra en PULSE. Pago 100% seguro.",
+      "inLanguage": "es-VE",
+      "isPartOf": {
+        "@id": "https://pulse.store/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://pulse.store/#breadcrumb-checkout"
+      }
+    },
+
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pulse.store/#breadcrumb-checkout",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://pulse.store/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Carrito",
+          "item": "https://pulse.store/cart/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pagar",
+          "item": "https://pulse.store/checkout/"
+        }
+      ]
+    },
+
+    {
+      "@type": "WebPage",
+      "@id": "https://pulse.store/login/#webpage-login",
+      "url": "https://pulse.store/login/",
+      "name": "Iniciar Sesión — PULSE",
+      "description": "Ingresá a tu cuenta PULSE para gestionar tus pedidos y facturas.",
+      "inLanguage": "es-VE",
+      "isPartOf": {
+        "@id": "https://pulse.store/#website"
+      }
+    },
+
+    {
+      "@type": "WebPage",
+      "@id": "https://pulse.store/register/#webpage-register",
+      "url": "https://pulse.store/register/",
+      "name": "Crear Cuenta — PULSE",
+      "description": "Creá tu cuenta en PULSE y accedé a la mejor tecnología.",
+      "inLanguage": "es-VE",
+      "isPartOf": {
+        "@id": "https://pulse.store/#website"
+      }
+    },
+
+    {
+      "@type": "WebPage",
+      "@id": "https://pulse.store/dashboard/#webpage-dashboard",
+      "url": "https://pulse.store/dashboard/",
+      "name": "Mi Cuenta — PULSE",
+      "description": "Panel de control de tu cuenta PULSE.",
+      "inLanguage": "es-VE",
+      "isPartOf": {
+        "@id": "https://pulse.store/#website"
+      }
+    }
+  ]
+}

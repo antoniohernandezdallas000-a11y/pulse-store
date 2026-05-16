@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo — PULSE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #181825;
+            --bg-card-hover: #1e1e32;
+            --bg-glass: rgba(24, 24, 37, 0.7);
+            --text-primary: #f0f0f5;
+            --text-secondary: #8b8ba7;
+            --text-muted: #5c5c78;
+            --accent: #00d4ff;
+            --accent-hover: #33ddff;
+            --accent-glow: rgba(0, 212, 255, 0.15);
+            --accent-gradient: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            --success: #00e676;
+            --error: #ff1744;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md: 0 8px 32px rgba(0,0,0,0.4);
+            --shadow-lg: 0 16px 64px rgba(0,0,0,0.5);
+            --shadow-glow: 0 0 30px rgba(0, 212, 255, 0.1);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --nav-height: 72px;
+            --max-width: 1280px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height:1.6;
+            min-height:100vh;
+        }
+        a { color:var(--accent); text-decoration:none; transition:var(--transition); }
+        a:hover { color:var(--accent-hover); }
+        img { max-width:100%; display:block; }
+        ::-webkit-scrollbar { width:6px; }
+        ::-webkit-scrollbar-track { background:var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background:var(--text-muted); border-radius:3px; }
+
+        .container { max-width:var(--max-width); margin:0 auto; padding:0 24px; }
+
+        /* Navbar */
+        .navbar {
+            position:fixed; top:0; left:0; right:0; height:var(--nav-height);
+            z-index:1000;
+            background:rgba(10,10,15,0.85);
+            backdrop-filter:blur(20px) saturate(1.5);
+            -webkit-backdrop-filter:blur(20px) saturate(1.5);
+            border-bottom:1px solid var(--border);
+        }
+        .nav-inner {
+            display:flex; align-items:center; justify-content:space-between;
+            height:100%; max-width:var(--max-width); margin:0 auto; padding:0 24px;
+        }
+        .nav-logo {
+            display:flex; align-items:center; gap:10px;
+            font-size:1.5rem; font-weight:800; letter-spacing:-0.03em;
+            color:var(--text-primary); text-decoration:none;
+        }
+        .nav-logo .logo-icon {
+            width:36px; height:36px;
+            background:var(--accent-gradient);
+            border-radius:var(--radius-sm);
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.1rem; font-weight:800; color:#fff;
+        }
+        .nav-logo span {
+            background:var(--accent-gradient);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .nav-links { display:flex; align-items:center; gap:32px; list-style:none; }
+        .nav-links a { font-size:0.87rem; font-weight:500; color:var(--text-secondary); position:relative; }
+        .nav-links a:hover { color:var(--text-primary); }
+        .nav-actions { display:flex; align-items:center; gap:16px; }
+        .nav-btn {
+            background:none; border:none; color:var(--text-secondary);
+            cursor:pointer; padding:8px; border-radius:var(--radius-sm);
+            transition:var(--transition); font-size:1.2rem;
+            display:flex; align-items:center; position:relative;
+        }
+        .nav-btn:hover { color:var(--text-primary); background:var(--bg-card); }
+        .nav-btn .badge {
+            position:absolute; top:2px; right:2px;
+            background:var(--accent); color:var(--bg-primary);
+            font-size:0.6rem; font-weight:700;
+            width:18px; height:18px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+        }
+        .btn-primary-nav {
+            padding:8px 20px; background:var(--accent-gradient);
+            border:none; border-radius:var(--radius-sm);
+            color:#fff; font-weight:600; font-size:0.85rem;
+            cursor:pointer; transition:var(--transition);
+        }
+        .btn-primary-nav:hover { transform:translateY(-1px); box-shadow:var(--shadow-glow); }
+
+        /* Page header */
+        .page-header {
+            padding:120px 0 48px;
+            background:var(--bg-secondary);
+            border-bottom:1px solid var(--border);
+        }
+        .page-header h1 {
+            font-size:clamp(1.8rem,4vw,2.8rem);
+            font-weight:800;
+            letter-spacing:-0.02em;
+        }
+        .page-header .breadcrumb {
+            display:flex; gap:8px; align-items:center;
+            font-size:0.85rem; color:var(--text-muted);
+            margin-bottom:16px;
+        }
+        .page-header .breadcrumb a { color:var(--text-secondary); }
+        .page-header .breadcrumb a:hover { color:var(--accent); }
+        .page-header .breadcrumb span { color:var(--text-muted); }
+
+        /* Catalog layout */
+        .catalog-layout {
+            display:grid;
+            grid-template-columns: 280px 1fr;
+            gap:40px;
+            padding:40px 0 80px;
+        }
+
+        /* Sidebar filters */
+        .filters-sidebar {
+            position:sticky;
+            top:calc(var(--nav-height) + 24px);
+            height:fit-content;
+        }
+        .filter-section {
+            background:var(--bg-card);
+            border:1px solid var(--border);
+            border-radius:var(--radius-md);
+            padding:24px;
+            margin-bottom:16px;
+        }
+        .filter-section h3 {
+            font-size:0.85rem;
+            font-weight:600;
+            text-transform:uppercase;
+            letter-spacing:0.08em;
+            color:var(--text-muted);
+            margin-bottom:16px;
+        }
+        .filter-search {
+            width:100%;
+            padding:12px 16px;
+            background:var(--bg-primary);
+            border:1px solid var(--border);
+            border-radius:var(--radius-sm);
+            color:var(--text-primary);
+            font-size:0.9rem;
+            outline:none;
+            transition:var(--transition);
+            font-family:var(--font-sans);
+        }
+        .filter-search:focus {
+            border-color:var(--accent);
+            box-shadow:0 0 0 3px var(--accent-glow);
+        }
+        .filter-search::placeholder { color:var(--text-muted); }
+
+        .filter-category label {
+            display:flex;
+            align-items:center;
+            gap:10px;
+            padding:8px 0;
+            cursor:pointer;
+            font-size:0.9rem;
+            color:var(--text-secondary);
+            transition:var(--transition);
+        }
+        .filter-category label:hover { color:var(--text-primary); }
+        .filter-category input[type="checkbox"] {
+            appearance:none;
+            width:18px; height:18px;
+            border:2px solid var(--text-muted);
+            border-radius:4px;
+            cursor:pointer;
+            transition:var(--transition);
+            flex-shrink:0;
+            position:relative;
+        }
+        .filter-category input[type="checkbox"]:checked {
+            background:var(--accent);
+            border-color:var(--accent);
+        }
+        .filter-category input[type="checkbox"]:checked::after {
+            content:'✓';
+            position:absolute;
+            top:50%; left:50%;
+            transform:translate(-50%,-50%);
+            color:var(--bg-primary);
+            font-weight:700;
+            font-size:0.7rem;
+        }
+        .filter-category .count {
+            margin-left:auto;
+            font-size:0.8rem;
+            color:var(--text-muted);
+        }
+
+        .price-range {
+            display:flex;
+            gap:12px;
+            align-items:center;
+        }
+        .price-range input {
+            width:100%;
+            padding:10px 12px;
+            background:var(--bg-primary);
+            border:1px solid var(--border);
+            border-radius:var(--radius-sm);
+            color:var(--text-primary);
+            font-size:0.85rem;
+            outline:none;
+            font-family:var(--font-sans);
+        }
+        .price-range input:focus { border-color:var(--accent); }
+        .price-range span { color:var(--text-muted); font-size:0.85rem; }
+
+        .btn-filter-apply {
+            width:100%;
+            padding:12px;
+            background:var(--accent-gradient);
+            border:none;
+            border-radius:var(--radius-sm);
+            color:#fff;
+            font-weight:600;
+            font-size:0.9rem;
+            cursor:pointer;
+            transition:var(--transition);
+            font-family:var(--font-sans);
+        }
+        .btn-filter-apply:hover {
+            transform:translateY(-1px);
+            box-shadow:var(--shadow-glow);
+        }
+        .btn-filter-clear {
+            width:100%;
+            padding:10px;
+            background:none;
+            border:1px solid var(--border);
+            border-radius:var(--radius-sm);
+            color:var(--text-secondary);
+            font-weight:500;
+            font-size:0.85rem;
+            cursor:pointer;
+            transition:var(--transition);
+            margin-top:8px;
+            font-family:var(--font-sans);
+        }
+        .btn-filter-clear:hover {
+            border-color:var(--border-hover);
+            color:var(--text-primary);
+        }
+
+        /* Catalog main */
+        .catalog-toolbar {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:24px;
+            flex-wrap:wrap;
+            gap:16px;
+        }
+        .catalog-toolbar .result-count {
+            font-size:0.9rem;
+            color:var(--text-secondary);
+        }
+        .catalog-toolbar .result-count strong { color:var(--text-primary); }
+        .catalog-sort {
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+        .catalog-sort label {
+            font-size:0.85rem;
+            color:var(--text-muted);
+        }
+        .catalog-sort select {
+            padding:8px 12px;
+            background:var(--bg-card);
+            border:1px solid var(--border);
+            border-radius:var(--radius-sm);
+            color:var(--text-primary);
+            font-size:0.85rem;
+            outline:none;
+            cursor:pointer;
+            font-family:var(--font-sans);
+        }
+        .catalog-sort select:focus { border-color:var(--accent); }
+        .view-toggle {
+            display:flex;
+            gap:4px;
+        }
+        .view-toggle button {
+            padding:8px 10px;
+            background:var(--bg-card);
+            border:1px solid var(--border);
+            border-radius:var(--radius-sm);
+            color:var(--text-muted);
+            cursor:pointer;
+            transition:var(--transition);
+            font-size:1rem;
+        }
+        .view-toggle button.active {
+            border-color:var(--accent);
+            color:var(--accent);
+        }
+        .view-toggle button:hover { border-color:var(--border-hover); }
+
+        .products-grid {
+            display:grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap:20px;
+        }
+        .products-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .product-card {
+            background:var(--bg-card);
+            border:1px solid var(--border);
+            border-radius:var(--radius-md);
+            overflow:hidden;
+            transition:var(--transition);
+            cursor:pointer;
+            position:relative;
+        }
+        .product-card:hover {
+            border-color:var(--border-hover);
+            transform:translateY(-4px);
+            box-shadow:var(--shadow-md);
+        }
+        .products-grid.list-view .product-card {
+            display:grid;
+            grid-template-columns: 200px 1fr;
+        }
+        .product-card .card-badge {
+            position:absolute; top:12px; left:12px; z-index:2;
+            padding:3px 10px; border-radius:100px;
+            font-size:0.65rem; font-weight:600;
+            text-transform:uppercase; letter-spacing:0.05em;
+        }
+        .card-badge.new { background:var(--accent); color:var(--bg-primary); }
+        .card-badge.sale { background:var(--error); color:#fff; }
+        .card-image {
+            height:200px;
+            background:var(--bg-secondary);
+            display:flex; align-items:center; justify-content:center;
+            font-size:3rem;
+        }
+        .products-grid.list-view .card-image { height:100%; min-height:160px; }
+        .card-body { padding:20px; }
+        .card-body .card-category {
+            font-size:0.7rem; font-weight:500;
+            color:var(--accent); text-transform:uppercase;
+            letter-spacing:0.1em; margin-bottom:6px;
+        }
+        .card-body h3 { font-size:1rem; font-weight:600; margin-bottom:4px; }
+        .card-body .card-desc {
+            font-size:0.82rem; color:var(--text-secondary);
+            margin-bottom:12px;
+            display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+        }
+        .card-body .card-footer {
+            display:flex; align-items:center; justify-content:space-between;
+        }
+        .card-body .price-current {
+            font-size:1.2rem; font-weight:700; color:var(--accent);
+        }
+        .card-body .price-old {
+            font-size:0.8rem; color:var(--text-muted); text-decoration:line-through; margin-left:8px;
+        }
+        .card-body .btn-add {
+            background:none; border:1px solid var(--border);
+            color:var(--text-primary); padding:6px 14px;
+            border-radius:var(--radius-sm); cursor:pointer;
+            transition:var(--transition); font-weight:500; font-size:0.82rem;
+            font-family:var(--font-sans);
+        }
+        .card-body .btn-add:hover {
+            background:var(--accent); border-color:var(--accent); color:var(--bg-primary);
+        }
+
+        /* Pagination */
+        .pagination {
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:8px;
+            margin-top:48px;
+        }
+        .pagination button {
+            padding:10px 16px;
+            background:var(--bg-card);
+            border:1px solid var(--border);
+            border-radius:var(--radius-sm);
+            color:var(--text-secondary);
+            cursor:pointer;
+            transition:var(--transition);
+            font-weight:500;
+            font-family:var(--font-sans);
+        }
+        .pagination button:hover {
+            border-color:var(--border-hover);
+            color:var(--text-primary);
+        }
+        .pagination button.active {
+            background:var(--accent);
+            border-color:var(--accent);
+            color:var(--bg-primary);
+        }
+        .pagination .page-info {
+            font-size:0.85rem;
+            color:var(--text-muted);
+            padding:0 8px;
+        }
+
+        .no-results {
+            text-align:center;
+            padding:80px 20px;
+            color:var(--text-muted);
+        }
+        .no-results h3 { font-size:1.3rem; margin-bottom:8px; color:var(--text-secondary); }
+
+        /* Responsive */
+        @media (max-width:1024px) {
+            .catalog-layout { grid-template-columns:1fr; }
+            .filters-sidebar { position:static; display:none; }
+            .filters-sidebar.open { display:block; }
+            .products-grid { grid-template-columns:repeat(2,1fr); }
+        }
+        @media (max-width:768px) {
+            .products-grid { grid-template-columns:1fr; }
+            .products-grid.list-view .product-card { grid-template-columns:1fr; }
+            .catalog-toolbar { flex-direction:column; align-items:flex-start; }
+        }
+
+        .mobile-filter-btn {
+            display:none;
+            padding:10px 20px;
+            background:var(--bg-card);
+            border:1px solid var(--border);
+            border-radius:var(--radius-sm);
+            color:var(--text-primary);
+            cursor:pointer;
+            font-weight:500;
+            margin-bottom:16px;
+            font-family:var(--font-sans);
+        }
+        @media (max-width:1024px) {
+            .mobile-filter-btn { display:block; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">P</div>
+                <span>PULSE</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalog.html">Catálogo</a></li>
+                <li><a href="index.html#about">Nosotros</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="nav-btn">&#x1F464;</a>
+                <a href="cart.html" class="nav-btn">&#x1F6D2;<span class="badge" id="cartCount">0</span></a>
+                <a href="login.html" class="btn-primary-nav">Ingresar</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Inicio</a>
+                <span>/</span>
+                <span>Catálogo</span>
+            </div>
+            <h1>Catálogo completo</h1>
+            <p style="color:var(--text-secondary);margin-top:8px;font-size:1.05rem;">
+                Explorá todos nuestros productos tech. Filtrados, ordenados, encontralos.
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+        <button class="mobile-filter-btn" id="mobileFilterToggle">&#x2699; Filtros</button>
+
+        <div class="catalog-layout">
+            <!-- Sidebar -->
+            <aside class="filters-sidebar" id="filtersSidebar">
+                <div class="filter-section">
+                    <h3>Buscar</h3>
+                    <input type="text" class="filter-search" id="searchInput" placeholder="¿Qué buscás?" />
+                </div>
+
+                <div class="filter-section filter-category">
+                    <h3>Categorías</h3>
+                    <label><input type="checkbox" checked /> Todas <span class="count">(956)</span></label>
+                    <label><input type="checkbox" /> Laptops y PCs <span class="count">(128)</span></label>
+                    <label><input type="checkbox" /> Smartphones <span class="count">(215)</span></label>
+                    <label><input type="checkbox" /> Audio y Sonido <span class="count">(94)</span></label>
+                    <label><input type="checkbox" /> Gaming <span class="count">(76)</span></label>
+                    <label><input type="checkbox" /> Accesorios <span class="count">(312)</span></label>
+                    <label><input type="checkbox" /> Almacenamiento <span class="count">(53)</span></label>
+                    <label><input type="checkbox" /> Redes <span class="count">(41)</span></label>
+                    <label><input type="checkbox" /> Monitores <span class="count">(37)</span></label>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Precio (USD)</h3>
+                    <div class="price-range">
+                        <input type="number" id="priceMin" placeholder="0" min="0" />
+                        <span>—</span>
+                        <input type="number" id="priceMax" placeholder="5000" min="0" />
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Marca</h3>
+                    <div class="filter-category">
+                        <label><input type="checkbox" /> Apple</label>
+                        <label><input type="checkbox" /> Samsung</label>
+                        <label><input type="checkbox" /> Sony</label>
+                        <label><input type="checkbox" /> LG</label>
+                        <label><input type="checkbox" /> HP</label>
+                        <label><input type="checkbox" /> Dell</label>
+                        <label><input type="checkbox" /> Lenovo</label>
+                        <label><input type="checkbox" /> ASUS</label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Descuentos</h3>
+                    <div class="filter-category">
+                        <label><input type="checkbox" /> En oferta</label>
+                        <label><input type="checkbox" /> Nuevos</label>
+                        <label><input type="checkbox" /> Más vendidos</label>
+                    </div>
+                </div>
+
+                <button class="btn-filter-apply">Aplicar filtros</button>
+                <button class="btn-filter-clear">Limpiar todo</button>
+            </aside>
+
+            <!-- Main -->
+            <main>
+                <div class="catalog-toolbar">
+                    <div class="result-count">
+                        Mostrando <strong>12</strong> de <strong>956</strong> productos
+                    </div>
+                    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                        <div class="catalog-sort">
+                            <label>Ordenar</label>
+                            <select>
+                                <option>Más relevantes</option>
+                                <option>Precio: menor a mayor</option>
+                                <option>Precio: mayor a menor</option>
+                                <option>Más nuevos</option>
+                                <option>Más vendidos</option>
+                            </select>
+                        </div>
+                        <div class="view-toggle">
+                            <button class="active" id="gridView" title="Vista cuadrícula">&#x25A6;</button>
+                            <button id="listView" title="Vista lista">&#x2630;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Product 1 -->
+                    <div class="product-card" onclick="location.href='product.html?id=ultrabook-pro-15'">
+                        <span class="card-badge new">Nuevo</span>
+                        <div class="card-image">&#x1F4BB;</div>
+                        <div class="card-body">
+                            <div class="card-category">Laptops</div>
+                            <h3>UltraBook Pro 15" M4</h3>
+                            <p class="card-desc">Chip M4, 16GB RAM, 512GB SSD, Retina Display, 18h batería.</p>
+                            <div class="card-footer">
+                                <div>
+                                    <span class="price-current">$1,299</span>
+                                    <span class="price-old">$1,499</span>
+                                </div>
+                                <button class="btn-add" onclick="event.stopPropagation();addToCart('ultrabook-pro-15','UltraBook Pro 15\" M4',1299)">Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card" onclick="location.href='product.html?id=smartphone-x'">
+                        <span class="card-badge sale">Oferta</span>
+                        <div class="card-image">&#x1F4F1;</div>
+                        <div class="card-body">
+                            <div class="card-category">Smartphones</div>
+                            <h3>PixelPhone X Ultra 5G</h3>
+                            <p class="card-desc">Pantalla AMOLED 6.8", 256GB, cámara 200MP, carga ultrarrápida.</p>
+                            <div class="card-footer">
+                                <div>
+                                    <span class="price-current">$899</span>
+                                    <span class="price-old">$1,099</span>
+                                </div>
+                                <button class="btn-add" onclick="event.stopPropagation();addToCart('smartphone-x','PixelPhone X Ultra 5G',899)">Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card" onclick="location.href='product.html?id=headphones-pro'">
+                        <span class="card-badge best" style="background:var(--accent);color:var(--bg-primary)">Top</span>
+                        <div class="card-image">&#x1F50A;</div>
+                        <div class="card-body">
+                            <div class="card-category">Audio</div>
+                            <h3>SoundWave Pro ANC</h3>
+                            <p class="card-desc">Audífonos inalámbricos con cancelación activa de ruido, 40h batería.</p>
+                            <div class="card-footer">
+                                <div>
+                                    <span class="price-current">$249</span>
+                                </div>
+                                <button class="btn-add" onclick="event.stopPropagation();addToCart('headphones-pro','SoundWave Pro ANC',249)">Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="product-card" onclick="location.href='product.html?id=monitor-4k'">
+                        <div class="card-image">&#x1F5A5;</div>
+                        <div class="card-body">
+                            <div class="card-category">Monitores</div>
+                            <h3>ViewEdge 27" 4K OLED</h3>
+                            <p class="card-desc">Monitor 4K OLED 27", 144Hz, HDR1000, 1ms, FreeSync Premium.</p>
+                            <div class="card-footer">
+                                <div>
+                                    <span class="price-current">$699</span>
+                                </div>
+                                <button class="btn-add" onclick="event.stopPropagation();addToCart('monitor-4k','ViewEdge 27\" 4K OLED',699)">Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 5 -->
+                    <div class="product-card" onclick="location.href='product.html?id=mechanical-keyboard'">
+                        <div class="card-image">&#x2328;</div>
+                        <div class="card-body">
+                            <div class="card-category">Gaming</div>
+                            <h3>TypeMaster Pro RGB</h3>
+                            <p class="card-desc">Teclado mecánico hot-swap, switches Cherry MX, RGB por tecla, aluminio.</p>
+                            <div class="card-footer">
+                                <div>
+                                    <span class="price-current">$159</span>
+                                    <span class="price-old">$199</span>
+                                </div>
+                                <button class="btn-add" onclick="event.stopPropagation();addToCart('mechanical-keyboard','TypeMaster Pro RGB',159)">Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 6 -->
+                    <div class="product-card" onclick="location.href='product.html?id=ssd-1tb'">
+                        <span class="card-badge new">Nuevo</span>
+                        <div class="card-image">&#x1F5C4;</div>
+                        <div class="card-body">
+                            <div class="card-category">Almacenamiento</div>
+                            <h3>TurboDrive NVMe 1TB</h3>
+                            <p class="card-desc">SSD NVMe M.2 Gen4, 7000MB/s lectura, 5500MB/s escritura, disipador.</p>
+                            <div class="card-footer">
+                                <div>
+                                    <span class="price-current">$129</span>
+                                </div>
+                                <button class="btn-add" onclick="event.stopPropagation();addToCart('ssd-1tb','TurboDrive NVMe 1TB',129)">Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 7 -->
+                    <div class="product-card" onclick="location.href='product.html?id=gaming-chair'">
+                        <div class="card-image">&#x1F6B9;</div>
+                        <div class="card-body">
+                            <div class="card-category">Gaming</div>
+                            <h3>ErgoChair Pro X</h3>
+                            <p class="card-desc">Silla gaming ergonómica, soporte lumbar, reposabrazos 4D, piel premium.</p>
+                            <div class="card-footer">
+                                <div>
+                                    <span class="price-current">$449</span>
+                                </div>
+                                <button class="btn-add" onclick="event.stopPropagation();addToCart('gaming-chair','ErgoChair Pro X',449)">Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 8 -->
+                    <div class="product-card" onclick="location.href='product.html?id=ipad-air'">
+                        <span class="card-badge sale">Oferta</span>
+                        <div class="card-image">&#x1F4F1;</div>
+                        <div class="card-body">
+                            <div class="card-category">Smartphones</div>
+                            <h3>TabAir 11" M3</h3>
+                            <p class="card-desc">Tablet 11", chip M3, 8GB RAM, 256GB, Liquid Retina, lápiz compatible.</p>
+                            <div class="card-footer">
+                                <div>
+                                    <span class="price-current">$649</span>
+                                    <span class="price-old">$799</span>
+                                </div>
+                                <button class="btn-add" onclick="event.stopPropagation();addToCart('ipad-air','TabAir 11\" M3',649)">Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 9 -->
+                    <div class="product-card" onclick="location.href='product.html?id=router-wifi6'">
+                        <div class="card-image">&#x1F4E1;</div>
+                        <div class="card-body">
+                            <div class="card-category">Redes</div>
+                            <h3>MeshPro WiFi 6</h3>
+                            <p class="card-desc">Router mesh WiFi 6, triple banda, cobertura 300m², control parental.</p>
+                            <div class="card-footer">
+                                <div>
+                                    <span class="price-current">$189</span>
+                                </div>
+                                <button class="btn-add" onclick="event.stopPropagation();addToCart('router-wifi6','MeshPro WiFi 6',189)">Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 10 -->
+                    <div class="product-card" onclick="location.href='product.html?id=wireless-mouse'">
+                        <div class="card-image">&#x1F5B1;</div>
+                        <div class="card-body">
+                            <div class="card-category">Accesorios</div>
+                            <h3>AirMouse Pro</h3>
+                            <p class="card-desc">Mouse inalámbrico ultraligero 52g, sensor 26K DPI, 80h batería, USB-C.</p>
+                            <div class="card-footer">
+                                <div>
+                                    <span class="price-current">$79</span>
+                                </div>
+                                <button class="btn-add" onclick="event.stopPropagation();addToCart('wireless-mouse','AirMouse Pro',79)">Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 11 -->
+                    <div class="product-card" onclick="location.href='product.html?id=smartwatch'">
+                        <span class="card-badge best" style="background:var(--accent);color:var(--bg-primary)">Top</span>
+                        <div class="card-image">&#x231A;</div>
+                        <div class="card-body">
+                            <div class="card-category">Accesorios</div>
+                            <h3>PulseWatch Ultra</h3>
+                            <p class="card-desc">Smartwatch deportivo, GPS, monitor cardíaco, SpO2, 14 días batería.</p>
+                            <div class="card-footer">
+                                <div>
+                                    <span class="price-current">$349</span>
+                                </div>
+                                <button class="btn-add" onclick="event.stopPropagation();addToCart('smartwatch','PulseWatch Ultra',349)">Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 12 -->
+                    <div class="product-card" onclick="location.href='product.html?id=webcam-4k'">
+                        <div class="card-image">&#x1F4F7;</div>
+                        <div class="card-body">
+                            <div class="card-category">Accesorios</div>
+                            <h3>ClearCam 4K Pro</h3>
+                            <p class="card-desc">Cámara web 4K, auto-focus, micrófono estéreo, privacidad física.</p>
+                            <div class="card-footer">
+                                <div>
+                                    <span class="price-current">$129</span>
+                                </div>
+                                <button class="btn-add" onclick="event.stopPropagation();addToCart('webcam-4k','ClearCam 4K Pro',129)">Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button disabled>&laquo; Anterior</button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <span class="page-info">...</span>
+                    <button>20</button>
+                    <button>Siguiente &raquo;</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('pulse_cart') || '[]');
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+        updateCartCount();
+
+        function addToCart(id, name, price) {
+            let cart = JSON.parse(localStorage.getItem('pulse_cart') || '[]');
+            const existing = cart.find(item => item.id === id);
+            if (existing) { existing.qty += 1; }
+            else { cart.push({ id, name, price, qty: 1 }); }
+            localStorage.setItem('pulse_cart', JSON.stringify(cart));
+            updateCartCount();
+            const btn = event.target;
+            btn.textContent = '✓ Agregado';
+            btn.style.background = 'var(--success)';
+            btn.style.borderColor = 'var(--success)';
+            setTimeout(() => {
+                btn.textContent = 'Agregar';
+                btn.style.background = '';
+                btn.style.borderColor = '';
+            }, 1500);
+        }
+
+        // View toggle
+        document.getElementById('gridView').addEventListener('click', function() {
+            document.getElementById('productsGrid').classList.remove('list-view');
+            document.getElementById('gridView').classList.add('active');
+            document.getElementById('listView').classList.remove('active');
+        });
+        document.getElementById('listView').addEventListener('click', function() {
+            document.getElementById('productsGrid').classList.add('list-view');
+            document.getElementById('listView').classList.add('active');
+            document.getElementById('gridView').classList.remove('active');
+        });
+
+        // Mobile filter toggle
+        document.getElementById('mobileFilterToggle').addEventListener('click', function() {
+            document.getElementById('filtersSidebar').classList.toggle('open');
+        });
+
+        // Search placeholder
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const query = this.value.toLowerCase();
+            document.querySelectorAll('.product-card').forEach(card => {
+                const name = card.querySelector('h3').textContent.toLowerCase();
+                const desc = card.querySelector('.card-desc').textContent.toLowerCase();
+                card.style.display = (name.includes(query) || desc.includes(query)) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

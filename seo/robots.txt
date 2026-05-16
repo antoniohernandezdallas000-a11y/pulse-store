@@ -1,0 +1,107 @@
+# ==============================================================
+#  robots.txt — PULSE Tech Store
+#  Dominio: https://pulse.store/
+#  Generado por: SERIX — SEO Técnico
+# ==============================================================
+
+# User-agent global
+User-agent: *
+Crawl-delay: 10
+Allow: /
+Allow: /catalog/
+Allow: /product/
+Allow: /cart/
+Allow: /login/
+Allow: /register/
+Disallow: /dashboard/
+Disallow: /checkout/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /assets/
+Disallow: /static/
+Disallow: /templates/
+Disallow: /includes/
+Disallow: /config/
+Disallow: /database/
+Disallow: /logs/
+Disallow: /*.php$
+Disallow: /*.env$
+Disallow: /*.json$
+Disallow: /*.sql$
+Disallow: /*.log$
+Disallow: /src/
+Disallow: /node_modules/
+Disallow: /*?action=edit*
+Disallow: /*?debug=*
+Disallow: /*?test=*
+
+# Googlebot específico
+User-agent: Googlebot
+Crawl-delay: 5
+Allow: /
+Allow: /catalog/
+Allow: /product/
+Allow: /cart/
+Allow: /login/
+Allow: /register/
+Disallow: /dashboard/
+Disallow: /checkout/
+Disallow: /admin/
+Disallow: /api/
+
+# Googlebot Image — permitir indexación de imágenes de producto
+User-agent: Googlebot-Image
+Allow: /img/
+Allow: /images/
+Allow: /uploads/
+Disallow: /admin/
+Disallow: /api/
+
+# Googlebot Video
+User-agent: Googlebot-Video
+Allow: /video/
+Allow: /media/
+
+# Bingbot
+User-agent: Bingbot
+Crawl-delay: 10
+Allow: /
+Disallow: /dashboard/
+Disallow: /checkout/
+Disallow: /admin/
+Disallow: /api/
+
+# Yandex
+User-agent: Yandex
+Crawl-delay: 15
+Allow: /
+Disallow: /dashboard/
+Disallow: /checkout/
+Disallow: /admin/
+Disallow: /api/
+
+# Facebook Crawler — para compartir OG tags
+User-agent: facebookexternalhit
+Allow: /
+Crawl-delay: 2
+
+# Twitter/X bot
+User-agent: Twitterbot
+Allow: /
+Crawl-delay: 2
+
+# ChatGPT / OpenAI bot
+User-agent: GPTBot
+Disallow: /
+User-agent: ChatGPT-User
+Disallow: /
+User-agent: CCBot
+Disallow: /
+
+# ---------------------------------------------
+# Sitemap
+# ---------------------------------------------
+Sitemap: https://pulse.store/seo/sitemap.xml
+
+# Host (para Yandex)
+Host: https://pulse.store/

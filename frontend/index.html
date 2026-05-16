@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PULSE — Tecnología que late contigo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+        /* ============================
+           VARIABLES CSS GLOBALES
+           ============================ */
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #181825;
+            --bg-card-hover: #1e1e32;
+            --bg-glass: rgba(24, 24, 37, 0.7);
+            --text-primary: #f0f0f5;
+            --text-secondary: #8b8ba7;
+            --text-muted: #5c5c78;
+            --accent: #00d4ff;
+            --accent-hover: #33ddff;
+            --accent-glow: rgba(0, 212, 255, 0.15);
+            --accent-gradient: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            --success: #00e676;
+            --error: #ff1744;
+            --warning: #ffc107;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md: 0 8px 32px rgba(0,0,0,0.4);
+            --shadow-lg: 0 16px 64px rgba(0,0,0,0.5);
+            --shadow-glow: 0 0 30px rgba(0, 212, 255, 0.1);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --nav-height: 72px;
+            --max-width: 1280px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ============================
+           RESET & GLOBAL
+           ============================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        a:hover { color: var(--accent-hover); }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+        /* ============================
+           UTILITY
+           ============================ */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+        .section-label::before {
+            content: '';
+            width: 24px;
+            height: 1.5px;
+            background: var(--accent);
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            border: 0;
+        }
+
+        /* ============================
+           NAVBAR
+           ============================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px) saturate(1.5);
+            -webkit-backdrop-filter: blur(20px) saturate(1.5);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 15, 0.95);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+        .nav-logo:hover { color: var(--text-primary); }
+        .nav-logo .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .nav-logo span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.87rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            position: relative;
+            padding: 4px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+            border-radius: 1px;
+        }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            position: relative;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+        .nav-btn:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+        .nav-btn .badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: var(--accent);
+            color: var(--bg-primary);
+            font-size: 0.6rem;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary-nav {
+            padding: 8px 20px;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-primary-nav:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 2px;
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            padding: 2px;
+        }
+        .lang-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .lang-btn.active {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+        .lang-btn:hover:not(.active) { color: var(--text-secondary); }
+
+        /* Mobile menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* ============================
+           HERO
+           ============================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: var(--nav-height);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .hero-bg .gradient-sphere {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: float 12s ease-in-out infinite;
+        }
+        .hero-bg .gradient-sphere-2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(123,47,247,0.06) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+        .hero-bg .grid-lines {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -30px) scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 60px 0;
+        }
+
+        .hero-text .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-glow);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+        .hero-text .hero-tag .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 6vw, 4.2rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+        .hero-text h1 .gradient-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 480px;
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 14px 36px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-hero-primary {
+            background: var(--accent-gradient);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.25);
+        }
+        .btn-hero-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(0, 212, 255, 0.35);
+        }
+        .btn-hero-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-hero-secondary:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+        .hero-stat h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .hero-stat p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-product-showcase {
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .showcase-item {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .showcase-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+        .showcase-item .product-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+        .showcase-item h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .showcase-item .price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* ============================
+           CATEGORIES
+           ============================ */
+        .categories-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 48px;
+        }
+
+        .category-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 28px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+        .category-card:hover::before { transform: scaleX(1); }
+        .category-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+        .category-card .cat-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+        .category-card h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .category-card p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================
+           FEATURED PRODUCTS
+           ============================ */
+        .featured-section {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+        }
+
+        .featured-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 48px;
+            gap: 32px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+        .product-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-card .card-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 2;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .card-badge.new { background: var(--accent); color: var(--bg-primary); }
+        .card-badge.sale { background: var(--error); color: #fff; }
+        .card-badge.best { background: var(--success); color: var(--bg-primary); }
+
+        .card-image {
+            height: 220px;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 60%, var(--bg-card) 100%);
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+        .card-body .card-category {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+        .card-body h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        .card-body .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .card-body .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .card-body .price-current {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .card-body .price-old {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+        .card-body .btn-add {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        .card-body .btn-add:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .btn-view-all {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            text-decoration: none;
+        }
+        .btn-view-all:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        /* ============================
+           WHY PULSE
+           ============================ */
+        .why-section {
+            padding: 100px 0;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .why-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 36px 28px;
+            transition: var(--transition);
+        }
+        .why-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+        }
+        .why-card .why-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-glow);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+        .why-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .why-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ============================
+           NEWSLETTER
+           ============================ */
+        .newsletter-section {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+        }
+
+        .newsletter-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 64px;
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        .newsletter-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(0,212,255,0.03) 0%, transparent 50%);
+            animation: float 15s ease-in-out infinite;
+        }
+        .newsletter-box > * { position: relative; }
+        .newsletter-box h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .newsletter-box p {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+            font-family: var(--font-sans);
+        }
+        .newsletter-form input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .newsletter-form input::placeholder {
+            color: var(--text-muted);
+        }
+        .newsletter-form button {
+            padding: 14px 32px;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-family: var(--font-sans);
+        }
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* ============================
+           FOOTER
+           ============================ */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 60px 0 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            max-width: 320px;
+            margin-top: 16px;
+            line-height: 1.7;
+        }
+        .footer-brand .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .footer-brand .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+        .footer-brand .social-links a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .footer-col h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .footer-col ul li a:hover { color: var(--accent); }
+
+        .footer-bottom {
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-bottom p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .footer-bottom .payment-icons {
+            display: flex;
+            gap: 12px;
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        /* ============================
+           RESPONSIVE
+           ============================ */
+        @media (max-width: 1024px) {
+            .hero-content { grid-template-columns: 1fr; gap: 40px; }
+            .hero-visual { order: -1; }
+            .hero-product-showcase { max-width: 100%; }
+            .categories-grid { grid-template-columns: repeat(2, 1fr); }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: var(--bg-glass);
+                backdrop-filter: blur(20px);
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--border);
+            }
+            .categories-grid { grid-template-columns: repeat(2, 1fr); }
+            .products-grid { grid-template-columns: 1fr; }
+            .why-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+            .newsletter-box { padding: 40px 24px; }
+            .newsletter-form { flex-direction: column; }
+            .hero-stats { gap: 24px; flex-wrap: wrap; }
+            .featured-header { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media (max-width: 480px) {
+            .categories-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 2rem; }
+            .showcase-grid { grid-template-columns: 1fr; }
+            .hero-cta { flex-direction: column; }
+            .btn-hero { justify-content: center; }
+        }
+
+        /* ============================
+           ANIMATIONS
+           ============================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================
+    NAVBAR
+    ============================ -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Navegación principal">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo" aria-label="PULSE inicio">
+                <div class="logo-icon">P</div>
+                <span>PULSE</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="catalog.html">Catálogo</a></li>
+                <li><a href="catalog.html?category=laptops">Laptops</a></li>
+                <li><a href="catalog.html?category=smartphones">Smartphones</a></li>
+                <li><a href="catalog.html?category=gaming">Gaming</a></li>
+                <li><a href="#about">Nosotros</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="lang-switch" aria-label="Selector de idioma">
+                    <button class="lang-btn active" data-lang="es" aria-label="Español">ES</button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                </div>
+
+                <button class="nav-btn" aria-label="Buscar" title="Buscar">
+                    &#x1F50D;
+                </button>
+
+                <a href="login.html" class="nav-btn" aria-label="Mi cuenta" title="Mi cuenta">
+                    &#x1F464;
+                </a>
+
+                <a href="cart.html" class="nav-btn" aria-label="Carrito" title="Carrito">
+                    &#x1F6D2;
+                    <span class="badge" id="cartCount">0</span>
+                </a>
+
+                <a href="login.html" class="btn-primary-nav">Ingresar</a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Menú" aria-expanded="false">
+                    &#x2630;
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================
+    HERO
+    ============================ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="gradient-sphere"></div>
+            <div class="gradient-sphere-2"></div>
+            <div class="grid-lines"></div>
+        </div>
+
+        <div class="container hero-content">
+            <div class="hero-text fade-in-left">
+                <div class="hero-tag">
+                    <span class="dot"></span>
+                    Envíos a todo Venezuela e internacional
+                </div>
+                <h1>
+                    Tecnología que<br/>
+                    <span class="gradient-text">late con vos</span>
+                </h1>
+                <p>
+                    Descubrí la mejor electrónica con precios competitivos, 
+                    garantía real y pagos seguros vía PagoMóvil o Stripe.
+                    Innovación al alcance de un clic.
+                </p>
+
+                <div class="hero-cta">
+                    <a href="catalog.html" class="btn-hero btn-hero-primary">
+                        Explorar catálogo &#8594;
+                    </a>
+                    <a href="#featured" class="btn-hero btn-hero-secondary">
+                        Lo más nuevo
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <h3>+2,500</h3>
+                        <p>Productos disponibles</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>98%</h3>
+                        <p>Clientes satisfechos</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>24h</h3>
+                        <p>Envío express</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual fade-in-right">
+                <div class="hero-product-showcase">
+                    <div class="showcase-grid">
+                        <div class="showcase-item">
+                            <div class="product-icon">&#x1F4F1;</div>
+                            <h4>Smartphone Pro</h4>
+                            <div class="price">$899</div>
+                        </div>
+                        <div class="showcase-item">
+                            <div class="product-icon">&#x1F4BB;</div>
+                            <h4>UltraBook 15</h4>
+                            <div class="price">$1,299</div>
+                        </div>
+                        <div class="showcase-item">
+                            <div class="product-icon">&#x1F3AE;</div>
+                            <h4>Gear Pro X</h4>
+                            <div class="price">$549</div>
+                        </div>
+                        <div class="showcase-item">
+                            <div class="product-icon">&#x1F50A;</div>
+                            <h4>SoundWave 3</h4>
+                            <div class="price">$199</div>
+                        </div>
+                    </div>
+                    <p style="text-align:center;margin-top:20px;font-size:0.85rem;color:var(--text-muted);">
+                        &#x26A1; Los más vendidos de la semana
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================
+    CATEGORIES
+    ============================ -->
+    <section class="categories-section fade-in" id="categories">
+        <div class="container">
+            <div class="section-label">Categorías</div>
+            <h2 class="section-title">Navegá por <span style="background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">especialidad</span></h2>
+            <p class="section-subtitle">Todo lo que necesitás en tecnología, organizado para encontrarlo rápido.</p>
+
+            <div class="categories-grid">
+                <div class="category-card" onclick="location.href='catalog.html?category=laptops'">
+                    <div class="cat-icon">&#x1F4BB;</div>
+                    <h3>Laptops y PCs</h3>
+                    <p>128 productos</p>
+                </div>
+                <div class="category-card" onclick="location.href='catalog.html?category=smartphones'">
+                    <div class="cat-icon">&#x1F4F1;</div>
+                    <h3>Smartphones</h3>
+                    <p>215 productos</p>
+                </div>
+                <div class="category-card" onclick="location.href='catalog.html?category=audio'">
+                    <div class="cat-icon">&#x1F50A;</div>
+                    <h3>Audio y Sonido</h3>
+                    <p>94 productos</p>
+                </div>
+                <div class="category-card" onclick="location.href='catalog.html?category=gaming'">
+                    <div class="cat-icon">&#x1F3AE;</div>
+                    <h3>Gaming</h3>
+                    <p>76 productos</p>
+                </div>
+                <div class="category-card" onclick="location.href='catalog.html?category=accesorios'">
+                    <div class="cat-icon">&#x1F50C;</div>
+                    <h3>Accesorios</h3>
+                    <p>312 productos</p>
+                </div>
+                <div class="category-card" onclick="location.href='catalog.html?category=almacenamiento'">
+                    <div class="cat-icon">&#x1F5C4;</div>
+                    <h3>Almacenamiento</h3>
+                    <p>53 productos</p>
+                </div>
+                <div class="category-card" onclick="location.href='catalog.html?category=redes'">
+                    <div class="cat-icon">&#x1F4E1;</div>
+                    <h3>Redes</h3>
+                    <p>41 productos</p>
+                </div>
+                <div class="category-card" onclick="location.href='catalog.html?category=monitores'">
+                    <div class="cat-icon">&#x1F5A5;</div>
+                    <h3>Monitores</h3>
+                    <p>37 productos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================
+    FEATURED PRODUCTS
+    ============================ -->
+    <section class="featured-section fade-in" id="featured">
+        <div class="container">
+            <div class="featured-header">
+                <div>
+                    <div class="section-label">Destacados</div>
+                    <h2 class="section-title">Productos que <span style="background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">marcan tendencia</span></h2>
+                </div>
+                <a href="catalog.html" class="btn-view-all">
+                    Ver todo &#8594;
+                </a>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card" onclick="location.href='product.html?id=laptop-pro-15'">
+                    <span class="card-badge new">Nuevo</span>
+                    <div class="card-image">&#x1F4BB;</div>
+                    <div class="card-body">
+                        <div class="card-category">Laptops</div>
+                        <h3>UltraBook Pro 15" M4</h3>
+                        <p class="card-desc">Chip M4, 16GB RAM, 512GB SSD, Retina Display, 18h batería.</p>
+                        <div class="card-footer">
+                            <div>
+                                <span class="price-current">$1,299</span>
+                                <span class="price-old">$1,499</span>
+                            </div>
+                            <button class="btn-add" onclick="event.stopPropagation();addToCart('laptop-pro-15','UltraBook Pro 15\" M4',1299)">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" onclick="location.href='product.html?id=smartphone-x'">
+                    <span class="card-badge sale" style="background:var(--accent);color:var(--bg-primary)">Oferta</span>
+                    <div class="card-image">&#x1F4F1;</div>
+                    <div class="card-body">
+                        <div class="card-category">Smartphones</div>
+                        <h3>PixelPhone X Ultra</h3>
+                        <p class="card-desc">Pantalla AMOLED 6.8", 256GB, cámara 200MP, carga ultrarrápida.</p>
+                        <div class="card-footer">
+                            <div>
+                                <span class="price-current">$899</span>
+                                <span class="price-old">$1,099</span>
+                            </div>
+                            <button class="btn-add" onclick="event.stopPropagation();addToCart('smartphone-x','PixelPhone X Ultra',899)">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" onclick="location.href='product.html?id=headphones-pro'">
+                    <span class="card-badge best">Top ventas</span>
+                    <div class="card-image">&#x1F50A;</div>
+                    <div class="card-body">
+                        <div class="card-category">Audio</div>
+                        <h3>SoundWave Pro ANC</h3>
+                        <p class="card-desc">Audífonos inalámbricos con cancelación activa de ruido, 40h de batería.</p>
+                        <div class="card-footer">
+                            <div>
+                                <span class="price-current">$249</span>
+                            </div>
+                            <button class="btn-add" onclick="event.stopPropagation();addToCart('headphones-pro','SoundWave Pro ANC',249)">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================
+    WHY PULSE
+    ============================ -->
+    <section class="why-section fade-in" id="about">
+        <div class="container">
+            <div style="text-align:center;">
+                <div class="section-label" style="justify-content:center;">¿Por qué PULSE?</div>
+                <h2 class="section-title">Una experiencia <span style="background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">diferente</span></h2>
+                <p class="section-subtitle" style="margin:0 auto;">No somos una tienda más. Pensamos cada detalle para que comprar tecnología sea tan emocionante como usarla.</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">&#x1F512;</div>
+                    <h3>Pagos 100% seguros</h3>
+                    <p>Procesamos tus pagos con PagoMóvil C2P y Stripe. Tus datos financieros viajan cifrados de extremo a extremo.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#x1F69A;</div>
+                    <h3>Envío garantizado</h3>
+                    <p>Llegamos a todo Venezuela con MRW, Zoom y Domesa. También hacemos envíos internacionales vía courier.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#x1F4DD;</div>
+                    <h3>Factura legal</h3>
+                    <p>Generamos factura electrónica con todos los datos fiscales. Ideal para empresas y personas que requieren respaldo.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#x1F4C6;</div>
+                    <h3>Garantía extendida</h3>
+                    <p>Todos nuestros productos incluyen 12 meses de garantía real. Sin vueltas, sin excusas.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#x1F4F1;</div>
+                    <h3>Soporte directo</h3>
+                    <p>Chat en vivo, WhatsApp y email. Te respondemos en menos de 2 horas en horario comercial.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#x1F504;</div>
+                    <h3>Devolución fácil</h3>
+                    <p>30 días para devolver cualquier producto en perfecto estado. Sin preguntas, sin estrés.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================
+    NEWSLETTER
+    ============================ -->
+    <section class="newsletter-section fade-in">
+        <div class="container">
+            <div class="newsletter-box">
+                <h2>&#x1F4E1; Enterate primero</h2>
+                <p>Recibí ofertas exclusivas, lanzamientos y tips tech antes que nadie.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();alert('&#x2705; ¡Suscripto con éxito!')">
+                    <input type="email" placeholder="tu@correo.com" required aria-label="Tu correo electrónico" />
+                    <button type="submit">Suscribirme</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================
+    FOOTER
+    ============================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo" style="margin-bottom:16px;">
+                        <div class="logo-icon">P</div>
+                        <span>PULSE</span>
+                    </a>
+                    <p>Tu tienda de tecnología con los mejores precios, garantía real y envíos a toda Venezuela y el mundo. PULSE late con vos.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram">&#x1F4F8;</a>
+                        <a href="#" aria-label="WhatsApp">&#x1F4AC;</a>
+                        <a href="#" aria-label="Twitter/X">&#x1D54F;</a>
+                        <a href="#" aria-label="TikTok">&#x266B;</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Productos</h4>
+                    <ul>
+                        <li><a href="catalog.html?category=laptops">Laptops</a></li>
+                        <li><a href="catalog.html?category=smartphones">Smartphones</a></li>
+                        <li><a href="catalog.html?category=audio">Audio</a></li>
+                        <li><a href="catalog.html?category=gaming">Gaming</a></li>
+                        <li><a href="catalog.html">Ver catálogo completo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ayuda</h4>
+                    <ul>
+                        <li><a href="#">Cómo comprar</a></li>
+                        <li><a href="#">Métodos de pago</a></li>
+                        <li><a href="#">Envíos y entregas</a></li>
+                        <li><a href="#">Garantía y devoluciones</a></li>
+                        <li><a href="#">Preguntas frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href="#">Sobre PULSE</a></li>
+                        <li><a href="#">Términos y condiciones</a></li>
+                        <li><a href="#">Privacidad</a></li>
+                        <li><a href="#">Trabajá con nosotros</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PULSE. Todos los derechos reservados.</p>
+                <div class="payment-icons" title="Métodos de pago">
+                    <span>&#x1F1FB;&#x1F1EA;</span>
+                    <span>&#x24;&#x1F4B3;</span>
+                    <span>&#x1F4B0;</span>
+                    <span>&#x1F1E6;&#x1F1F4;</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================
+    SCRIPTS
+    ============================ -->
+    <script>
+        // ---- Cart count from localStorage ----
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('pulse_cart') || '[]');
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+        updateCartCount();
+
+        function addToCart(id, name, price) {
+            let cart = JSON.parse(localStorage.getItem('pulse_cart') || '[]');
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id, name, price, qty: 1 });
+            }
+            localStorage.setItem('pulse_cart', JSON.stringify(cart));
+            updateCartCount();
+            const btn = event.target;
+            const orig = btn.textContent;
+            btn.textContent = '✓ Agregado';
+            btn.style.background = 'var(--success)';
+            btn.style.borderColor = 'var(--success)';
+            setTimeout(() => {
+                btn.textContent = orig;
+                btn.style.background = '';
+                btn.style.borderColor = '';
+            }, 1500);
+        }
+
+        // ---- Mobile menu toggle ----
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const links = document.getElementById('navLinks');
+            links.classList.toggle('open');
+            this.setAttribute('aria-expanded', links.classList.contains('open'));
+        });
+
+        // ---- Navbar scroll effect ----
+        window.addEventListener('scroll', function() {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ---- Scroll animations ----
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => observer.observe(el));
+
+        // ---- Language switcher ----
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const lang = this.dataset.lang;
+                // Placeholder for i18n
+                console.log('Idioma cambiado a:', lang);
+            });
+        });
+
+        // ---- Hero showcase hover effect ----
+        document.querySelectorAll('.showcase-item').forEach((item, i) => {
+            item.style.transitionDelay = (i * 0.1) + 's';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Cuenta — PULSE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-primary:#0a0a0f; --bg-secondary:#12121a; --bg-card:#181825; --bg-card-hover:#1e1e32; --bg-glass:rgba(24,24,37,0.7);
+            --text-primary:#f0f0f5; --text-secondary:#8b8ba7; --text-muted:#5c5c78;
+            --accent:#00d4ff; --accent-hover:#33ddff; --accent-glow:rgba(0,212,255,0.15);
+            --accent-gradient:linear-gradient(135deg,#00d4ff,#7b2ff7);
+            --success:#00e676; --error:#ff1744; --warning:#ffc107;
+            --border:rgba(255,255,255,0.06); --border-hover:rgba(255,255,255,0.12);
+            --radius-sm:8px; --radius-md:16px; --radius-lg:24px;
+            --shadow-md:0 8px 32px rgba(0,0,0,0.4); --shadow-glow:0 0 30px rgba(0,212,255,0.1);
+            --font-sans:'Inter',sans-serif; --nav-height:72px; --max-width:1280px; --transition:0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:var(--font-sans);background:var(--bg-primary);color:var(--text-primary);line-height:1.6;min-height:100vh}
+        a{color:var(--accent);text-decoration:none;transition:var(--transition)}
+        a:hover{color:var(--accent-hover)}
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:var(--bg-primary)}
+        ::-webkit-scrollbar-thumb{background:var(--text-muted);border-radius:3px}
+        .container{max-width:var(--max-width);margin:0 auto;padding:0 24px}
+
+        /* Navbar */
+        .navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-height);z-index:1000;background:rgba(10,10,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+        .nav-inner{display:flex;align-items:center;justify-content:space-between;height:100%;max-width:var(--max-width);margin:0 auto;padding:0 24px}
+        .nav-logo{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:800;color:var(--text-primary)}
+        .nav-logo .logo-icon{width:36px;height:36px;background:var(--accent-gradient);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;color:#fff}
+        .nav-logo span{background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+        .nav-links a{font-size:0.87rem;font-weight:500;color:var(--text-secondary)}
+        .nav-links a:hover{color:var(--text-primary)}
+        .nav-actions{display:flex;align-items:center;gap:16px}
+        .nav-btn{background:none;border:none;color:var(--text-secondary);cursor:pointer;padding:8px;border-radius:var(--radius-sm);font-size:1.2rem;position:relative}
+        .nav-btn:hover{color:var(--text-primary);background:var(--bg-card)}
+        .nav-btn .badge{position:absolute;top:2px;right:2px;background:var(--accent);color:var(--bg-primary);font-size:0.6rem;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+        /* Page header */
+        .page-header{padding:120px 0 32px;background:var(--bg-secondary);border-bottom:1px solid var(--border)}
+        .page-header h1{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700}
+
+        /* Dashboard layout */
+        .dash-layout{display:grid;grid-template-columns:240px 1fr;gap:32px;padding:32px 0 80px;min-height:60vh}
+
+        /* Sidebar */
+        .dash-sidebar{position:sticky;top:calc(var(--nav-height)+24px)}
+        .dash-sidebar .user-info{padding:20px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:12px;text-align:center}
+        .dash-sidebar .user-avatar{width:56px;height:56px;border-radius:50%;background:var(--accent-gradient);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;color:#fff}
+        .dash-sidebar .user-info h3{font-size:1rem;font-weight:600}
+        .dash-sidebar .user-info p{font-size:0.82rem;color:var(--text-muted)}
+        .dash-nav{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}
+        .dash-nav button{display:flex;align-items:center;gap:12px;width:100%;padding:14px 20px;background:none;border:none;color:var(--text-secondary);cursor:pointer;font-size:0.9rem;font-family:var(--font-sans);text-align:left;transition:var(--transition);border-bottom:1px solid var(--border)}
+        .dash-nav button:last-child{border-bottom:none}
+        .dash-nav button:hover{background:var(--bg-card-hover);color:var(--text-primary)}
+        .dash-nav button.active{background:var(--accent-glow);color:var(--accent);border-left:3px solid var(--accent)}
+        .dash-nav button .icon{font-size:1.1rem;width:24px;text-align:center}
+        .dash-nav button.logout{color:var(--error);margin-top:auto}
+        .dash-nav button.logout:hover{background:rgba(255,23,68,0.1)}
+
+        /* Main content */
+        .dash-section{display:none}
+        .dash-section.active{display:block;animation:fadeIn 0.3s ease}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .dash-section h2{font-size:1.3rem;font-weight:600;margin-bottom:20px}
+
+        /* Stats cards */
+        .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+        .stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px}
+        .stat-card .stat-value{font-size:1.8rem;font-weight:700;color:var(--accent)}
+        .stat-card .stat-label{font-size:0.82rem;color:var(--text-muted);margin-top:4px}
+        .stat-card .stat-icon{font-size:1.5rem;margin-bottom:8px}
+
+        /* Tables */
+        .table-wrap{overflow-x:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md)}
+        table{width:100%;border-collapse:collapse}
+        th{padding:14px 16px;font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);text-align:left;border-bottom:1px solid var(--border)}
+        td{padding:14px 16px;font-size:0.88rem;border-bottom:1px solid var(--border);color:var(--text-secondary)}
+        tr:last-child td{border-bottom:none}
+        tr:hover td{background:var(--bg-card-hover)}
+        .badge-status{padding:4px 12px;border-radius:100px;font-size:0.72rem;font-weight:600;display:inline-block}
+        .badge-pending{background:rgba(255,193,7,0.15);color:var(--warning)}
+        .badge-confirmed{background:rgba(0,212,255,0.15);color:var(--accent)}
+        .badge-shipped{background:rgba(123,47,247,0.15);color:#b388ff}
+        .badge-delivered{background:rgba(0,230,118,0.15);color:var(--success)}
+        .badge-cancelled{background:rgba(255,23,68,0.15);color:var(--error)}
+        .badge-paid{background:rgba(0,230,118,0.15);color:var(--success)}
+        .badge-unpaid{background:rgba(255,193,7,0.15);color:var(--warning)}
+
+        /* Forms */
+        .form-group{margin-bottom:16px}
+        .form-group label{display:block;font-size:0.85rem;font-weight:500;color:var(--text-secondary);margin-bottom:6px}
+        .form-group input,.form-group select{width:100%;padding:12px 14px;background:var(--bg-primary);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-size:0.9rem;outline:none;font-family:var(--font-sans);transition:var(--transition)}
+        .form-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .btn-primary{padding:12px 28px;background:var(--accent-gradient);border:none;border-radius:var(--radius-sm);color:#fff;font-weight:600;font-size:0.9rem;cursor:pointer;transition:var(--transition);font-family:var(--font-sans)}
+        .btn-primary:hover{transform:translateY(-1px);box-shadow:var(--shadow-glow)}
+        .btn-secondary{padding:10px 20px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-weight:500;cursor:pointer;transition:var(--transition);font-family:var(--font-sans)}
+        .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+        .btn-sm{padding:6px 14px;font-size:0.8rem}
+
+        /* Address cards */
+        .address-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+        .address-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px;position:relative}
+        .address-card .addr-actions{position:absolute;top:12px;right:12px;display:flex;gap:4px}
+        .address-card .addr-actions button{background:none;border:none;color:var(--text-muted);cursor:pointer;padding:4px;font-size:0.85rem}
+        .address-card .addr-actions button:hover{color:var(--accent)}
+        .address-card h4{font-size:0.9rem;font-weight:600;margin-bottom:8px}
+        .address-card p{font-size:0.82rem;color:var(--text-secondary);line-height:1.5}
+
+        /* Modal */
+        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center}
+        .modal-overlay.open{display:flex}
+        .modal{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;max-width:480px;width:90%;max-height:90vh;overflow-y:auto;animation:fadeIn 0.3s ease}
+        .modal h3{font-size:1.1rem;font-weight:600;margin-bottom:20px}
+        .modal .modal-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:24px}
+
+        /* Empty state */
+        .empty-state{text-align:center;padding:60px 20px}
+        .empty-state .empty-icon{font-size:3rem;margin-bottom:16px;opacity:0.4}
+        .empty-state h3{font-size:1.1rem;font-weight:600;margin-bottom:8px;color:var(--text-secondary)}
+        .empty-state p{color:var(--text-muted);font-size:0.9rem}
+
+        @media(max-width:768px){
+            .dash-layout{grid-template-columns:1fr}
+            .dash-sidebar{position:static}
+            .dash-nav{display:flex;overflow-x:auto;gap:0}
+            .dash-nav button{white-space:nowrap;border-bottom:none;border-right:1px solid var(--border);flex-shrink:0;padding:12px 16px;font-size:0.82rem}
+            .dash-nav button.active{border-left:none;border-bottom:3px solid var(--accent)}
+            .stats-grid{grid-template-columns:repeat(2,1fr)}
+            .form-row{grid-template-columns:1fr}
+            .address-grid{grid-template-columns:1fr}
+        }
+        @media(max-width:480px){
+            .stats-grid{grid-template-columns:1fr}
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo"><div class="logo-icon">P</div><span>PULSE</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalog.html">Catálogo</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-btn">&#x1F6D2;<span class="badge" id="cartCount">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>&#x1F464; Mi Cuenta</h1>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="dash-layout">
+            <!-- Sidebar -->
+            <aside class="dash-sidebar">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <h3 id="userName">Usuario</h3>
+                    <p id="userEmail">correo@ejemplo.com</p>
+                </div>
+                <nav class="dash-nav">
+                    <button class="active" data-section="resumen"><span class="icon">&#x1F4CA;</span> Resumen</button>
+                    <button data-section="pedidos"><span class="icon">&#x1F69A;</span> Mis pedidos</button>
+                    <button data-section="facturas"><span class="icon">&#x1F4C4;</span> Mis facturas</button>
+                    <button data-section="direcciones"><span class="icon">&#x1F3E0;</span> Direcciones</button>
+                    <button data-section="datos"><span class="icon">&#x1F464;</span> Datos personales</button>
+                    <button class="logout" data-section="logout"><span class="icon">&#x1F6AA;</span> Cerrar sesión</button>
+                </nav>
+            </aside>
+
+            <!-- Main -->
+            <main>
+                <!-- Resumen -->
+                <div class="dash-section active" id="sec-resumen">
+                    <h2>Resumen de tu cuenta</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card"><div class="stat-icon">&#x1F4E6;</div><div class="stat-value" id="statTotal">12</div><div class="stat-label">Total órdenes</div></div>
+                        <div class="stat-card"><div class="stat-icon">&#x2705;</div><div class="stat-value" id="statCompleted">8</div><div class="stat-label">Completadas</div></div>
+                        <div class="stat-card"><div class="stat-icon">&#x23F3;</div><div class="stat-value" id="statPending">3</div><div class="stat-label">Pendientes</div></div>
+                        <div class="stat-card"><div class="stat-icon">&#x1F4B0;</div><div class="stat-value" id="statInvoiced">1</div><div class="stat-label">En facturación</div></div>
+                    </div>
+                    <h3 style="font-size:1rem;font-weight:600;margin-bottom:12px;color:var(--text-secondary)">Últimas órdenes</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>N° Orden</th><th>Fecha</th><th>Total</th><th>Estado</th></tr></thead>
+                            <tbody id="recentOrders"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pedidos -->
+                <div class="dash-section" id="sec-pedidos">
+                    <h2>Mis pedidos</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>N° Orden</th><th>Fecha</th><th>Items</th><th>Total</th><th>Estado</th><th>Pago</th><th>Acción</th></tr></thead>
+                            <tbody id="ordersTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Facturas -->
+                <div class="dash-section" id="sec-facturas">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+                        <h2 style="margin-bottom:0">Mis facturas</h2>
+                        <button class="btn-primary btn-sm">&#x2795; Solicitar factura</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>N° Factura</th><th>Fecha</th><th>Orden</th><th>Total</th><th>PDF</th></tr></thead>
+                            <tbody id="invoicesTable">
+                                <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:40px">No tenés facturas emitidas aún</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Direcciones -->
+                <div class="dash-section" id="sec-direcciones">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+                        <h2 style="margin-bottom:0">Mis direcciones</h2>
+                        <button class="btn-primary btn-sm" id="addAddrBtn">&#x2795; Agregar</button>
+                    </div>
+                    <div class="address-grid" id="addressGrid"></div>
+                </div>
+
+                <!-- Datos personales -->
+                <div class="dash-section" id="sec-datos">
+                    <h2>Datos personales</h2>
+                    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:28px;max-width:560px">
+                        <div class="form-row">
+                            <div class="form-group"><label>Nombre completo</label><input type="text" id="editName" /></div>
+                            <div class="form-group"><label>Correo electrónico</label><input type="email" id="editEmail" /></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Teléfono</label><input type="text" id="editPhone" /></div>
+                            <div class="form-group"><label>Cédula / RIF</label><input type="text" id="editCedula" /></div>
+                        </div>
+                        <button class="btn-primary" onclick="saveProfile()">Guardar cambios</button>
+
+                        <hr style="border-color:var(--border);margin:28px 0" />
+                        <h3 style="font-size:1rem;font-weight:600;margin-bottom:16px">Cambiar contraseña</h3>
+                        <div class="form-group"><label>Contraseña actual</label><input type="password" id="currPass" /></div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Nueva contraseña</label><input type="password" id="newPass" /></div>
+                            <div class="form-group"><label>Confirmar</label><input type="password" id="confirmPass" /></div>
+                        </div>
+                        <button class="btn-primary" onclick="changePassword()">Actualizar contraseña</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal dirección -->
+    <div class="modal-overlay" id="addrModal">
+        <div class="modal">
+            <h3>Agregar dirección</h3>
+            <div class="form-group"><label>Nombre de la dirección</label><input type="text" id="addrName" placeholder="Ej: Casa, Oficina" /></div>
+            <div class="form-group"><label>Dirección línea 1</label><input type="text" id="addrLine1" placeholder="Calle, número, edificio" /></div>
+            <div class="form-group"><label>Dirección línea 2 (opcional)</label><input type="text" id="addrLine2" placeholder="Piso, depto" /></div>
+            <div class="form-row">
+                <div class="form-group"><label>Ciudad</label><input type="text" id="addrCity" /></div>
+                <div class="form-group"><label>Estado</label><input type="text" id="addrState" /></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Código postal</label><input type="text" id="addrZip" /></div>
+                <div class="form-group"><label>País</label><input type="text" id="addrCountry" value="Venezuela" /></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeAddrModal()">Cancelar</button>
+                <button class="btn-primary" onclick="saveAddress()">Guardar dirección</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Mock data ---
+        const MOCK_ORDERS = [
+            { num:'PULSE-20260515-0001', date:'15/05/2026', items:3, total:1247, status:'delivered', payment:'paid' },
+            { num:'PULSE-20260514-0002', date:'14/05/2026', items:1, total:899, status:'shipped', payment:'paid' },
+            { num:'PULSE-20260512-0003', date:'12/05/2026', items:2, total:438, status:'confirmed', payment:'paid' },
+            { num:'PULSE-20260510-0004', date:'10/05/2026', items:5, total:2156, status:'pending', payment:'unpaid' },
+            { num:'PULSE-20260508-0005', date:'08/05/2026', items:1, total:129, status:'delivered', payment:'paid' },
+        ];
+
+        const STATUS_MAP = {
+            pending:'Pendiente', confirmed:'Confirmado', shipped:'Enviado', delivered:'Entregado', cancelled:'Cancelado',
+            paid:'Pagado', unpaid:'Sin pagar'
+        };
+        const BADGE_MAP = {
+            pending:'badge-pending', confirmed:'badge-confirmed', shipped:'badge-shipped', delivered:'badge-delivered',
+            cancelled:'badge-cancelled', paid:'badge-paid', unpaid:'badge-unpaid'
+        };
+
+        let addresses = JSON.parse(localStorage.getItem('pulse_addresses') || '[]');
+        let profile = JSON.parse(localStorage.getItem('pulse_profile') || '{}');
+
+        // --- Navigation ---
+        document.querySelectorAll('.dash-nav button[data-section]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const section = this.dataset.section;
+                if (section === 'logout') {
+                    localStorage.removeItem('pulse_token');
+                    window.location.href = 'login.html';
+                    return;
+                }
+                document.querySelectorAll('.dash-nav button').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active'));
+                document.getElementById('sec-' + section).classList.add('active');
+            });
+        });
+
+        // --- Render orders ---
+        function renderOrders() {
+            const recent = document.getElementById('recentOrders');
+            const full = document.getElementById('ordersTable');
+            const recentRows = MOCK_ORDERS.slice(0,3).map(o => `
+                <tr><td>${o.num}</td><td>${o.date}</td><td>$${o.total.toLocaleString()}</td>
+                <td><span class="badge-status ${BADGE_MAP[o.status]}">${STATUS_MAP[o.status]}</span></td></tr>
+            `).join('');
+            recent.innerHTML = recentRows;
+
+            const fullRows = MOCK_ORDERS.map(o => `
+                <tr><td>${o.num}</td><td>${o.date}</td><td>${o.items}</td><td>$${o.total.toLocaleString()}</td>
+                <td><span class="badge-status ${BADGE_MAP[o.status]}">${STATUS_MAP[o.status]}</span></td>
+                <td><span class="badge-status ${BADGE_MAP[o.payment]}">${STATUS_MAP[o.payment]}</span></td>
+                <td><button class="btn-secondary btn-sm">Ver</button></td></tr>
+            `).join('');
+            full.innerHTML = fullRows;
+
+            document.getElementById('statTotal').textContent = MOCK_ORDERS.length;
+            document.getElementById('statCompleted').textContent = MOCK_ORDERS.filter(o=>o.status==='delivered').length;
+            document.getElementById('statPending').textContent = MOCK_ORDERS.filter(o=>o.status==='pending'||o.status==='confirmed'||o.status==='shipped').length;
+            document.getElementById('statInvoiced').textContent = MOCK_ORDERS.filter(o=>o.payment==='paid').length;
+        }
+
+        // --- Render addresses ---
+        function renderAddresses() {
+            const grid = document.getElementById('addressGrid');
+            if (!addresses.length) {
+                grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted)">
+                    <div style="font-size:2rem;margin-bottom:8px">&#x1F3E0;</div>
+                    <p>No tenés direcciones guardadas</p></div>`;
+                return;
+            }
+            grid.innerHTML = addresses.map((a,i) => `
+                <div class="address-card">
+                    <div class="addr-actions">
+                        <button onclick="editAddress(${i})" title="Editar">&#x270F;</button>
+                        <button onclick="deleteAddress(${i})" title="Eliminar">&#x2716;</button>
+                    </div>
+                    <h4>${a.name}</h4>
+                    <p>${a.line1}${a.line2 ? ', '+a.line2 : ''}<br/>${a.city}, ${a.state} ${a.zip}<br/>${a.country}</p>
+                </div>
+            `).join('');
+        }
+
+        window.saveAddress = function() {
+            const addr = {
+                name: document.getElementById('addrName').value,
+                line1: document.getElementById('addrLine1').value,
+                line2: document.getElementById('addrLine2').value,
+                city: document.getElementById('addrCity').value,
+                state: document.getElementById('addrState').value,
+                zip: document.getElementById('addrZip').value,
+                country: document.getElementById('addrCountry').value,
+            };
+            if (!addr.name || !addr.line1 || !addr.city) { alert('Completá los campos obligatorios'); return; }
+            addresses.push(addr);
+            localStorage.setItem('pulse_addresses', JSON.stringify(addresses));
+            renderAddresses();
+            closeAddrModal();
+        };
+
+        window.deleteAddress = function(i) {
+            addresses.splice(i,1);
+            localStorage.setItem('pulse_addresses', JSON.stringify(addresses));
+            renderAddresses();
+        };
+
+        window.editAddress = function(i) {
+            const a = addresses[i];
+            document.getElementById('addrName').value = a.name;
+            document.getElementById('addrLine1').value = a.line1;
+            document.getElementById('addrLine2').value = a.line2 || '';
+            document.getElementById('addrCity').value = a.city;
+            document.getElementById('addrState').value = a.state;
+            document.getElementById('addrZip').value = a.zip;
+            document.getElementById('addrCountry').value = a.country;
+            document.getElementById('addrModal').classList.add('open');
+        };
+
+        function closeAddrModal() {
+            document.getElementById('addrModal').classList.remove('open');
+            document.querySelectorAll('#addrModal input').forEach(i => i.value = '');
+        }
+        document.getElementById('addAddrBtn').addEventListener('click', () => document.getElementById('addrModal').classList.add('open'));
+        document.getElementById('addrModal').addEventListener('click', function(e) { if(e.target===this) closeAddrModal(); });
+
+        // --- Profile ---
+        function loadProfile() {
+            if (profile.name) {
+                document.getElementById('userName').textContent = profile.name;
+                document.getElementById('userEmail').textContent = profile.email;
+                document.getElementById('userAvatar').textContent = profile.name.charAt(0).toUpperCase();
+                document.getElementById('editName').value = profile.name || '';
+                document.getElementById('editEmail').value = profile.email || '';
+                document.getElementById('editPhone').value = profile.phone || '';
+                document.getElementById('editCedula').value = profile.cedula || '';
+            }
+        }
+
+        window.saveProfile = function() {
+            profile = {
+                name: document.getElementById('editName').value,
+                email: document.getElementById('editEmail').value,
+                phone: document.getElementById('editPhone').value,
+                cedula: document.getElementById('editCedula').value,
+            };
+            localStorage.setItem('pulse_profile', JSON.stringify(profile));
+            loadProfile();
+            alert('✅ Datos actualizados');
+        };
+
+        window.changePassword = function() {
+            const curr = document.getElementById('currPass').value;
+            const np = document.getElementById('newPass').value;
+            const cp = document.getElementById('confirmPass').value;
+            if (!curr || !np || !cp) { alert('Completá todos los campos'); return; }
+            if (np.length < 6) { alert('La contraseña debe tener al menos 6 caractéres'); return; }
+            if (np !== cp) { alert('Las contraseñas no coinciden'); return; }
+            alert('✅ Contraseña actualizada');
+            document.getElementById('currPass').value = '';
+            document.getElementById('newPass').value = '';
+            document.getElementById('confirmPass').value = '';
+        };
+
+        // --- Cart count ---
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('pulse_cart') || '[]');
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        // --- Init ---
+        renderOrders();
+        renderAddresses();
+        loadProfile();
+        updateCartCount();
+    </script>
+</body>
+</html>

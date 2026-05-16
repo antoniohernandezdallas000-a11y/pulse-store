@@ -1,0 +1,18 @@
+{
+  "name": "pulse-tests",
+  "version": "1.0.0",
+  "description": "PULSE Store - Suite de Tests",
+  "scripts": {
+    "test": "jest --coverage --forceExit --detectOpenHandles",
+    "test:unit": "jest tests/unit --coverage --forceExit",
+    "test:e2e": "npx playwright test tests/e2e",
+    "test:e2e:ui": "npx playwright test tests/e2e --ui",
+    "test:ci": "jest --coverage --forceExit --maxWorkers=2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "@playwright/test": "^1.47.0",
+    "pg": "^8.13.0"
+  }
+}
